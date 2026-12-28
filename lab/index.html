@@ -224,7 +224,10 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 .echo-input::placeholder{color:rgba(243,236,224,.36)}
 .echo-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .echo-who{display:flex;align-items:center;gap:6px;font:300 11.5px/1 "PingFang SC","Microsoft YaHei",sans-serif;color:rgba(243,236,224,.56)}
-.echo-role-btn{background:rgba(255,255,255,.05);border:1px solid rgba(196,172,128,.24);border-radius:999px;padding:4px 9px;color:#e5cda0;font-size:11px;letter-spacing:.08em}
+.echo-role-group{display:inline-flex;align-items:center;padding:2px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(196,172,128,.22)}
+.echo-role-opt{background:none;border:0;border-radius:999px;padding:4px 11px;color:rgba(243,236,224,.56);font:400 11.5px/1.1 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.08em;transition:all .22s ease}
+.echo-role-opt.active{background:rgba(217,188,136,.2);color:#fff4dc;box-shadow:inset 0 0 0 1px rgba(226,200,150,.36)}
+.echo-role-opt.opt-her.active{background:rgba(162,188,238,.2);color:#eef4ff;box-shadow:inset 0 0 0 1px rgba(186,206,246,.38)}
 .echo-send{padding:6px 16px;border-radius:999px;background:rgba(217,188,136,.16);border:1px solid rgba(226,200,150,.48);color:#fff4dc;
   font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.18em;transition:all .22s}
 .echo-send:hover{background:rgba(217,188,136,.26);border-color:rgba(240,216,170,.76)}
@@ -1980,14 +1983,16 @@ const PROMISES=[
 const SB_URL='https://dnkaqlcnvtfynnqdcfoa.supabase.co/rest/v1/star_notes'
 const SB_KEY='sb_publishable_ago4IOiSs42wGjQvRpsEoA_0ut-NUdP'
 const URL_PARAMS=new URLSearchParams(location.search)
-const IS_OWNER=URL_PARAMS.get('me')==='1'
+const IS_ADMIN=URL_PARAMS.get('me')==='1'
 const STORE_PREFIX='zzn_lab_v1_'
 const readStore=k=>{try{return localStorage.getItem(STORE_PREFIX+k)}catch{return null}}
 const writeStore=(k,v)=>{try{localStorage.setItem(STORE_PREFIX+k,v)}catch{}}
+const getMyNoteIds=()=>{try{return new Set(JSON.parse(readStore('my_ids')||'[]').map(String))}catch{return new Set()}}
+const addMyNoteId=id=>{const s=getMyNoteIds();s.add(String(id));writeStore('my_ids',JSON.stringify([...s].slice(-100)))}
 const pad2=n=>String(n).padStart(2,'0')
 let letterShown=false,letterArmed=false,bookView='letter',activeLetterIdx=0,activePromiseIdx=0,swipeX=null
-let echoScope='board',echoReturnView='letter',postAs=IS_OWNER?'me':'her'
-let allNotes=[],notesLoaded=false,notesLoading=false,notesError='',notesSending=false
+let echoScope='board',postAs=readStore('role')||(IS_ADMIN?'me':'her')
+let allNotes=[],notesLoaded=false,notesLoading=false,notesError='',notesSending=false,notesSeq=0,clearDraftOnce=false
 
 function syncLetterDock(show){
   if(show===letterShown)return
@@ -2013,6 +2018,7 @@ function fmtTime(iso){
 function scopeNotes(sc){return allNotes.filter(n=>n.scope===sc)}
 async function fetchNotes(silent){
   if(notesLoading)return
+  const mySeq=++notesSeq
   notesLoading=true;notesError=''
   if(!silent&&bookView==='echo')renderLetterCard()
   try{
@@ -2020,19 +2026,20 @@ async function fetchNotes(silent){
       headers:{apikey:SB_KEY}
     })
     if(!r.ok)throw new Error('HTTP '+r.status)
-    allNotes=await r.json()
-    notesLoaded=true
+    const rows=await r.json()
+    if(mySeq===notesSeq){allNotes=rows;notesLoaded=true}
   }catch(e){
-    notesError='云端回音读取稍慢，点右上角刷新试试'
+    if(mySeq===notesSeq)notesError='云端回音读取稍慢，点右上角刷新试试'
   }finally{
     notesLoading=false
     syncSideMark()
-    if(letterDlg.open)renderLetterCard()
+    if(letterDlg.open&&mySeq===notesSeq)renderLetterCard()
   }
 }
 async function submitNote(text){
   const body=(text||'').trim()
   if(!body||notesSending)return
+  ++notesSeq
   notesSending=true;notesError=''
   const btn=letterCard.querySelector('.echo-send')
   if(btn)btn.disabled=true
@@ -2044,8 +2051,8 @@ async function submitNote(text){
     })
     if(!r.ok)throw new Error('HTTP '+r.status)
     const rows=await r.json()
-    if(Array.isArray(rows)&&rows[0])allNotes.push(rows[0])
-    notesLoaded=true
+    if(Array.isArray(rows)&&rows[0]){allNotes.push(rows[0]);addMyNoteId(rows[0].id)}
+    notesLoaded=true;clearDraftOnce=true
     playSfx(1,.42,1.08,800)
   }catch(e){
     notesError='寄出失败，请检查网络后重试'
@@ -2058,7 +2065,7 @@ async function submitNote(text){
   }
 }
 async function deleteNote(id){
-  if(!IS_OWNER)return
+  if(!IS_ADMIN&&!getMyNoteIds().has(String(id)))return
   try{
     const r=await fetch(`${SB_URL}?id=eq.${encodeURIComponent(id)}`,{
       method:'DELETE',
@@ -2103,21 +2110,24 @@ function renderEchoHtml(){
   const heading=isBoard?'星夜回音':`${curL?curL.shortDate:''} · 信尾回音`
   const backLabel=isBoard?'‹ 返回来信':'‹ 返回原信'
   const list=scopeNotes(echoScope)
+  const myIds=getMyNoteIds()
   const itemsHtml=notesLoading&&!notesLoaded
     ? `<div class="echo-empty">正在读取星河回音…</div>`
     : (list.length
         ? list.map(n=>{
             const isMe=n.author==='me'
-            const who=isMe?'我':'zzn'
-            const delBtn=IS_OWNER?`<button type="button" class="echo-del" data-del="${n.id}">删除</button>`:''
+            const who=isMe?'jf':'zzn'
+            const canDel=IS_ADMIN||myIds.has(String(n.id))
+            const delBtn=canDel?`<button type="button" class="echo-del" data-del="${n.id}">删除</button>`:''
             return `<div class="echo-item ${isMe?'is-me':'is-her'}">`+
               `<div class="echo-meta"><span class="echo-author">${who}</span><span>${escHtml(fmtTime(n.created_at))}${delBtn?' · '+delBtn:''}</span></div>`+
               `<div class="echo-text">${escHtml(n.body)}</div></div>`
           }).join('')
         : `<div class="echo-empty">${isBoard?'这里还没有回音，写下第一句留给对方吧。':'这封信还没有回音，写一句想说的话吧。'}</div>`)
-  const roleCtrl=IS_OWNER
-    ? `<button type="button" class="echo-role-btn" data-act="toggle-role">当前：${postAs==='me'?'我':'模拟 zzn'} ↻</button>`
-    : `<span>以 zzn 留下一句</span>`
+  const roleCtrl=`<div class="echo-role-group" role="group" aria-label="选择留言角色">`+
+    `<button type="button" class="echo-role-opt opt-me${postAs==='me'?' active':''}" data-role="me">jf</button>`+
+    `<button type="button" class="echo-role-opt opt-her${postAs==='her'?' active':''}" data-role="her">zzn</button>`+
+    `</div>`
   return `<div class="pbook-head"><span class="pbook-title">${escHtml(heading)}</span>`+
     `<div class="echo-head-actions"><button type="button" class="echo-refresh${notesLoading?' spin':''}" data-act="refresh-notes" aria-label="刷新回音">↻</button>`+
     `<button type="button" class="pbook-back" data-act="to-letter">${backLabel}</button></div></div>`+
@@ -2132,7 +2142,12 @@ function renderLetterCard(dirAnim){
   const paint=()=>{
     syncSideMark()
     if(bookView==='echo'){
+      const prevInp=$('echo-input'),savedDraft=(!clearDraftOnce&&prevInp)?prevInp.value:'',wasFocused=prevInp&&document.activeElement===prevInp
+      clearDraftOnce=false
       letterStage.innerHTML=renderEchoHtml()
+      const nextInp=$('echo-input')
+      if(nextInp&&savedDraft)nextInp.value=savedDraft
+      if(nextInp&&wasFocused)nextInp.focus()
       const list=letterCard.querySelector('.echo-list')
       if(list)list.scrollTop=list.scrollHeight
       return
@@ -2215,6 +2230,12 @@ letterCard.addEventListener('submit',e=>{
   }
 })
 letterCard.addEventListener('click',e=>{
+  const roleBtn=e.target.closest('[data-role]')
+  if(roleBtn){
+    keepBgm();postAs=roleBtn.dataset.role==='me'?'me':'her';writeStore('role',postAs)
+    for(const b of letterCard.querySelectorAll('.echo-role-opt'))b.classList.toggle('active',b.dataset.role===postAs)
+    return
+  }
   const del=e.target.closest('[data-del]')
   if(del){keepBgm();deleteNote(del.dataset.del);return}
   const act=e.target.closest('[data-act]')?.dataset.act
@@ -2231,7 +2252,6 @@ letterCard.addEventListener('click',e=>{
       bookView='echo';renderLetterCard(1);fetchNotes(true);return
     }
     if(act==='refresh-notes'){fetchNotes(false);return}
-    if(act==='toggle-role'){postAs=postAs==='me'?'her':'me';renderLetterCard();return}
     return
   }
   const jmp=e.target.closest('[data-jump]')
