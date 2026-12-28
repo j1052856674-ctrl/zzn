@@ -121,20 +121,24 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 #side-mark:hover{transform:translateX(2px);color:#fff4dc}
 #side-mark.active{background:#243050;color:#fff6e6;border-color:rgba(226,200,150,.72)}
 
-#letter-card{position:relative;max-height:min(76dvh,560px);overflow-y:auto;scrollbar-width:none;padding:28px 26px 24px;border-radius:14px;
+#letter-card{position:relative;max-height:min(80dvh,620px);display:flex;flex-direction:column;overflow:hidden;padding:24px 23px 18px;border-radius:14px;
   border:1px solid rgba(196,172,128,.28);
   background:radial-gradient(ellipse 80% 44% at 85% 0%,#222340 0%,transparent 65%),#11172b;
   box-shadow:0 24px 62px rgba(0,0,0,.64);text-align:left;touch-action:pan-y}
-#letter-card::-webkit-scrollbar{display:none}
-#letter-stage{transition:opacity .24s ease,transform .24s ease}
+#letter-stage{display:flex;flex-direction:column;min-height:0;flex:1;transition:opacity .24s ease,transform .24s ease}
+.lt-scroll{overflow-y:auto;scrollbar-width:none;min-height:0;flex:1}
+.lt-scroll::-webkit-scrollbar{display:none}
 #letter-stage.turn-out{opacity:0;transform:translateX(-10px)}
 #letter-stage.turn-out-r{opacity:0;transform:translateX(10px)}
 
 .lt-en{font:italic 21px/1 LtCormorant,Georgia,serif;color:#d9c6a4;letter-spacing:.03em}
 .lt-date{font:400 12px/1 LtWenKai,LtSerif,serif;letter-spacing:.14em;color:rgba(243,236,224,.5);margin-top:8px}
-.lt-body{margin-top:34px;min-height:196px;font:400 18.5px/1.92 LtWenKai,"Kaiti SC","STKaiti",serif;letter-spacing:.04em;color:#f3ece0}
+.lt-body{margin-top:30px;min-height:186px;font:400 18.5px/1.92 LtWenKai,"Kaiti SC","STKaiti",serif;letter-spacing:.04em;color:#f3ece0}
+.lt-body.long{margin-top:18px;min-height:0;font-size:15.2px;line-height:1.86;letter-spacing:.02em}
 .lt-body p{margin:0}
+.lt-body p+p{margin-top:14px}
 .lt-confess{margin-top:26px!important;font:400 20px/1.76 LtWenKai,"Kaiti SC","STKaiti",serif;letter-spacing:.06em;color:#faf3e6}
+.lt-closing{margin-top:16px!important;color:#faf3e6}
 
 .lt-attach{margin-top:26px;position:relative;display:block;width:100%;text-align:left;padding:18px 18px 16px;border-radius:8px;
   background:#1b233a;border:0;border-left:2px solid rgba(196,172,128,.62);color:#f3ece0;
@@ -154,7 +158,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 .vc-postmark b{font:400 10px/1 LtSerif,serif;letter-spacing:.1em}
 .vc-postmark i{font:400 8.5px/1 Georgia,serif;letter-spacing:.05em;opacity:.85}
 
-.book-nav{margin-top:24px;padding-top:14px;border-top:1px solid rgba(196,172,128,.16);
+.book-nav{flex:none;margin-top:18px;padding-top:13px;border-top:1px solid rgba(196,172,128,.16);
   display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.12em}
 .nav-btn{background:none;color:rgba(243,236,224,.72);padding:4px 2px;font:inherit;letter-spacing:.12em;transition:color .2s}
 .nav-btn:hover{color:#fff}
@@ -178,6 +182,57 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 .dir-item span{font:400 15px/1.4 LtWenKai,serif;letter-spacing:.04em;opacity:.92}
 .dir-item small{font:400 11.5px/1 LtSerif,serif;letter-spacing:.1em;opacity:.54;flex:none}
 .dir-item.cur span{color:#fff4dc}
+
+#echo-mark{position:absolute;right:-26px;top:164px;width:27px;padding:12px 0;border-radius:0 7px 7px 0;z-index:2;
+  background:#19223a;border:1px solid rgba(196,172,128,.44);border-left:0;color:#dfd0b2;
+  box-shadow:6px 6px 18px rgba(0,0,0,.44);
+  writing-mode:vertical-rl;text-orientation:upright;font:400 11px/1 LtSerif,"Songti SC",serif;letter-spacing:.24em;
+  display:flex;align-items:center;justify-content:center;gap:5px;transition:transform .24s ease,background .24s ease,color .24s ease,border-color .24s ease}
+#echo-mark:hover{transform:translateX(2px);color:#fff4dc}
+#echo-mark.active{background:#243050;color:#fff6e6;border-color:rgba(226,200,150,.72)}
+#echo-mark .echo-dot{width:5px;height:5px;border-radius:50%;background:#f3d59c;box-shadow:0 0 8px rgba(243,213,156,.75);display:none}
+#echo-mark.has-notes .echo-dot{display:block}
+
+.echo-entry-row{flex:none;margin-top:14px;display:flex;justify-content:flex-end}
+.echo-entry-btn{background:none;padding:4px 0;color:rgba(217,198,164,.78);font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.14em;
+  border-bottom:1px solid rgba(196,172,128,.24);transition:color .22s,border-color .22s}
+.echo-entry-btn:hover{color:#fff6e6;border-color:rgba(235,210,164,.62)}
+
+.echo-head-actions{display:flex;align-items:center;gap:12px}
+.echo-refresh{background:none;color:rgba(205,180,136,.72);font-size:13px;padding:3px 4px;transition:color .2s,transform .3s}
+.echo-refresh:hover{color:#fff6e6}
+.echo-refresh.spin{animation:echoSpin .7s linear infinite}
+@keyframes echoSpin{to{transform:rotate(360deg)}}
+
+.echo-list{flex:1;min-height:175px;max-height:310px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:12px;padding:4px 0 8px}
+.echo-list::-webkit-scrollbar{display:none}
+.echo-empty{margin:auto;text-align:center;font:300 13px/1.8 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;letter-spacing:.1em;color:rgba(243,236,224,.44);padding:34px 8px}
+.echo-item{padding:11px 13px 10px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid rgba(196,172,128,.16)}
+.echo-item.is-me{background:rgba(217,188,136,.075);border-color:rgba(217,188,136,.26)}
+.echo-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font:300 11px/1 "PingFang SC","Microsoft YaHei",sans-serif;color:rgba(235,222,200,.52)}
+.echo-author{color:#e6cfa5;letter-spacing:.12em}
+.echo-item.is-her .echo-author{color:#c9d6f4}
+.echo-del{background:none;color:rgba(243,190,175,.65);font-size:11px;padding:1px 4px;letter-spacing:.06em}
+.echo-del:hover{color:#ffd2c4}
+.echo-text{font:300 14px/1.68 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#f3ece0;white-space:pre-wrap;word-break:break-word;user-select:text;-webkit-user-select:text}
+
+.echo-form{flex:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(196,172,128,.16);display:flex;flex-direction:column;gap:8px}
+.echo-input{width:100%;min-height:60px;max-height:110px;resize:none;padding:10px 12px;border-radius:10px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(196,172,128,.24);color:#f3ece0;
+  font:300 14px/1.55 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;outline:none;user-select:text;-webkit-user-select:text}
+.echo-input:focus{border-color:rgba(226,200,150,.56);background:rgba(255,255,255,.055)}
+.echo-input::placeholder{color:rgba(243,236,224,.36)}
+.echo-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.echo-who{display:flex;align-items:center;gap:6px;font:300 11.5px/1 "PingFang SC","Microsoft YaHei",sans-serif;color:rgba(243,236,224,.56)}
+.echo-role-group{display:inline-flex;align-items:center;padding:2px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(196,172,128,.22)}
+.echo-role-opt{background:none;border:0;border-radius:999px;padding:4px 11px;color:rgba(243,236,224,.56);font:400 11.5px/1.1 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.08em;transition:all .22s ease}
+.echo-role-opt.active{background:rgba(217,188,136,.2);color:#fff4dc;box-shadow:inset 0 0 0 1px rgba(226,200,150,.36)}
+.echo-role-opt.opt-her.active{background:rgba(162,188,238,.2);color:#eef4ff;box-shadow:inset 0 0 0 1px rgba(186,206,246,.38)}
+.echo-send{padding:6px 16px;border-radius:999px;background:rgba(217,188,136,.16);border:1px solid rgba(226,200,150,.48);color:#fff4dc;
+  font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.18em;transition:all .22s}
+.echo-send:hover{background:rgba(217,188,136,.26);border-color:rgba(240,216,170,.76)}
+.echo-send:disabled{opacity:.42;cursor:default}
+.echo-status{font:300 11px/1.3 "PingFang SC","Microsoft YaHei",sans-serif;color:rgba(235,204,160,.72);min-height:14px}
 
 #letter-close{position:absolute;display:grid;place-items:center;left:calc(50% - 23px);top:calc(100% + 12px);width:46px;height:46px;background:none;border-radius:50%}
 #letter-close svg{stroke:#e8dcca;stroke-width:1.1;fill:none;width:32px;height:32px}
@@ -211,6 +266,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 <dialog id="letter-dialog" aria-label="给你的信">
   <div id="letter-wrap">
     <button type="button" id="side-mark" aria-label="打开约定簿"><span class="mark-dot" aria-hidden="true">✦</span>约定簿</button>
+    <button type="button" id="echo-mark" aria-label="打开星夜回音留言板"><span class="echo-dot" aria-hidden="true"></span>回音</button>
     <div id="letter-card"><div id="letter-stage"></div></div>
     <button type="button" id="letter-close" aria-label="收起信件"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" stroke-opacity=".45"/><path d="M11 11l10 10m0-10L11 21"/></svg></button>
   </div>
@@ -239,12 +295,12 @@ function meta(){
     else if(q.has('to'))pair=[q.get('to'),q.get('call')||'']
   }catch{}
   ;[name,call]=[0,1].map(i=>[...(pair[i]||'').trim()].slice(0,16).join(''))
-  title='圣诞快乐'+(name?'，'+name:'')
+  title='天天快乐'+(name?'，'+name:'')
 }
 meta();addEventListener('hashchange',meta)
 document.fonts.load('26px WinterZH',title+ending).catch(()=>{})
 document.fonts.load('27px Hand',ending+'安全降落一切顺利陪你毕业喜欢').catch(()=>{})
-document.fonts.load('30px WinterEN','Merry Christmas').catch(()=>{})
+document.fonts.load('30px WinterEN','Be Happy Every Day').catch(()=>{})
 let W,H,S,D,ox,oy,worldL,worldR,worldT,worldB
 function stops(g,cols){cols.forEach((k,i)=>Array.isArray(k)?g.addColorStop(...k):g.addColorStop(i/(cols.length-1),k));return g}
 function grad(g,x,y,u,v,...colors){return stops(g.createLinearGradient(x,y,u,v),colors)}
@@ -1594,7 +1650,7 @@ function lines(){
   const sz=clamp(20/S,27,39)
   if(base>.12&&document.title!==title)document.title=title
   lettering(title,y,sz,a*.84,hand,1.55,'#ecdfd2',348)
-  lettering('Merry Christmas',y+36,sz*.82,a*.67*smooth(6.67,7.73,t),en,0,'#d9bbcb')
+  lettering('Be Happy Every Day',y+36,sz*.82,a*.67*smooth(6.67,7.73,t),en,0,'#d9bbcb')
   if(hit){
     const age=elapsed-hit.when
     wishTrail(age,top)
@@ -1880,15 +1936,34 @@ function foldCard(){
 let armed=false;deck.addEventListener("pointerdown",()=>armed=true,true);deck.addEventListener("click",e=>{if(e.detail&&!armed){e.preventDefault();e.stopImmediatePropagation()}armed=false},true);deck.oncancel=e=>{e.preventDefault();foldCard()}
 deck.onclick=e=>{if(e.target===deck)foldCard()}
 $('fold').onclick=foldCard
-const letterDock=$('letter-dock'),letterDlg=$('letter-dialog'),letterCard=$('letter-card'),letterStage=$('letter-stage'),sideMark=$('side-mark')
-// 长期星夜手稿数据：新增来信按倒序插到 LETTERS 头部，新增小约定追加到 PROMISES（单条与多条统一使用同一套书页 + 侧边「约定簿」书签）
+const letterDock=$('letter-dock'),letterDlg=$('letter-dialog'),letterCard=$('letter-card'),letterStage=$('letter-stage'),sideMark=$('side-mark'),echoMark=$('echo-mark')
 const LETTERS=[
+  {
+    id:'2026-12-28',
+    year:'2026',
+    en:'December 28',
+    date:'2026.12.28',
+    shortDate:'12 月 28 日',
+    preview:'今天深圳也有点冷',
+    paragraphs:[
+      ['今天深圳也有点冷，天气说不上好坏。看到消息，总想先确认一下头像是不是粉色背景。消息框打开又关上，抖音的分享按下去又点取消。唯一心照不宣的，好像只剩往歌单里放一些歌——或是歌词，或是歌名，藏着想让对方看到的内容。'],
+      [
+        '能多做点什么吗？好像不能。',
+        '我是很喜欢别人吗？',
+        '好像我也只是很爱我自己。',
+        '所以要逃跑吗？会讨厌 zzn 吗？',
+        '好像会 好像不会。'
+      ]
+    ],
+    closing:'只是今天，我好像不是粉红色的泡泡。'
+  },
   {
     id:'2026-xmas',
     year:'2026',
     en:'Merry Christmas',
     date:'2026.12.25',
     shortDate:'12 月 25 日',
+    preview:'圣诞快乐，安全降落',
     lines:['圣诞快乐，','安全降落，一切顺利。','下次就靠得再近一点吧。'],
     confess:()=>'我喜欢'+(name||'你')+'。',
     promiseIds:['grad-2027']
@@ -1904,11 +1979,21 @@ const PROMISES=[
     doneDate:''
   }
 ]
+// Supabase REST config for lab sandbox (public publishable key protected by RLS)
+const SB_URL='https://dnkaqlcnvtfynnqdcfoa.supabase.co/rest/v1/star_notes'
+const SB_KEY='sb_publishable_ago4IOiSs42wGjQvRpsEoA_0ut-NUdP'
+const URL_PARAMS=new URLSearchParams(location.search)
+const IS_ADMIN=URL_PARAMS.get('me')==='1'
 const STORE_PREFIX='zzn_star_v2_'
 const readStore=k=>{try{return localStorage.getItem(STORE_PREFIX+k)}catch{return null}}
 const writeStore=(k,v)=>{try{localStorage.setItem(STORE_PREFIX+k,v)}catch{}}
+const getMyNoteIds=()=>{try{return new Set(JSON.parse(readStore('my_ids')||'[]').map(String))}catch{return new Set()}}
+const addMyNoteId=id=>{const s=getMyNoteIds();s.add(String(id));writeStore('my_ids',JSON.stringify([...s].slice(-100)))}
 const pad2=n=>String(n).padStart(2,'0')
 let letterShown=false,letterArmed=false,bookView='letter',activeLetterIdx=0,activePromiseIdx=0,swipeX=null
+let echoScope='board',postAs=readStore('role')||(IS_ADMIN?'me':'her')
+let allNotes=[],notesLoaded=false,notesLoading=false,notesError='',notesSending=false,notesSeq=0,clearDraftOnce=false
+
 function syncLetterDock(show){
   if(show===letterShown)return
   letterShown=show
@@ -1924,6 +2009,78 @@ function updateDockLabel(){
   else lbl.textContent='给你的信'
 }
 function escHtml(str){return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function fmtTime(iso){
+  try{
+    const d=new Date(iso)
+    return `${pad2(d.getMonth()+1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`
+  }catch{return ''}
+}
+function scopeNotes(sc){return allNotes.filter(n=>n.scope===sc)}
+async function fetchNotes(silent){
+  if(notesLoading)return
+  const mySeq=++notesSeq
+  notesLoading=true;notesError=''
+  if(!silent&&bookView==='echo')renderLetterCard()
+  try{
+    const r=await fetch(`${SB_URL}?select=id,scope,author,body,created_at&order=created_at.asc&limit=200`,{
+      headers:{apikey:SB_KEY}
+    })
+    if(!r.ok)throw new Error('HTTP '+r.status)
+    const rows=await r.json()
+    if(mySeq===notesSeq){allNotes=rows;notesLoaded=true}
+  }catch(e){
+    if(mySeq===notesSeq)notesError='云端回音读取稍慢，点右上角刷新试试'
+  }finally{
+    notesLoading=false
+    syncSideMark()
+    if(letterDlg.open&&mySeq===notesSeq)renderLetterCard()
+  }
+}
+async function submitNote(text){
+  const body=(text||'').trim()
+  if(!body||notesSending)return
+  ++notesSeq
+  notesSending=true;notesError=''
+  const btn=letterCard.querySelector('.echo-send')
+  if(btn)btn.disabled=true
+  try{
+    const r=await fetch(SB_URL,{
+      method:'POST',
+      headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=representation'},
+      body:JSON.stringify({scope:echoScope,author:postAs,body:body.slice(0,500)})
+    })
+    if(!r.ok)throw new Error('HTTP '+r.status)
+    const rows=await r.json()
+    if(Array.isArray(rows)&&rows[0]){allNotes.push(rows[0]);addMyNoteId(rows[0].id)}
+    notesLoaded=true;clearDraftOnce=true
+    playSfx(1,.42,1.08,800)
+  }catch(e){
+    notesError='寄出失败，请检查网络后重试'
+  }finally{
+    notesSending=false
+    syncSideMark()
+    renderLetterCard()
+    const list=letterCard.querySelector('.echo-list')
+    if(list)list.scrollTop=list.scrollHeight
+  }
+}
+async function deleteNote(id){
+  if(!IS_ADMIN&&!getMyNoteIds().has(String(id)))return
+  try{
+    const r=await fetch(`${SB_URL}?id=eq.${encodeURIComponent(id)}`,{
+      method:'DELETE',
+      headers:{apikey:SB_KEY}
+    })
+    if(!r.ok)throw new Error('HTTP '+r.status)
+    allNotes=allNotes.filter(n=>String(n.id)!==String(id))
+    syncSideMark()
+    renderLetterCard()
+  }catch{
+    notesError='删除失败，请重试'
+    renderLetterCard()
+  }
+}
+
 function promiseCardHtml(pr,isPrimary,extraCount){
   const isDone=pr.status==='done'
   const accepted=isDone||readStore('promise_'+pr.id)==='1'
@@ -1944,10 +2101,57 @@ function syncSideMark(){
   sideMark.classList.toggle('active',bookView==='promises')
   const hasUnreadPromise=PROMISES.some(pr=>pr.status!=='done'&&readStore('promise_'+pr.id)!=='1')
   sideMark.classList.toggle('all-acc',!hasUnreadPromise)
+  echoMark.classList.toggle('active',bookView==='echo'&&echoScope==='board')
+  echoMark.classList.toggle('has-notes',scopeNotes('board').length>0)
+}
+function renderEchoHtml(){
+  const isBoard=echoScope==='board'
+  const curL=LETTERS.find(x=>x.id===echoScope)
+  const heading=isBoard?'星夜回音':`${curL?curL.shortDate:''} · 信尾回音`
+  const backLabel=isBoard?'‹ 返回来信':'‹ 返回原信'
+  const list=scopeNotes(echoScope)
+  const myIds=getMyNoteIds()
+  const itemsHtml=notesLoading&&!notesLoaded
+    ? `<div class="echo-empty">正在读取星河回音…</div>`
+    : (list.length
+        ? list.map(n=>{
+            const isMe=n.author==='me'
+            const who=isMe?'jf':'zzn'
+            const canDel=IS_ADMIN||myIds.has(String(n.id))
+            const delBtn=canDel?`<button type="button" class="echo-del" data-del="${n.id}">删除</button>`:''
+            return `<div class="echo-item ${isMe?'is-me':'is-her'}">`+
+              `<div class="echo-meta"><span class="echo-author">${who}</span><span>${escHtml(fmtTime(n.created_at))}${delBtn?' · '+delBtn:''}</span></div>`+
+              `<div class="echo-text">${escHtml(n.body)}</div></div>`
+          }).join('')
+        : `<div class="echo-empty">${isBoard?'这里还没有回音，写下第一句留给对方吧。':'这封信还没有回音，写一句想说的话吧。'}</div>`)
+  const roleCtrl=`<div class="echo-role-group" role="group" aria-label="选择留言角色">`+
+    `<button type="button" class="echo-role-opt opt-me${postAs==='me'?' active':''}" data-role="me">jf</button>`+
+    `<button type="button" class="echo-role-opt opt-her${postAs==='her'?' active':''}" data-role="her">zzn</button>`+
+    `</div>`
+  return `<div class="pbook-head"><span class="pbook-title">${escHtml(heading)}</span>`+
+    `<div class="echo-head-actions"><button type="button" class="echo-refresh${notesLoading?' spin':''}" data-act="refresh-notes" aria-label="刷新回音">↻</button>`+
+    `<button type="button" class="pbook-back" data-act="to-letter">${backLabel}</button></div></div>`+
+    `<div class="echo-list">${itemsHtml}</div>`+
+    `<form class="echo-form" id="echo-form">`+
+      `<textarea class="echo-input" id="echo-input" maxlength="500" placeholder="写一句想说的话…"></textarea>`+
+      `<div class="echo-bar"><div class="echo-who">${roleCtrl}</div><button type="submit" class="echo-send"${notesSending?' disabled':''}>寄出</button></div>`+
+      `<div class="echo-status">${escHtml(notesError)}</div>`+
+    `</form>`
 }
 function renderLetterCard(dirAnim){
   const paint=()=>{
     syncSideMark()
+    if(bookView==='echo'){
+      const prevInp=$('echo-input'),savedDraft=(!clearDraftOnce&&prevInp)?prevInp.value:'',wasFocused=prevInp&&document.activeElement===prevInp
+      clearDraftOnce=false
+      letterStage.innerHTML=renderEchoHtml()
+      const nextInp=$('echo-input')
+      if(nextInp&&savedDraft)nextInp.value=savedDraft
+      if(nextInp&&wasFocused)nextInp.focus()
+      const list=letterCard.querySelector('.echo-list')
+      if(list)list.scrollTop=list.scrollHeight
+      return
+    }
     if(bookView==='promises'&&PROMISES.length){
       const pr=PROMISES[activePromiseIdx]||PROMISES[0]
       const multiP=PROMISES.length>1
@@ -1969,7 +2173,7 @@ function renderLetterCard(dirAnim){
       const rows=LETTERS.map((it,idx)=>{
         const yh=it.year!==lastY?`<div class="dir-year">${escHtml(it.year)}</div>`:''
         lastY=it.year
-        return yh+`<button type="button" class="dir-item${idx===activeLetterIdx?' cur':''}" data-jump="${idx}"><span>${escHtml(it.lines[0])}</span><small>${escHtml(it.shortDate)}</small></button>`
+        return yh+`<button type="button" class="dir-item${idx===activeLetterIdx?' cur':''}" data-jump="${idx}"><span>${escHtml(it.preview||(it.lines&&it.lines[0])||'')}</span><small>${escHtml(it.shortDate)}</small></button>`
       }).join('')
       letterStage.innerHTML=
         `<div class="pbook-head"><span class="pbook-title">来信目录</span>`+
@@ -1980,14 +2184,25 @@ function renderLetterCard(dirAnim){
     const cur=LETTERS[activeLetterIdx]||LETTERS[0]
     const confessText=typeof cur.confess==='function'?cur.confess():(cur.confess||'')
     const headHtml=`<div class="lt-en">${escHtml(cur.en)}</div>`
-    const bodyHtml=`<div class="lt-body"><p>${cur.lines.map(escHtml).join('<br>')}</p>`+
-      (confessText?`<p class="lt-confess" id="letter-confess">${escHtml(confessText)}</p>`:'')+`</div>`
+    let bodyInner=''
+    const isLong=!!cur.paragraphs
+    if(cur.paragraphs){
+      bodyInner=cur.paragraphs.map(par=>`<p>${par.map(escHtml).join('<br>')}</p>`).join('')
+      if(cur.closing)bodyInner+=`<p class="lt-closing">${escHtml(cur.closing)}</p>`
+    }else{
+      bodyInner=`<p>${cur.lines.map(escHtml).join('<br>')}</p>`
+    }
+    if(confessText)bodyInner+=`<p class="lt-confess" id="letter-confess">${escHtml(confessText)}</p>`
+    const bodyHtml=`<div class="lt-body${isLong?' long':''}">${bodyInner}</div>`
+    const cnt=scopeNotes(cur.id).length
+    const echoBtnTxt=cnt>0?`${cnt} 条回音 · 写一句 ›`:'写句回音 ›'
+    const echoRow=`<div class="echo-entry-row"><button type="button" class="echo-entry-btn" data-act="letter-echo">${echoBtnTxt}</button></div>`
     const navHtml=`<div class="book-nav">`+
       `<button type="button" class="nav-btn${activeLetterIdx>=LETTERS.length-1?' off':''}" data-act="older">‹ 上一封</button>`+
       `<button type="button" class="nav-date" data-act="dir">${escHtml(cur.date)} ▾</button>`+
       `<button type="button" class="nav-btn${activeLetterIdx<=0?' off':''}" data-act="newer">下一封 ›</button>`+
     `</div>`
-    letterStage.innerHTML=headHtml+bodyHtml+navHtml
+    letterStage.innerHTML=`<div class="lt-scroll">${headHtml}${bodyHtml}</div>${echoRow}${navHtml}`
   }
   if(!dirAnim||reduce){paint();return}
   const cls=dirAnim>0?'turn-out':'turn-out-r'
@@ -2000,7 +2215,29 @@ sideMark.addEventListener('click',()=>{
   bookView=bookView==='promises'?'letter':'promises'
   renderLetterCard(1)
 })
+echoMark.addEventListener('click',()=>{
+  keepBgm()
+  if(bookView==='echo'&&echoScope==='board'){bookView='letter';renderLetterCard(-1);return}
+  echoScope='board';bookView='echo'
+  renderLetterCard(1)
+  fetchNotes(true)
+})
+letterCard.addEventListener('submit',e=>{
+  if(e.target&&e.target.id==='echo-form'){
+    e.preventDefault();keepBgm()
+    const inp=$('echo-input')
+    if(inp&&inp.value.trim())submitNote(inp.value)
+  }
+})
 letterCard.addEventListener('click',e=>{
+  const roleBtn=e.target.closest('[data-role]')
+  if(roleBtn){
+    keepBgm();postAs=roleBtn.dataset.role==='me'?'me':'her';writeStore('role',postAs)
+    for(const b of letterCard.querySelectorAll('.echo-role-opt'))b.classList.toggle('active',b.dataset.role===postAs)
+    return
+  }
+  const del=e.target.closest('[data-del]')
+  if(del){keepBgm();deleteNote(del.dataset.del);return}
   const act=e.target.closest('[data-act]')?.dataset.act
   if(act){
     keepBgm()
@@ -2010,6 +2247,11 @@ letterCard.addEventListener('click',e=>{
     if(act==='pnext'&&activePromiseIdx<PROMISES.length-1){activePromiseIdx++;renderLetterCard(1);return}
     if(act==='dir'){bookView='dir';renderLetterCard(1);return}
     if(act==='to-letter'){bookView='letter';renderLetterCard(-1);return}
+    if(act==='letter-echo'){
+      echoScope=(LETTERS[activeLetterIdx]||LETTERS[0]).id
+      bookView='echo';renderLetterCard(1);fetchNotes(true);return
+    }
+    if(act==='refresh-notes'){fetchNotes(false);return}
     return
   }
   const jmp=e.target.closest('[data-jump]')
@@ -2028,8 +2270,10 @@ letterCard.addEventListener('click',e=>{
     playSfx(2,.50,1.06,1100)
   }
 })
-// Touch swipe left/right inside letter card (isolated from background tree drag)
-letterCard.addEventListener('pointerdown',e=>{swipeX=e.clientX})
+letterCard.addEventListener('pointerdown',e=>{
+  if(e.target.closest('textarea,input,button'))return
+  swipeX=e.clientX
+})
 letterCard.addEventListener('pointerup',e=>{
   if(swipeX===null)return
   const dx=e.clientX-swipeX;swipeX=null
@@ -2051,6 +2295,7 @@ function openLetter(){
   letterArmed=false
   letterDlg.showModal()
   syncLetterDock(false)
+  fetchNotes(true)
 }
 function closeLetter(){
   if(!letterDlg.open||letterDlg.classList.contains('leaving'))return
@@ -2102,7 +2347,7 @@ cv.addEventListener('pointerup',e=>{
 })
 cv.onpointercancel=()=>pressed=null
 addEventListener('keydown',e=>{
-  if(deck.open||letterDlg.open||browsing||e.repeat||e.target.tagName==='BUTTON'||!['Enter',' '].includes(e.key))return
+  if(deck.open||letterDlg.open||browsing||e.repeat||['BUTTON','INPUT','TEXTAREA'].includes(e.target.tagName)||!['Enter',' '].includes(e.key))return
   e.preventDefault()
   if(!started)begin()
   else if(free)celebrate(gems.find(g=>!seen.has(g.i))||gems[0])
