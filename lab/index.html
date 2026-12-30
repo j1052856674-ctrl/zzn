@@ -13,8 +13,8 @@
 @font-face{font-family:WinterEN;src:url(../fonts/great-vibes.woff2) format('woff2');font-display:swap}
 @font-face{font-family:LtWenKai;src:url(assets/lt-wenkai.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:LtSerif;src:url(assets/lt-serif4.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:LtSerif;src:url(assets/lt-serif6.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:LtCormorant;src:url(assets/lt-cormorant.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:LtSerif;src:url(../christmas/assets/lt-serif6.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:LtCormorant;src:url(../christmas/assets/lt-cormorant.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 body,html{background:#030c18;margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;color:#ffedc6}
 main{position:fixed;inset:0;isolation:isolate}
@@ -246,6 +246,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 <canvas id="c" tabindex="-1" aria-label="圣诞树"></canvas>
 <button id="open" aria-label="&#28857;&#20142;&#26143;&#26680;"></button>
 <div id="actions" hidden>
+<button type="button" id="fw-show" aria-label="放一场新年烟花" title="放一场新年烟花"><svg viewBox="0 0 24 24"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button>
 <button id="replay" aria-label="重新播放" title="重新播放"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.3 9.5A8.4 8.4 0 1 1 4 15"/></svg></button>
 <button id="mute" aria-label="音乐和音效开关" title="音乐和音效开关" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
 </div>
@@ -295,12 +296,12 @@ function meta(){
     else if(q.has('to'))pair=[q.get('to'),q.get('call')||'']
   }catch{}
   ;[name,call]=[0,1].map(i=>[...(pair[i]||'').trim()].slice(0,16).join(''))
-  title='天天快乐'+(name?'，'+name:'')
+  title='新年快乐'+(name?'，'+name:'')
 }
 meta();addEventListener('hashchange',meta)
 document.fonts.load('26px WinterZH',title+ending).catch(()=>{})
 document.fonts.load('27px Hand',ending+'安全降落一切顺利陪你毕业喜欢').catch(()=>{})
-document.fonts.load('30px WinterEN','Be Happy Every Day').catch(()=>{})
+document.fonts.load('30px WinterEN','Happy New Year 2027').catch(()=>{})
 let W,H,S,D,ox,oy,worldL,worldR,worldT,worldB
 function stops(g,cols){cols.forEach((k,i)=>Array.isArray(k)?g.addColorStop(...k):g.addColorStop(i/(cols.length-1),k));return g}
 function grad(g,x,y,u,v,...colors){return stops(g.createLinearGradient(x,y,u,v),colors)}
@@ -705,63 +706,56 @@ void main(){
   float k=exp(-r*(6.6-3.2*blur))+.12*exp(-r*3.);
   frag=vec4(glow.rgb,k*glow.a);
 }`
+// Pure deep starry night sky (no cone / no sci-fi ring) + 7 gentle constellation song stars above the sea horizon
+const CONSTELLATION_POS=[
+  [225, 224], // 0: Mars crowning star (upper center)
+  [104, 294], // 1: 多远都要在一起
+  [344, 282], // 2: 可爱女人
+  [158, 376], // 3: 简单爱
+  [292, 368], // 4: 开不了口
+  [112, 466], // 5: 小宇
+  [330, 456], // 6: 浪漫手机
+]
 function starwood(){
   const r=rng(81292),data=[]
-  const palette=[[1,.72,.83],[.78,.89,1],[1,.95,.85],[.5,.78,1],[.95,.76,1],[1,.57,.52]]
-  for(let i=0;i<forest.length;i++){
-    const [u,x,z,a,f,s,col]=forest[i]
-    data.push(x,-236+419*u,z,[2.4,3.43,4.8][s],...palette[col],.61,u,r(),a,f)
-    if(i%41===0)data.push(x,-236+419*u,z,13,...palette[col],.066,u,r(),a,f)
-  }
-  for(let i=0;i<1200;i++){
-    const u=i/1200,angle0=u*TURN-PI*.58,R=169*pow(1-u,.86)
-    const x=cos(angle0)*R,y=-236+419*u,z=sin(angle0)*R
-    for(let j=0;j<2;j++){
-      const s=j===0?0:j===1?6:13,ph=T*r()
-      data.push(x+(r()-.5)*s,y+(r()-.5)*s,z+(r()-.5)*s,[4.6,2.6,1.9][j],
-        ...palette[j===2?4:(cos(u*19)>.23?0:1)],[.32,.61,.5][j],u,-1,ph,1)
-    }
-    if(i%3===0)data.push(x,y,z,15,...palette[1],.038,u,-1,0,0)
-  }
-  const treeCount=data.length/12
-  // Points live on both sides of the focal plane, out past every edge of the screen.
-  for(let i=0;i<3350;i++){
-    const a=T*r(),z=2*r()-1,d=sqrt(1-z*z)
-    const R=180+r()**.68*2110,x=R*d*cos(a),y=R*z,v=R*d*sin(a)
-    const m=r()**6,lum=.19+.43*r()+.33*m,col=[1,1,2,3,4,1,0][i%7]
-    const ph=T*r(),speed=.37+r()*.94,drift=6+34*r()
-    data.push(x,y,v,2.3+4.4*m,...palette[col],lum,-1,drift,ph,speed)
-    if(m>.50)data.push(x,y,v,12+13*m,...palette[col],.046+.097*m,-1,drift,ph,speed)
-  }
-  // A loose, rippled spiral intersects the lower branches, curls past the lens and trails into the distance.
+  const palette=[[1,.78,.86],[.80,.90,1],[1,.95,.85],[.58,.82,1],[.92,.82,1],[1,.66,.58]]
   const gauss=()=>sqrt(-2*Math.log(max(1e-8,r())))*cos(T*r())
-  for(let j=0;j<340;j++){
-    const u=r(),a=PI*(j%2)+.32+4.18*u+gauss()*.11,R=104+813*u**1.58
-    const spread=(.036+.17*r()**2)*R
-    const h=-202+.43*R*sin(a-.59)+.17*R*sin(3*a+u*3)+.14*R
-    const c0=[1,1,3,4,0,1,1,2][j%8]
-    for(let k=0;k<14;k++){
-      const w=spread*(.12+1.32*r()),m=r()**11
+  const treeCount=0
+  // Distant 3D deep-space stars
+  for(let i=0;i<3100;i++){
+    const a=T*r(),z=2*r()-1,d=sqrt(1-z*z)
+    const R=220+r()**.68*2150,x=R*d*cos(a),y=R*z,v=R*d*sin(a)
+    const m=r()**6,lum=.16+.36*r()+.28*m,col=[1,1,2,3,4,1,0][i%7]
+    const ph=T*r(),speed=.35+r()*.85,drift=4+24*r()
+    data.push(x,y,v,2.1+3.8*m,...palette[col],lum,-1,drift,ph,speed)
+    if(m>.56)data.push(x,y,v,10+11*m,...palette[col],.038+.072*m,-1,drift,ph,speed)
+  }
+  // Subtle distant Milky Way veil
+  for(let j=0;j<240;j++){
+    const u=r(),a=PI*(j%2)+.32+4.18*u+gauss()*.12,R=160+820*u**1.55
+    const spread=(.04+.18*r()**2)*R
+    const h=-140+.38*R*sin(a-.59)+.12*R
+    const c0=[1,1,3,4,2][j%5]
+    for(let k=0;k<10;k++){
+      const w=spread*(.14+1.25*r()),m=r()**11
       const x=R*cos(a)+gauss()*w,z=R*sin(a)+gauss()*w
-      const y=h+gauss()*(7+w*.75),ph=T*r()
-      data.push(x,y,z,2.02+2.87*m,...palette[c0],.31+.43*m+.22*r(),-2,1+w*.11,ph,.44+r())
-      if(k===1)data.push(x,y,z,17,...palette[c0],.06,-2,1+w*.11,ph,.44)
+      const y=h+gauss()*(8+w*.75),ph=T*r()
+      data.push(x,y,z,1.9+2.4*m,...palette[c0],.20+.30*m+.14*r(),-2,1+w*.08,ph,.38+r())
     }
   }
   return {treeCount,positions:new Float32Array(data)}
 }
 function stage(eye,at){
-  const elev=mix(alt,.153+.097*sin(alt),smooth(1.1,3.5,at))
-  return {yaw:eye.yaw,elev,depth:eye.cam/8}
+  const elev=mix(alt,.08+.08*sin(alt),smooth(1.1,3.5,at))
+  return {yaw:eye.yaw*.55,elev,depth:eye.cam/8}
 }
 let pulsePose=null,layerRender
 function projectGem(g,time){
-  const {yaw,elev,depth}=pulsePose,i=g.i
-  const theta=i*2.63+.28+yaw
-  const x=i?(26+i*16)*sin(theta):0, z=i?-(26+i*16)*cos(theta):0
-  const y=405-(i?TOP+26+62*i+3*sin(1.5*time+i):TOP)
-  const lens=1.032*H/S, k=lens/(lens*depth-(y*sin(elev)+z*cos(elev)))
-  g.x=225+x*k;g.y=405-(y*cos(elev)-z*sin(elev))*k
+  const [bx,by]=CONSTELLATION_POS[g.i]
+  // Subtle parallax with user sky drag + gentle breathing float
+  const px=sin(angle*.55)*12*(g.i%2===0?1:-1)
+  const py=sin(time*(1.1+g.i*.13)+g.i*1.7)*2.6
+  g.x=bx+px; g.y=by+py
 }
 
 function createDepth(canvas){
@@ -1338,33 +1332,50 @@ function drawTree(time,fade){
   }
 }
 function gemLights(time,fade){
-  if(t<5.62||fade<=0)return
-  const peak=bell(t,5.96,.34),show=smooth(5.76,6.18,t)*fade,topLit=seen.has(0)
-  if(layerRender)projectGem(gems[0],time)
+  if(t<5.4||fade<=0)return
+  const show=smooth(5.5,6.5,t)*fade
+  // Update all 7 positions first
+  for(let i=0;i<7;i++){
+    const g=gems[i]
+    if(layerRender)projectGem(g,time)
+    else{const [bx,by]=CONSTELLATION_POS[i]; g.x=bx; g.y=by+sin(time*1.2+i)*2.4}
+  }
+  // Whisper-faint constellation thread connecting the 7 stars (subtle poetic anchor, never loud)
+  c.save()
+  c.strokeStyle='rgba(218,228,248,.075)'; c.lineWidth=.85
+  c.beginPath()
+  const order=[5,3,1,0,2,4,6]
+  for(let k=0;k<order.length;k++){
+    const g=gems[order[k]]
+    if(k===0)c.moveTo(g.x,g.y); else c.lineTo(g.x,g.y)
+  }
+  c.globalAlpha=show; c.stroke(); c.restore()
+
+  // Render the 7 constellation stars
+  const topLit=seen.has(0)
   if(topLit){
-    aura(c,gems[0].x,gems[0].y,32,34,'#ffd699',show*.12)
-    star(gems[0].x,gems[0].y,9.2,show*.52,3)
+    aura(c,gems[0].x,gems[0].y,22,22,'#ffd89c',show*.10)
+    star(gems[0].x,gems[0].y,6.5,show*.42,3)
   }else{
-    aura(c,gems[0].x,gems[0].y,54+peak*68,58+peak*74,'#fcd1dd',show*(.22+.26*peak+.07*sin(time*1.9)))
-    star(gems[0].x,gems[0].y,13.5+4.5*peak+2.0*sin(time*1.55),show*.88,1)
+    const p0=.5+.5*sin(time*1.6)
+    aura(c,gems[0].x,gems[0].y,34+10*p0,34+10*p0,'#ffe4be',show*(.16+.08*p0))
+    star(gems[0].x,gems[0].y,10.5+1.8*p0,show*(.78+.16*p0),1)
   }
   for(let i=1;i<7;i++){
     const g=gems[i]
-    g.x=225+(26+i*16)*sin(angle+i*2.63+.28)
-    g.y=TOP+26+62*i+3*sin(1.5*time+i)
-    if(layerRender)projectGem(g,time)
-    const k=fade*smooth(5.68+i*.11,6.2+i*.11,t),pulse=.5+.5*cos(time*2.1-i*.75)
-    const lit=seen.has(i),pop=3.2*bell(time-g.age,.22,.12)
+    const k=fade*smooth(5.55+i*.11,6.15+i*.11,t), pulse=.5+.5*cos(time*1.85-i*.9)
+    const lit=seen.has(i), pop=2.8*bell(time-g.age,.22,.12)
     if(k>0){
       if(lit){
-        star(g.x,g.y,2.8+pop,k*.24,3,.07)
+        star(g.x,g.y,2.6+pop,k*.24,3,.06)
       }else{
-        aura(c,g.x,g.y,20+10*pulse,20+10*pulse,'#ffe8c2',k*(.12+.15*pulse))
-        star(g.x,g.y,7.6+2.4*pulse+pop,k*(.66+.30*pulse),1,.09)
+        aura(c,g.x,g.y,17+8*pulse,17+8*pulse,'#ffe8c6',k*(.10+.12*pulse))
+        star(g.x,g.y,6.4+1.8*pulse+pop,k*(.62+.28*pulse),1,.08)
       }
     }
   }
 }
+
 // Camera, gas and foreground parallax. The clouds are seeded light fields generated once in small slices.
 const fxSpace=(()=>{
   const random=rng(3190),gas=[null,null]
@@ -1650,7 +1661,7 @@ function lines(){
   const sz=clamp(20/S,27,39)
   if(base>.12&&document.title!==title)document.title=title
   lettering(title,y,sz,a*.84,hand,1.55,'#ecdfd2',348)
-  lettering('Be Happy Every Day',y+36,sz*.82,a*.67*smooth(6.67,7.73,t),en,0,'#d9bbcb')
+  lettering('Happy New Year 2027',y+36,sz*.78,a*.67*smooth(6.67,7.73,t),en,0,'#d9bbcb')
   if(hit){
     const age=elapsed-hit.when
     wishTrail(age,top)
@@ -1780,7 +1791,7 @@ function begin(){
   finalAt=Infinity;hit=null;fire=-30;angle=spin=0;extraTurn=0;tapTime=-12
   startButton.hidden=true;$('actions').hidden=false
   for(const g of gems)g.age=-50;cv.tabIndex=0;cv.setAttribute('aria-label',title)
-  song.preload='auto';song.volume=BGM_BASE;play();wakeTone();syncPreview();size()
+  song.preload='auto';song.volume=BGM_BASE;play();wakeTone();seasideFX.startOpening();syncPreview();size()
 }
 startButton.addEventListener('click',begin)
 $('mute').onclick=()=>{
@@ -1789,8 +1800,9 @@ $('mute').onclick=()=>{
 }
 $('replay').onclick=()=>{
   hush();song.pause();song.currentTime=0;started=false;free=false;elapsed=0;t=-1;pressed=null
-  cv.tabIndex=-1;$('actions').hidden=true;document.title='星河';cv.setAttribute('aria-label','圣诞树');startButton.hidden=false;introClock=0;speak('');angle=extraTurn=spin=0;last=0;syncLetterDock(false);syncPreview();size()
+  cv.tabIndex=-1;$('actions').hidden=true;document.title='星河';cv.setAttribute('aria-label','圣诞树');startButton.hidden=false;introClock=0;speak('');angle=extraTurn=spin=0;last=0;seasideFX.reset();syncLetterDock(false);syncPreview();size()
 }
+$('fw-show').onclick=()=>{if(!started||deck.open||letterDlg.open)return;keepBgm();seasideFX.startShow()}
 const tracks=[
  ['一起去火星吧','','','','#d968523e'],
  ['爱能克服远距离','多远都要在一起','邓紫棋','异地不算问题','#9862bd4d'],
@@ -1939,6 +1951,17 @@ $('fold').onclick=foldCard
 const letterDock=$('letter-dock'),letterDlg=$('letter-dialog'),letterCard=$('letter-card'),letterStage=$('letter-stage'),sideMark=$('side-mark'),echoMark=$('echo-mark')
 const LETTERS=[
   {
+    id:'2027-01-01',
+    year:'2027',
+    en:'Happy New Year',
+    date:'2027.01.01',
+    shortDate:'1 月 1 日',
+    preview:'新的一年，一起看场烟花',
+    lines:['新的一年零点到了，','愿你自在安稳，','愿每一个普通的日子都有光。'],
+    confess:()=>'2027，新年快乐，'+(name||'你')+'。',
+    hasFireworkBtn:true
+  },
+  {
     id:'2026-12-28',
     year:'2026',
     en:'December 28',
@@ -1984,7 +2007,7 @@ const SB_URL='https://dnkaqlcnvtfynnqdcfoa.supabase.co/rest/v1/star_notes'
 const SB_KEY='sb_publishable_ago4IOiSs42wGjQvRpsEoA_0ut-NUdP'
 const URL_PARAMS=new URLSearchParams(location.search)
 const IS_ADMIN=URL_PARAMS.get('me')==='1'
-const STORE_PREFIX='zzn_lab_v1_'
+const STORE_PREFIX='zzn_star_v2_'
 const readStore=k=>{try{return localStorage.getItem(STORE_PREFIX+k)}catch{return null}}
 const writeStore=(k,v)=>{try{localStorage.setItem(STORE_PREFIX+k,v)}catch{}}
 const getMyNoteIds=()=>{try{return new Set(JSON.parse(readStore('my_ids')||'[]').map(String))}catch{return new Set()}}
@@ -2036,7 +2059,7 @@ async function fetchNotes(silent){
     if(letterDlg.open&&mySeq===notesSeq)renderLetterCard()
   }
 }
-async function submitNote(text){
+async function submitNote(text){notesError='Demo 演示模式暂不写入正式留言库';renderLetterCard();return;
   const body=(text||'').trim()
   if(!body||notesSending)return
   ++notesSeq
@@ -2064,7 +2087,7 @@ async function submitNote(text){
     if(list)list.scrollTop=list.scrollHeight
   }
 }
-async function deleteNote(id){
+async function deleteNote(id){notesError='Demo 演示模式暂不修改正式留言库';renderLetterCard();return;
   if(!IS_ADMIN&&!getMyNoteIds().has(String(id)))return
   try{
     const r=await fetch(`${SB_URL}?id=eq.${encodeURIComponent(id)}`,{
@@ -2196,7 +2219,8 @@ function renderLetterCard(dirAnim){
     const bodyHtml=`<div class="lt-body${isLong?' long':''}">${bodyInner}</div>`
     const cnt=scopeNotes(cur.id).length
     const echoBtnTxt=cnt>0?`${cnt} 条回音 · 写一句 ›`:'写句回音 ›'
-    const echoRow=`<div class="echo-entry-row"><button type="button" class="echo-entry-btn" data-act="letter-echo">${echoBtnTxt}</button></div>`
+    const fwBtn=cur.hasFireworkBtn?`<button type="button" class="echo-entry-btn" data-act="watch-fw" style="margin-right:auto">一起看场烟花 ✦</button>`:''
+    const echoRow=`<div class="echo-entry-row">${fwBtn}<button type="button" class="echo-entry-btn" data-act="letter-echo">${echoBtnTxt}</button></div>`
     const navHtml=`<div class="book-nav">`+
       `<button type="button" class="nav-btn${activeLetterIdx>=LETTERS.length-1?' off':''}" data-act="older">‹ 上一封</button>`+
       `<button type="button" class="nav-date" data-act="dir">${escHtml(cur.date)} ▾</button>`+
@@ -2247,6 +2271,7 @@ letterCard.addEventListener('click',e=>{
     if(act==='pnext'&&activePromiseIdx<PROMISES.length-1){activePromiseIdx++;renderLetterCard(1);return}
     if(act==='dir'){bookView='dir';renderLetterCard(1);return}
     if(act==='to-letter'){bookView='letter';renderLetterCard(-1);return}
+    if(act==='watch-fw'){closeLetter();setTimeout(()=>seasideFX.startShow(),260);return}
     if(act==='letter-echo'){
       echoScope=(LETTERS[activeLetterIdx]||LETTERS[0]).id
       bookView='echo';renderLetterCard(1);fetchNotes(true);return
@@ -2342,8 +2367,10 @@ cv.addEventListener('pointerup',e=>{
     if(d<best){best=d;pick=g}
   }
   if(pick)celebrate(pick)
-  else if(elapsed-tapTime<.4){fire=elapsed;tapTime=-12;playSfx(1,.42,1.12,700)}
-  else tapTime=elapsed
+  else{
+    fire=elapsed
+    seasideFX.launch(clamp(pressedX,55,395), clamp(pressedY,125,470), {scale:1.05+Math.random()*.18})
+  }
 })
 cv.onpointercancel=()=>pressed=null
 addEventListener('keydown',e=>{
@@ -2589,6 +2616,442 @@ const choreoFX = (() => {
   };
 })();
 
+
+// Cinema-Grade Offscreen-Trail Seaside Fireworks + Rippling Ocean Reflection Engine
+// Uses a dedicated fade-trail offscreen canvas (destination-out) for genuine velvety curved arcs,
+// blackbody temperature cooling, illuminated smoke puffs, distant coastal lights, and live water ripples.
+const seasideFX=(()=>{
+  const FW_W=560, FW_H=620, HORIZON=594, OFFSET_X=55
+  const fwCv=document.createElement('canvas'); fwCv.width=FW_W; fwCv.height=FW_H
+  const fx=fwCv.getContext('2d')
+
+  const shells=[], sparks=[], smokes=[], crackles=[]
+  let nextAuto=0, showQueue=[], horizonGlow=0, horizonCol='#ffbe72'
+
+  // Realistic high-altitude Japanese/coastal pyrotechnic color recipes (richly saturated blackbody cooling, never whiteout!)
+  const recipes=[
+    // 0: Kamuro Imperial Gold Willow (signature weeping liquid gold -> amber ember)
+    {hot:'#ffefb8', main:'#ffbe44', cool:'#df721e', ember:'#8c320d', smoke:'#e89f44', inner:'#fff0b0'},
+    // 1: Sakura Rose Peony (warm sakura pink -> deep rose -> gold pistil)
+    {hot:'#ffd6e8', main:'#ff74a8', cool:'#d83e7c', ember:'#7d1e48', smoke:'#e86a9e', inner:'#ffd478'},
+    // 2: Moonlight Sapphire + Gold Core (luminous starlight blue -> deep azure)
+    {hot:'#c8ecff', main:'#4eb4ff', cool:'#2664dc', ember:'#143082', smoke:'#4b94ec', inner:'#ffd66e'},
+    // 3: Warm Champagne & Ice Silver Strobe (luxury amber gold -> soft silver)
+    {hot:'#fff0c6', main:'#ffc966', cool:'#cf7f30', ember:'#783a14', smoke:'#dea256', inner:'#9ed8ff'},
+    // 4: Lilac Pearl & Blush (ethereal lavender -> rich violet -> blush)
+    {hot:'#e8d2ff', main:'#b274ff', cool:'#723cd4', ember:'#3d1c7c', smoke:'#9666e0', inner:'#ffa4c8'},
+  ]
+
+  // Organic distant coastal town light clusters (irregular warm clusters + dark bays for photorealistic scale!)
+  const coastLights=(()=>{
+    const r=rng(9042), pts=[]
+    const clusters=[[42,58,8],[205,46,6],[348,68,9]]
+    for(const [cx,span,cnt] of clusters){
+      for(let i=0;i<cnt;i++){
+        pts.push({x:cx+(r()-.5)*span, y:HORIZON-1.2-r()*2.8, sz:.55+r()*.95, warm:r()<.85, ph:r()*T, b:.35+.65*r()})
+      }
+    }
+    return pts
+  })()
+
+  function realisticBoom(scale=1){
+    if(song.muted||document.hidden||!audioCtx||!master||audioCtx.state!=='running')return
+    try{
+      const now=audioCtx.currentTime
+      // 1. Deep distant coastal cannon thump (sub-bass chest resonance)
+      const osc=audioCtx.createOscillator(), og=audioCtx.createGain()
+      osc.type='sine'
+      osc.frequency.setValueAtTime(102+Math.random()*22, now)
+      osc.frequency.exponentialRampToValueAtTime(30, now+.42)
+      og.gain.setValueAtTime(.001, now)
+      og.gain.linearRampToValueAtTime(.24*min(1.35,scale), now+.018)
+      og.gain.exponentialRampToValueAtTime(.0006, now+.52)
+      osc.connect(og); og.connect(master); osc.start(now); osc.stop(now+.54)
+
+      // 2. Rolling open-ocean air pressure echo
+      const dur=1.15, len=Math.floor(audioCtx.sampleRate*dur)
+      const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), ch=buf.getChannelData(0)
+      for(let i=0;i<len;i++){
+        const p=i/len
+        ch[i]=(Math.random()*2-1)*exp(-p*3.8)*(p<.02?p/.02:1)
+      }
+      const src=audioCtx.createBufferSource(); src.buffer=buf
+      const lp=audioCtx.createBiquadFilter(); lp.type='lowpass'
+      lp.frequency.setValueAtTime(320,now); lp.frequency.exponentialRampToValueAtTime(75,now+1.05)
+      const g=audioCtx.createGain(); g.gain.value=.22*min(1.3,scale)
+      src.connect(lp); lp.connect(g); g.connect(master); src.start(now)
+
+      // 3. Soft high-altitude sparkling crackle tail
+      const cDur=.75, cLen=Math.floor(audioCtx.sampleRate*cDur)
+      const cBuf=audioCtx.createBuffer(1,cLen,audioCtx.sampleRate), cCh=cBuf.getChannelData(0)
+      for(let i=0;i<cLen;i++){
+        const p=i/cLen
+        cCh[i]=(Math.random()<.028?(Math.random()*2-1):0)*sin(p*PI)*.48
+      }
+      const cSrc=audioCtx.createBufferSource(); cSrc.buffer=cBuf
+      const bp=audioCtx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=3400; bp.Q.value=1.1
+      const cg=audioCtx.createGain(); cg.gain.value=.11*min(1.25,scale)
+      cSrc.connect(bp); bp.connect(cg); cg.connect(master); cSrc.start(now+.48)
+    }catch{}
+  }
+
+  function launch(tx,ty,opts={}){
+    const rec=recipes[opts.pal!==undefined?opts.pal:floor(Math.random()*recipes.length)]
+    const sx=tx+(Math.random()-.5)*42, sy=HORIZON-2
+    shells.push({
+      x:sx, y:sy, ox:sx, oy:sy, sx, sy, tx, ty,
+      t:0, dur:opts.dur||(.78+Math.random()*.22),
+      rec, kind:opts.kind||(Math.random()<.55?'kamuro':(Math.random()<.55?'double':'strobe')),
+      scale:opts.scale||1.05, silent:!!opts.silent,
+      sway:(Math.random()-.5)*16
+    })
+  }
+
+  function burst(sh){
+    if(!sh.silent)realisticBoom(sh.scale)
+    horizonGlow=min(.42, horizonGlow+.16*sh.scale)
+    horizonCol=sh.rec.main
+
+    // Illuminated pyrotechnic smoke cloud (subtle real-world atmospheric air scatter!)
+    smokes.push({
+      x:sh.tx, y:sh.ty, r:38*sh.scale, maxR:155*sh.scale,
+      col:sh.rec.smoke, core:sh.rec.hot, age:0, life:1.35
+    })
+
+    const isKamuro=sh.kind==='kamuro'
+    const isDouble=sh.kind==='double'
+    const isStrobe=sh.kind==='strobe'
+    const count=Math.round((isKamuro?145:(isDouble?115:130))*sh.scale)
+
+    // True 3D spherical shell projection (slightly asymmetric real gunpowder spread!)
+    for(let i=0;i<count;i++){
+      const u=Math.random()*2-1, phi=Math.random()*T, s=sqrt(max(0,1-u*u))
+      const asym=.84+Math.random()*.30
+      const baseSpd=(isKamuro?322:(isDouble?288:298))*asym*sh.scale
+      // 3D depth factor z in [-1, 1] slightly modulates brightness & size for genuine spherical volume!
+      const z=s*sin(phi), depthScale=.78+.22*z
+      const vx=s*cos(phi)*baseSpd
+      const vy=u*baseSpd*.94 - (isKamuro?28:14)
+      const life=(isKamuro?3.15:(isStrobe?2.55:2.25))*(.78+Math.random()*.42)
+      sparks.push({
+        x:sh.tx, y:sh.ty, ox:sh.tx, oy:sh.ty,
+        vx, vy,
+        drag:isKamuro?2.05:(isStrobe?2.35:2.20),
+        grav:isKamuro?78:(isStrobe?54:62),
+        age:0, life,
+        sz:(1.15+Math.random()*.95)*depthScale*min(1.25,sh.scale),
+        rec:sh.rec,
+        useInner:false,
+        strobe:isStrobe||(isKamuro&&Math.random()<.28),
+        shed:isKamuro&&Math.random()<.35, // weeping willow sheds tiny warm embers as it falls!
+        endPop:(isKamuro||isStrobe)&&Math.random()<.16,
+        tw:Math.random()*T, depth:depthScale
+      })
+    }
+
+    // Inner contrasting pistil sphere (double-shell peony!)
+    if(isDouble){
+      const inCount=Math.round(58*sh.scale)
+      for(let i=0;i<inCount;i++){
+        const u=Math.random()*2-1, phi=Math.random()*T, s=sqrt(max(0,1-u*u))
+        const spd=138*(.86+Math.random()*.24)*sh.scale
+        sparks.push({
+          x:sh.tx, y:sh.ty, ox:sh.tx, oy:sh.ty,
+          vx:s*cos(phi)*spd, vy:u*spd*.94 - 8,
+          drag:2.55, grav:40,
+          age:0, life:1.35+Math.random()*.4,
+          sz:(1.05+Math.random()*.75)*min(1.2,sh.scale),
+          rec:sh.rec, useInner:true, strobe:true, shed:false, endPop:false,
+          tw:Math.random()*T, depth:.92
+        })
+      }
+    }
+  }
+
+  // Opening choreography: staggered, unhurried, museum-grade seaside New Year bloom (never washed-out white!)
+  function startOpening(){
+    reset()
+    const openScript=[
+      {at:0.08, tx:225, ty:208, dur:0.86, pal:0, kind:'kamuro', scale:1.18}, // Hero golden willow rises from sea
+      {at:1.25, tx:116, ty:252, dur:0.82, pal:1, kind:'double', scale:0.98}, // Sakura rose double peony left
+      {at:1.75, tx:336, ty:236, dur:0.84, pal:2, kind:'strobe', scale:1.02}, // Moonlight sapphire strobe right
+      {at:2.75, tx:225, ty:182, dur:0.90, pal:3, kind:'kamuro', scale:1.26}, // Grand champagne willow crown
+    ]
+    for(const item of openScript)showQueue.push(item)
+  }
+
+  // 14-second Seaside Grand Finale Show (staggered spatial breathing, zero whiteout, lush ocean reflections!)
+  function startShow(){
+    showQueue=[]
+    const script=[
+      [0.05, 132, 240, 0, 'kamuro', 1.05],
+      [0.65, 326, 224, 2, 'double', 1.02],
+      [1.55, 225, 188, 1, 'kamuro', 1.18],
+      [2.65, 96,  272, 3, 'strobe', 0.96],
+      [3.15, 354, 260, 4, 'double', 0.98],
+      [4.15, 178, 200, 0, 'kamuro', 1.15],
+      [4.85, 286, 208, 2, 'strobe', 1.12],
+      [5.95, 225, 172, 0, 'kamuro', 1.28],
+      [7.10, 114, 232, 1, 'double', 1.08],
+      [7.55, 338, 228, 3, 'kamuro', 1.08],
+      [8.65, 165, 195, 4, 'strobe', 1.14],
+      [9.10, 290, 195, 0, 'kamuro', 1.16],
+      // Grand Golden Kamuro Trio Finale cascading into the sea
+      [10.20, 112, 230, 0, 'kamuro', 1.15],
+      [10.45, 338, 230, 3, 'kamuro', 1.15],
+      [10.85, 225, 166, 0, 'kamuro', 1.34],
+    ]
+    for(const it of script)showQueue.push({at:elapsed+it[0], tx:it[1], ty:it[2], pal:it[3], kind:it[4], scale:it[5]})
+  }
+
+  function stepFireworks(dt){
+    const stepDt=min(dt,.045)
+    // Ambient seaside night firework every 5.8..9.2s when idle
+    if(free&&!deck.open&&!letterDlg.open&&!showQueue.length){
+      if(!nextAuto)nextAuto=elapsed+4.2
+      if(elapsed>=nextAuto){
+        const side=Math.random()<.5
+        const tx=side?(82+Math.random()*92):(276+Math.random()*92)
+        const ty=176+Math.random()*110
+        launch(tx,ty,{scale:.94+Math.random()*.18})
+        nextAuto=elapsed+5.8+Math.random()*3.4
+      }
+    }
+    while(showQueue.length&&elapsed>=showQueue[0].at){
+      const it=showQueue.shift()
+      launch(it.tx,it.ty,it)
+    }
+    if(horizonGlow>.002)horizonGlow*=exp(-2.8*stepDt)
+
+    // 1. Gently fade the offscreen trail canvas (destination-out creates authentic velvety curved firework arcs!)
+    const fadeAmt=1-exp(-4.0*stepDt)
+    fx.save()
+    fx.globalCompositeOperation='destination-out'
+    fx.fillStyle=`rgba(0,0,0,${clamp(fadeAmt,.035,.22)})`
+    fx.fillRect(0,0,FW_W,FW_H)
+    fx.restore()
+
+    // 2. Advance ascending shells (drawn directly on main canvas as delicate short comet sparks — NO tall sticks on fwCv!)
+    for(let i=shells.length-1;i>=0;i--){
+      const sh=shells[i]
+      sh.ox=sh.x; sh.oy=sh.y
+      sh.t+=stepDt
+      const p=clamp(sh.t/sh.dur), ease=1-pow(1-p,2.15)
+      sh.x=mix(sh.sx,sh.tx,p)+sin(p*PI)*sh.sway*(1-p)
+      sh.y=mix(sh.sy,sh.ty,ease)
+      // Delicate shedding micro-sparks along the climb
+      if(Math.random()<.35&&crackles.length<260){
+        crackles.push({x:sh.x+(Math.random()-.5)*3,y:sh.y+3,vx:(Math.random()-.5)*12,vy:10+Math.random()*18,age:0,life:.22,sz:.9,col:'#ffbe76'})
+      }
+      if(p>=1){burst(sh); shells.splice(i,1)}
+    }
+
+    // 3. Draw falling pyrotechnic stars onto trail canvas (source-over prevents whiteout blowouts!)
+    fx.save()
+    fx.lineCap='round'
+    for(let i=sparks.length-1;i>=0;i--){
+      const sp=sparks[i]
+      sp.ox=sp.x; sp.oy=sp.y
+      sp.age+=stepDt
+      const p=sp.age/sp.life
+      if(p>=1){
+        if(sp.endPop&&crackles.length<320){
+          for(let k=0;k<3;k++){
+            const a=Math.random()*T, v=18+Math.random()*34
+            crackles.push({x:sp.x,y:sp.y,vx:cos(a)*v,vy:sin(a)*v,age:0,life:.22+Math.random()*.18,sz:1.25,col:'#fff6dc'})
+          }
+        }
+        sparks.splice(i,1); continue
+      }
+      const damp=exp(-sp.drag*stepDt)
+      sp.vx*=damp; sp.vy=sp.vy*damp + sp.grav*stepDt
+      sp.x+=sp.vx*stepDt; sp.y+=sp.vy*stepDt
+      // Stop sparks gracefully if they reach the ocean horizon
+      if(sp.y>=HORIZON-2){sparks.splice(i,1); continue}
+
+      // Authentic richly saturated blackbody color cooling curve (no whiteout!)
+      let col
+      if(sp.useInner) col=p<.08?sp.rec.hot:sp.rec.inner
+      else if(p<.05) col=sp.rec.hot
+      else if(p<.56) col=sp.rec.main
+      else if(p<.82) col=sp.rec.cool
+      else col=sp.rec.ember
+
+      const env=(1-smooth(.52,1,p))*sp.depth
+      const flicker=sp.strobe&&p>.38 ? (sin(elapsed*28+sp.tw)>0?1:.12) : (.82+.18*sin(elapsed*12+sp.tw))
+      const a=env*flicker
+      if(a>.02){
+        fx.globalCompositeOperation='source-over'
+        fx.globalAlpha=min(.95,a*.90)
+        fx.beginPath()
+        fx.moveTo(sp.ox+OFFSET_X, sp.oy)
+        fx.lineTo(sp.x+OFFSET_X, sp.y)
+        fx.strokeStyle=col
+        fx.lineWidth=sp.sz*(1.05-p*.42)
+        fx.stroke()
+        // Subtle tinted hot pinpoint head (preserves rich gold / rose / sapphire hue!)
+        if(p<.68){
+          fx.globalCompositeOperation='lighter'
+          fx.globalAlpha=a*(p<.15?.26:.18)
+          fx.fillStyle=col
+          fx.beginPath(); fx.arc(sp.x+OFFSET_X, sp.y, sp.sz*(.68-p*.28), 0, T); fx.fill()
+        }
+      }
+      // Weeping willow sheds delicate ember dust along its downward curve
+      if(sp.shed&&p>.28&&p<.82&&Math.random()<.16&&crackles.length<320){
+        crackles.push({x:sp.x,y:sp.y,vx:sp.vx*.2+(Math.random()-.5)*10,vy:12+Math.random()*16,age:0,life:.32,sz:.95,col:sp.rec.cool})
+      }
+    }
+
+    // 4. Micro-embers & silver crackle pops
+    for(let i=crackles.length-1;i>=0;i--){
+      const cr=crackles[i]; cr.age+=stepDt
+      const p=cr.age/cr.life
+      if(p>=1){crackles.splice(i,1); continue}
+      cr.x+=cr.vx*stepDt; cr.y+=cr.vy*stepDt
+      fx.globalCompositeOperation='lighter'
+      fx.globalAlpha=(1-p)*(.55+.45*sin(cr.age*42))*.75
+      fx.fillStyle=cr.col
+      fx.beginPath(); fx.arc(cr.x+OFFSET_X, cr.y, cr.sz*(1-p*.4), 0, T); fx.fill()
+    }
+    fx.restore()
+
+    // Update smoke clouds
+    for(let i=smokes.length-1;i>=0;i--){
+      smokes[i].age+=stepDt
+      if(smokes[i].age>=smokes[i].life)smokes.splice(i,1)
+    }
+  }
+
+  function drawScene(dt,fade){
+    if(reduce||!started||fade<=.01)return
+    stepFireworks(dt)
+    const seaVis=smooth(.45,1.8,t)*fade
+
+    // A. Subtle atmospheric horizon twilight & firework sky illumination
+    c.save()
+    if(seaVis>.01){
+      const hg=c.createLinearGradient(0,HORIZON-115,0,HORIZON)
+      hg.addColorStop(0,'rgba(8,18,38,0)')
+      hg.addColorStop(1,`rgba(18,32,62,${(.32*seaVis).toFixed(3)})`)
+      c.fillStyle=hg; c.fillRect(worldL,HORIZON-115,W/S,115)
+    }
+    if(horizonGlow>.004){
+      c.globalCompositeOperation='lighter'
+      aura(c,225,HORIZON-12,280,120,horizonCol,horizonGlow*fade*.28)
+    }
+
+    // B. Soft illuminated pyrotechnic smoke clouds behind the crisp sparks
+    c.globalCompositeOperation='lighter'
+    for(const sm of smokes){
+      const p=sm.age/sm.life
+      const r=mix(sm.r,sm.maxR,1-pow(1-p,2.2))
+      const a=sin(p*PI)*(1-p)*.22*fade
+      if(a>.003)aura(c,sm.x,sm.y,r,r*.92,sm.col,a)
+      if(p<.22){
+        const flashA=(1-p/.22)*(1-p/.22)*.34*fade
+        aura(c,sm.x,sm.y,r*.45,r*.45,sm.core,flashA)
+      }
+    }
+
+    // C. Composite the velvety offscreen firework trail canvas cleanly onto the night sky
+    c.globalCompositeOperation='screen'
+    c.globalAlpha=fade
+    c.drawImage(fwCv,-OFFSET_X,0,FW_W,FW_H)
+
+    // C2. Draw delicate short ascending rocket sparks directly (max 22px soft ember tail, zero vertical sticks!)
+    c.globalCompositeOperation='lighter'
+    for(const sh of shells){
+      const p=clamp(sh.t/sh.dur), tailP=max(0,p-.055), tailEase=1-pow(1-tailP,2.15)
+      const tx0=mix(sh.sx,sh.tx,tailP)+sin(tailP*PI)*sh.sway*(1-tailP), ty0=mix(sh.sy,sh.ty,tailEase)
+      const g=c.createLinearGradient(sh.x,sh.y,tx0,ty0)
+      g.addColorStop(0,'rgba(255,236,198,.85)'); g.addColorStop(.45,'rgba(255,180,104,.45)'); g.addColorStop(1,'rgba(255,150,70,0)')
+      c.beginPath(); c.moveTo(sh.x,sh.y); c.lineTo(tx0,ty0)
+      c.strokeStyle=g; c.lineWidth=1.5; c.lineCap='round'; c.globalAlpha=.85*fade; c.stroke()
+      c.globalAlpha=.9*fade
+      c.drawImage(dots[2],sh.x-3.5,sh.y-3.5,7,7)
+    }
+    c.restore()
+
+    // D. Dark tranquil ocean + distant silhouette + live rippling multicolored firework reflections!
+    if(seaVis>.01){
+      c.save()
+      const seaH=max(230, worldB-HORIZON+10)
+      const sg=c.createLinearGradient(0,HORIZON,0,HORIZON+seaH)
+      sg.addColorStop(0,'#060e20')
+      sg.addColorStop(.4,'#040916')
+      sg.addColorStop(1,'#02050d')
+      c.globalAlpha=.94*seaVis
+      c.fillStyle=sg
+      c.fillRect(worldL,HORIZON,W/S,seaH)
+
+      // Live rippling ocean reflection focused directly on the blooming high-altitude fireworks!
+      c.save()
+      c.beginPath(); c.rect(worldL,HORIZON,W/S,seaH); c.clip()
+      c.globalCompositeOperation='screen'
+      const strips=54, reflH=195
+      for(let k=0;k<strips;k++){
+        const frac=k/strips
+        const dy=HORIZON+frac*reflH
+        const sh=reflH/strips+1.2
+        // Map water depth directly onto the high-altitude firework bloom band (y = 95..460)
+        const srcY=455 - frac*355
+        const srcH=16
+        const waveShift=sin(now*2.4 + frac*26)*(3.5 + frac*14) + cos(now*1.5 - frac*17)*(2.0 + frac*7)
+        const alpha=(1-frac*.82)*(.64 + .22*sin(now*3.1 + frac*32))*seaVis
+        if(srcY>0&&alpha>.01){
+          c.globalAlpha=alpha
+          c.drawImage(fwCv, 0, srcY, FW_W, srcH, -OFFSET_X+waveShift, dy, FW_W, sh)
+        }
+      }
+      // Broad soft reflection shimmer across water when fireworks illuminate the sky
+      for(const sm of smokes){
+        const p=sm.age/sm.life
+        const a=sin(p*PI)*(1-p)*.28*seaVis
+        if(a>.004){
+          c.globalCompositeOperation='lighter'
+          aura(c,sm.x,HORIZON+42+(HORIZON-sm.y)*.22,120+p*70,38+p*22,sm.col,a)
+        }
+      }
+      c.restore()
+
+      // Ultra-minimal distant headland silhouette & tiny warm shore lights for monumental scale
+      c.fillStyle='rgba(3,7,16,.88)'
+      c.globalAlpha=seaVis
+      c.beginPath()
+      c.moveTo(worldL,HORIZON+1)
+      c.lineTo(worldL,HORIZON-3)
+      c.quadraticCurveTo(95,HORIZON-11,210,HORIZON-4)
+      c.quadraticCurveTo(335,HORIZON-13,worldR,HORIZON-2)
+      c.lineTo(worldR,HORIZON+1)
+      c.closePath(); c.fill()
+
+      // Crisp whisper-thin water horizon line
+      c.strokeStyle='rgba(175,198,236,.12)'; c.lineWidth=.8
+      c.beginPath(); c.moveTo(worldL,HORIZON+.5); c.lineTo(worldR,HORIZON+.5); c.stroke()
+
+      // Tiny organic warm coastal town lights + faint water glints
+      c.globalCompositeOperation='lighter'
+      for(const cl of coastLights){
+        const tw=(.65+.35*sin(now*1.8+cl.ph))*seaVis*cl.b
+        c.fillStyle=cl.warm?'#ffd89c':'#c8dfff'
+        c.globalAlpha=.44*tw
+        c.beginPath(); c.arc(cl.x,cl.y,cl.sz,0,T); c.fill()
+        c.globalAlpha=.14*tw
+        c.fillRect(cl.x-.5, HORIZON+2, 1, 6+sin(now*2.8+cl.ph)*3.5)
+      }
+      c.restore()
+    }
+  }
+
+  function reset(){
+    shells.length=0; sparks.length=0; smokes.length=0; crackles.length=0; showQueue.length=0
+    nextAuto=0; horizonGlow=0
+    fx.clearRect(0,0,FW_W,FW_H)
+  }
+  return {launch, startOpening, startShow, drawScene, reset}
+})()
+
 function draw(stamp){
   if(document.hidden)return
   const dt=last?max(0,(stamp-last)/1000):0
@@ -2618,11 +3081,9 @@ function draw(stamp){
     originY=411-360/scaleP
     if(!layerRender){buf.fill(0);sea(reduce?0:elapsed,fade)}
     if(!reduce)object(now,t)
-    if(!layerRender)drawTree(reduce?0:elapsed,fade)
-    if(!reduce){drawForYouStars(flow,dt);supernova();choreoFX.draw(t,elapsed,fade)}
-    if(t>.42&&!layerRender)renderMist()
-    if(t>.72)orbitDraw(flow,t,fade*(1-closing))
+    if(!reduce)drawForYouStars(flow,dt)
     gemLights(reduce?1.2:elapsed,fade*(1-closing))
+    seasideFX.drawScene(dt,fade*(1-closing))
 
     t=time
     if(closing>.001){
