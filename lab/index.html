@@ -18,7 +18,93 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 body,html{background:#030c18;margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;color:#ffedc6}
 main{position:fixed;inset:0;isolation:isolate}
-canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:pointer}
+#sky,#projector{display:none!important}
+#bg-stage{
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:#040814;
+}
+.bg-photo{
+  position:absolute;inset:-2%;width:104%;height:104%;
+  background-size:cover;background-position:center center;background-repeat:no-repeat;
+  opacity:0;transform:scale(1.015);
+  transition:opacity 1.05s cubic-bezier(.22,1,.36,1), filter 1.2s ease;
+  will-change:opacity,transform;
+}
+.bg-photo.active{
+  opacity:1;
+  animation:bgBreathe 28s ease-in-out infinite alternate;
+}
+#bg-f{background-image:url(assets/scene-f.webp);background-position:center 52%}
+#bg-c{background-image:url(assets/scene-c.webp);background-position:center 54%}
+@keyframes bgBreathe{
+  0%{transform:scale(1.005) translate3d(0,0,0)}
+  100%{transform:scale(1.045) translate3d(0,-0.6%,0)}
+}
+/* Pre-tap atmospheric twilight veil lifts dramatically when user taps For You */
+#bg-veil{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 85% 70% at 50% 42%,rgba(4,9,22,.48),rgba(2,5,14,.84));
+  opacity:.80;
+  transition:opacity 1.6s cubic-bezier(.22,1,.36,1);
+}
+#bg-veil.open{opacity:.14}
+/* Subtle cinema top/bottom vignette so title & bottom envelope stay crystal clear over snowy scenes */
+#bg-vignette{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(4,8,20,.56) 0%,rgba(4,8,20,.16) 15%,rgba(4,8,20,0) 34%,rgba(4,8,20,0) 76%,rgba(3,6,15,.58) 92%,rgba(2,5,12,.82) 100%);
+}
+/* Real Nagaoka 3-Act Fireworks Video Layer (Screen-blended seamlessly into the snowy night sky!) */
+#fw-video-wrap{
+  position:absolute;z-index:1;pointer-events:none;
+  left:50%;top:9.5%;
+  width:min(98vw, 56vh);
+  aspect-ratio:1/1;
+  transform:translateX(-50%);
+  mix-blend-mode:screen;
+  opacity:0;
+  transition:opacity .75s ease;
+  -webkit-mask-image:radial-gradient(ellipse 49% 48% at 50% 48%, #000 58%, rgba(0,0,0,.65) 78%, transparent 100%);
+  mask-image:radial-gradient(ellipse 49% 48% at 50% 48%, #000 58%, rgba(0,0,0,.65) 78%, transparent 100%);
+}
+#fw-video-wrap.on{opacity:1}
+#fw-vid{
+  width:100%;height:100%;object-fit:contain;display:block;
+  background:#000;
+}
+canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:pointer;z-index:2}
+#open{z-index:3}
+#actions{z-index:6}
+/* Discreet /lab/ scene A/B toggle (观景台 F / 天台桥 C) */
+#scene-sw{
+  position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));
+  z-index:6;display:flex;gap:3px;padding:3px;border-radius:999px;
+  background:rgba(7,12,24,.68);border:1px solid rgba(255,244,224,.18);
+  opacity:.88;transition:opacity .3s ease;
+}
+#scene-sw:hover{opacity:1}
+#scene-sw button{
+  border:0;background:transparent;color:rgba(242,235,222,.70);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:11.5px;letter-spacing:.04em;padding:5px 10px;border-radius:999px;cursor:pointer;
+  transition:background .25s ease,color .25s ease;
+}
+#scene-sw button.on{
+  background:rgba(242,226,196,.22);color:#fff6e6;
+}
+.cat-archive{
+  margin-top:16px;padding-top:14px;border-top:1px solid rgba(191,165,117,.18);
+  display:flex;justify-content:center;
+}
+.cat-archive a{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:12.5px;color:rgba(220,204,174,.78);text-decoration:none;
+  padding:6px 13px;border-radius:999px;
+  border:1px solid rgba(191,165,117,.24);background:rgba(191,165,117,.07);
+  transition:background .2s ease,color .2s ease;
+}
+.cat-archive a:hover{background:rgba(191,165,117,.16);color:#f7edd9}
 button{margin:0;border:0;padding:0;cursor:pointer;color:inherit}
 [hidden]{display:none!important}
 button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offset:-3px}
@@ -242,11 +328,24 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 </head>
 <body>
 <main>
-<canvas id="sky" role="img" aria-label="星河"></canvas>
-<canvas id="c" tabindex="-1" aria-label="圣诞树"></canvas>
+<div id="bg-stage" aria-hidden="true">
+  <div id="bg-f" class="bg-photo active"></div>
+  <div id="bg-c" class="bg-photo"></div>
+</div>
+<div id="bg-veil" aria-hidden="true"></div>
+<div id="bg-vignette" aria-hidden="true"></div>
+<div id="fw-video-wrap" aria-hidden="true">
+  <video id="fw-vid" src="assets/fw-open.mp4" muted playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto"></video>
+</div>
+<div id="scene-sw" aria-label="切换雪夜场景">
+  <button type="button" data-sc="f" class="on">观景台 F</button>
+  <button type="button" data-sc="c">天台桥 C</button>
+</div>
+<canvas id="sky" role="img" aria-label="雪夜星河"></canvas>
+<canvas id="c" tabindex="-1" aria-label="新年雪夜烟花"></canvas>
 <button id="open" aria-label="&#28857;&#20142;&#26143;&#26680;"></button>
 <div id="actions" hidden>
-<button type="button" id="fw-show" aria-label="放一场新年烟花" title="放一场新年烟花"><svg viewBox="0 0 24 24"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button>
+<button type="button" id="fw-show" aria-label="放一场真实新年烟花" title="放一场真实新年烟花"><svg viewBox="0 0 24 24"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button>
 <button id="replay" aria-label="重新播放" title="重新播放"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.3 9.5A8.4 8.4 0 1 1 4 15"/></svg></button>
 <button id="mute" aria-label="音乐和音效开关" title="音乐和音效开关" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
 </div>
@@ -344,7 +443,7 @@ function star(x,y,r,k=1,col=1,a=0){
 }
 let style=0,browsing=true,now=0,t=-1,elapsed=0,last=0,start=0,angle=0,spin=0,pressed=null,started=false
 const OPEN_SLOW=1.45,OPEN_END=6.4
-let goTime=6.36,free=false,hit=null,fire=-30,finalAt=Infinity,seen=new Set(),hintAt=-1
+let goTime=3.8,free=false,hit=null,fire=-30,finalAt=Infinity,seen=new Set(),hintAt=-1
 const status=$('words'),startButton=$('open')
 let scene=2,impact=1,az=0,alt=0,aim=0,tilt=0,drifter=null,ignoreOpen=0,travel=0
 let drawn=-1,coarse=false
@@ -706,55 +805,28 @@ void main(){
   float k=exp(-r*(6.6-3.2*blur))+.12*exp(-r*3.);
   frag=vec4(glow.rgb,k*glow.a);
 }`
-// Pure deep starry night sky (no cone / no sci-fi ring) + 7 gentle constellation song stars above the sea horizon
+// 7 quiet clickable song stars positioned gracefully in the open upper winter night sky
+// (harmonious on both Scene F Harbor Lookout and Scene C Snowy Rooftop Bridge!)
 const CONSTELLATION_POS=[
-  [225, 224], // 0: Mars crowning star (upper center)
-  [104, 294], // 1: 多远都要在一起
-  [344, 282], // 2: 可爱女人
-  [158, 376], // 3: 简单爱
-  [292, 368], // 4: 开不了口
-  [112, 466], // 5: 小宇
-  [330, 456], // 6: 浪漫手机
+  [225, 194], // 0: Mars crowning star
+  [92,  262], // 1: 多远都要在一起
+  [358, 254], // 2: 可爱女人
+  [146, 338], // 3: 简单爱
+  [306, 332], // 4: 开不了口
+  [104, 412], // 5: 小宇
+  [346, 404], // 6: 浪漫手机
 ]
 function starwood(){
-  const r=rng(81292),data=[]
-  const palette=[[1,.78,.86],[.80,.90,1],[1,.95,.85],[.58,.82,1],[.92,.82,1],[1,.66,.58]]
-  const gauss=()=>sqrt(-2*Math.log(max(1e-8,r())))*cos(T*r())
-  const treeCount=0
-  // Distant 3D deep-space stars
-  for(let i=0;i<3100;i++){
-    const a=T*r(),z=2*r()-1,d=sqrt(1-z*z)
-    const R=220+r()**.68*2150,x=R*d*cos(a),y=R*z,v=R*d*sin(a)
-    const m=r()**6,lum=.16+.36*r()+.28*m,col=[1,1,2,3,4,1,0][i%7]
-    const ph=T*r(),speed=.35+r()*.85,drift=4+24*r()
-    data.push(x,y,v,2.1+3.8*m,...palette[col],lum,-1,drift,ph,speed)
-    if(m>.56)data.push(x,y,v,10+11*m,...palette[col],.038+.072*m,-1,drift,ph,speed)
-  }
-  // Subtle distant Milky Way veil
-  for(let j=0;j<240;j++){
-    const u=r(),a=PI*(j%2)+.32+4.18*u+gauss()*.12,R=160+820*u**1.55
-    const spread=(.04+.18*r()**2)*R
-    const h=-140+.38*R*sin(a-.59)+.12*R
-    const c0=[1,1,3,4,2][j%5]
-    for(let k=0;k<10;k++){
-      const w=spread*(.14+1.25*r()),m=r()**11
-      const x=R*cos(a)+gauss()*w,z=R*sin(a)+gauss()*w
-      const y=h+gauss()*(8+w*.75),ph=T*r()
-      data.push(x,y,z,1.9+2.4*m,...palette[c0],.20+.30*m+.14*r(),-2,1+w*.08,ph,.38+r())
-    }
-  }
-  return {treeCount,positions:new Float32Array(data)}
+  return {treeCount:0,positions:new Float32Array(0)}
 }
 function stage(eye,at){
-  const elev=mix(alt,.08+.08*sin(alt),smooth(1.1,3.5,at))
-  return {yaw:eye.yaw*.55,elev,depth:eye.cam/8}
+  return {yaw:eye.yaw*.4,elev:0,depth:0}
 }
-let pulsePose=null,layerRender
+let pulsePose=null,layerRender=null
 function projectGem(g,time){
   const [bx,by]=CONSTELLATION_POS[g.i]
-  // Subtle parallax with user sky drag + gentle breathing float
-  const px=sin(angle*.55)*12*(g.i%2===0?1:-1)
-  const py=sin(time*(1.1+g.i*.13)+g.i*1.7)*2.6
+  const px=sin(angle*.5)*9*(g.i%2===0?1:-1)
+  const py=sin(time*(1.05+g.i*.13)+g.i*1.7)*2.2
   g.x=bx+px; g.y=by+py
 }
 
@@ -983,7 +1055,7 @@ function resizeSpace(fast){
 }
 function chooseCamera(){
   pane=sky
-  try{if(!lost)drawSpace=createDepth(sky)}catch(e){console.warn('GPU unavailable',e.message)}
+  drawSpace=null;layerRender=null
   if(!drawSpace||lost){
     pane=document.createElement('canvas');pane.id='projector';sky.after(pane);sky.hidden=true
     layerRender=null;drawSpace=lowDepth(pane)
@@ -1332,17 +1404,12 @@ function drawTree(time,fade){
   }
 }
 function gemLights(time,fade){
-  if(t<5.4||fade<=0)return
-  const show=smooth(5.5,6.5,t)*fade
-  // Update all 7 positions first
-  for(let i=0;i<7;i++){
-    const g=gems[i]
-    if(layerRender)projectGem(g,time)
-    else{const [bx,by]=CONSTELLATION_POS[i]; g.x=bx; g.y=by+sin(time*1.2+i)*2.4}
-  }
-  // Whisper-faint constellation thread connecting the 7 stars (subtle poetic anchor, never loud)
+  if(t<3.4||fade<=0)return
+  const show=smooth(3.5,4.8,t)*fade
+  for(let i=0;i<7;i++)projectGem(gems[i],time)
+  // Whisper-thin starlight thread connecting the 7 song stars
   c.save()
-  c.strokeStyle='rgba(218,228,248,.075)'; c.lineWidth=.85
+  c.strokeStyle='rgba(230,238,255,.10)'; c.lineWidth=.8
   c.beginPath()
   const order=[5,3,1,0,2,4,6]
   for(let k=0;k<order.length;k++){
@@ -1351,26 +1418,25 @@ function gemLights(time,fade){
   }
   c.globalAlpha=show; c.stroke(); c.restore()
 
-  // Render the 7 constellation stars
   const topLit=seen.has(0)
   if(topLit){
-    aura(c,gems[0].x,gems[0].y,22,22,'#ffd89c',show*.10)
-    star(gems[0].x,gems[0].y,6.5,show*.42,3)
+    aura(c,gems[0].x,gems[0].y,20,20,'#ffd89c',show*.11)
+    star(gems[0].x,gems[0].y,6.2,show*.46,3)
   }else{
     const p0=.5+.5*sin(time*1.6)
-    aura(c,gems[0].x,gems[0].y,34+10*p0,34+10*p0,'#ffe4be',show*(.16+.08*p0))
-    star(gems[0].x,gems[0].y,10.5+1.8*p0,show*(.78+.16*p0),1)
+    aura(c,gems[0].x,gems[0].y,32+9*p0,32+9*p0,'#ffe8c4',show*(.18+.09*p0))
+    star(gems[0].x,gems[0].y,10.2+1.6*p0,show*(.82+.15*p0),1)
   }
   for(let i=1;i<7;i++){
     const g=gems[i]
-    const k=fade*smooth(5.55+i*.11,6.15+i*.11,t), pulse=.5+.5*cos(time*1.85-i*.9)
+    const k=fade*smooth(3.6+i*.12,4.3+i*.12,t), pulse=.5+.5*cos(time*1.8-i*.9)
     const lit=seen.has(i), pop=2.8*bell(time-g.age,.22,.12)
     if(k>0){
       if(lit){
-        star(g.x,g.y,2.6+pop,k*.24,3,.06)
+        star(g.x,g.y,2.8+pop,k*.28,3,.06)
       }else{
-        aura(c,g.x,g.y,17+8*pulse,17+8*pulse,'#ffe8c6',k*(.10+.12*pulse))
-        star(g.x,g.y,6.4+1.8*pulse+pop,k*(.62+.28*pulse),1,.08)
+        aura(c,g.x,g.y,17+7*pulse,17+7*pulse,'#ffe8c8',k*(.12+.12*pulse))
+        star(g.x,g.y,6.2+1.7*pulse+pop,k*(.68+.26*pulse),1,.08)
       }
     }
   }
@@ -1648,20 +1714,20 @@ function wishTrail(age,top){
   c.restore()
 }
 function lines(){
-  if(t<5.88)return
+  if(t<1.4)return
   const final=elapsed-finalAt
   if(final>=0&&final<6.29){
     const a=windowAt(final,.36,6.18,1,.96)
     lettering(ending,392,31,a*.88,hand,1.4,'#eddfd4')
     speak(a>.04?ending:'');return
   }
-  const y=W>H?88:clamp(102+worldT*.32,65,106)
-  const base=smooth(6.23,7.38,t)*(final>6?smooth(6.29,7.18,final):1)
+  const y=W>H?76:clamp(84+worldT*.25,54,88)
+  const base=smooth(1.5,2.8,t)*(final>6?smooth(6.29,7.18,final):1)
   const a=base*headingMix(),top=y+17
   const sz=clamp(20/S,27,39)
   if(base>.12&&document.title!==title)document.title=title
   lettering(title,y,sz,a*.84,hand,1.55,'#ecdfd2',348)
-  lettering('Happy New Year 2027',y+36,sz*.78,a*.67*smooth(6.67,7.73,t),en,0,'#d9bbcb')
+  lettering('Happy New Year 2027',y+36,sz*.78,a*.75*smooth(2.2,3.4,t),en,0,'#ead9e2')
   if(hit){
     const age=elapsed-hit.when
     wishTrail(age,top)
@@ -1791,7 +1857,7 @@ function begin(){
   finalAt=Infinity;hit=null;fire=-30;angle=spin=0;extraTurn=0;tapTime=-12
   startButton.hidden=true;$('actions').hidden=false
   for(const g of gems)g.age=-50;cv.tabIndex=0;cv.setAttribute('aria-label',title)
-  song.preload='auto';song.volume=BGM_BASE;play();wakeTone();seasideFX.startOpening();syncPreview();size()
+  song.preload='auto';song.volume=BGM_BASE;play();wakeTone();cinemaStage.playRealShow();syncPreview();size()
 }
 startButton.addEventListener('click',begin)
 $('mute').onclick=()=>{
@@ -1800,9 +1866,9 @@ $('mute').onclick=()=>{
 }
 $('replay').onclick=()=>{
   hush();song.pause();song.currentTime=0;started=false;free=false;elapsed=0;t=-1;pressed=null
-  cv.tabIndex=-1;$('actions').hidden=true;document.title='星河';cv.setAttribute('aria-label','圣诞树');startButton.hidden=false;introClock=0;speak('');angle=extraTurn=spin=0;last=0;seasideFX.reset();syncLetterDock(false);syncPreview();size()
+  cv.tabIndex=-1;$('actions').hidden=true;document.title='星河';cv.setAttribute('aria-label','圣诞树');startButton.hidden=false;introClock=0;speak('');angle=extraTurn=spin=0;last=0;cinemaStage.reset();syncLetterDock(false);syncPreview();size()
 }
-$('fw-show').onclick=()=>{if(!started||deck.open||letterDlg.open)return;keepBgm();seasideFX.startShow()}
+$('fw-show').onclick=()=>{if(!started||deck.open||letterDlg.open)return;keepBgm();cinemaStage.playRealShow()}
 const tracks=[
  ['一起去火星吧','','','','#d968523e'],
  ['爱能克服远距离','多远都要在一起','邓紫棋','异地不算问题','#9862bd4d'],
@@ -2059,7 +2125,7 @@ async function fetchNotes(silent){
     if(letterDlg.open&&mySeq===notesSeq)renderLetterCard()
   }
 }
-async function submitNote(text){notesError='Demo 演示模式暂不写入正式留言库';renderLetterCard();return;
+async function submitNote(text){notesError='实验预览版暂不写入正式留言库';renderLetterCard();return;
   const body=(text||'').trim()
   if(!body||notesSending)return
   ++notesSeq
@@ -2087,7 +2153,7 @@ async function submitNote(text){notesError='Demo 演示模式暂不写入正式�
     if(list)list.scrollTop=list.scrollHeight
   }
 }
-async function deleteNote(id){notesError='Demo 演示模式暂不修改正式留言库';renderLetterCard();return;
+async function deleteNote(id){notesError='实验预览版暂不修改正式留言库';renderLetterCard();return;
   if(!IS_ADMIN&&!getMyNoteIds().has(String(id)))return
   try{
     const r=await fetch(`${SB_URL}?id=eq.${encodeURIComponent(id)}`,{
@@ -2201,7 +2267,7 @@ function renderLetterCard(dirAnim){
       letterStage.innerHTML=
         `<div class="pbook-head"><span class="pbook-title">来信目录</span>`+
         `<button type="button" class="pbook-back" data-act="to-letter">‹ 返回</button></div>`+
-        `<div class="dir-list">${rows}</div>`
+        `<div class="dir-list">${rows}</div><div class="cat-archive"><a href="../christmas/">✦ 回看 2026 圣诞树存档版 ↗</a></div>`
       return
     }
     const cur=LETTERS[activeLetterIdx]||LETTERS[0]
@@ -2271,7 +2337,7 @@ letterCard.addEventListener('click',e=>{
     if(act==='pnext'&&activePromiseIdx<PROMISES.length-1){activePromiseIdx++;renderLetterCard(1);return}
     if(act==='dir'){bookView='dir';renderLetterCard(1);return}
     if(act==='to-letter'){bookView='letter';renderLetterCard(-1);return}
-    if(act==='watch-fw'){closeLetter();setTimeout(()=>seasideFX.startShow(),260);return}
+    if(act==='watch-fw'){closeLetter();setTimeout(()=>cinemaStage.playRealShow(),260);return}
     if(act==='letter-echo'){
       echoScope=(LETTERS[activeLetterIdx]||LETTERS[0]).id
       bookView='echo';renderLetterCard(1);fetchNotes(true);return
@@ -2325,7 +2391,7 @@ function openLetter(){
 function closeLetter(){
   if(!letterDlg.open||letterDlg.classList.contains('leaving'))return
   keepBgm();letterDlg.classList.add('leaving')
-  setTimeout(()=>{letterDlg.close();letterDlg.classList.remove('leaving');syncLetterDock(started&&t>=6.8&&!deck.open&&!(isFinite(finalAt)&&elapsed-finalAt<6.5))},reduce?0:240)
+  setTimeout(()=>{letterDlg.close();letterDlg.classList.remove('leaving');syncLetterDock(started&&t>=3.8&&!deck.open&&!(isFinite(finalAt)&&elapsed-finalAt<6.5))},reduce?0:240)
 }
 letterDock.addEventListener('click',openLetter)
 letterDlg.addEventListener('pointerdown',()=>letterArmed=true,true)
@@ -2369,7 +2435,7 @@ cv.addEventListener('pointerup',e=>{
   if(pick)celebrate(pick)
   else{
     fire=elapsed
-    seasideFX.launch(clamp(pressedX,55,395), clamp(pressedY,125,470), {scale:1.05+Math.random()*.18})
+    cinemaStage.launchTap(clamp(pressedX,52,398), clamp(pressedY,115,435))
   }
 })
 cv.onpointercancel=()=>pressed=null
@@ -2617,439 +2683,346 @@ const choreoFX = (() => {
 })();
 
 
-// Cinema-Grade Offscreen-Trail Seaside Fireworks + Rippling Ocean Reflection Engine
-// Uses a dedicated fade-trail offscreen canvas (destination-out) for genuine velvety curved arcs,
-// blackbody temperature cooling, illuminated smoke puffs, distant coastal lights, and live water ripples.
-const seasideFX=(()=>{
-  const FW_W=560, FW_H=620, HORIZON=594, OFFSET_X=55
-  const fwCv=document.createElement('canvas'); fwCv.width=FW_W; fwCv.height=FW_H
-  const fx=fwCv.getContext('2d')
+// =========================================================================
+// CINEMA SNOWY NIGHT & REAL NAGAOKA FIREWORKS ENGINE
+// 1. Multi-layer 35mm depth-of-field real snowfall (far mist + mid crisp + near f/1.8 bokeh + firework-lit snow)
+// 2. Real Nagaoka 3-Act 36-inch Fireworks MP4 orchestration + live bay water reflection + synced acoustic booms
+// 3. Soft-glow HDR-style interactive fingertip tap fireworks
+// =========================================================================
+const cinemaStage=(()=>{
+  const fwWrap=$('fw-video-wrap'), fwVid=$('fw-vid'), bgVeil=$('bg-veil')
+  const bgF=$('bg-f'), bgC=$('bg-c'), swBox=$('scene-sw')
+  let activeScene='f'
+  let videoPlaying=false, videoPlayStart=0, videoBooms=[]
+  let skyLight={a:0, col:'#ffd488', x:225, y:235}
 
-  const shells=[], sparks=[], smokes=[], crackles=[]
-  let nextAuto=0, showQueue=[], horizonGlow=0, horizonCol='#ffbe72'
+  function setScene(sc){
+    activeScene=sc==='c'?'c':'f'
+    bgF.classList.toggle('active', activeScene==='f')
+    bgC.classList.toggle('active', activeScene==='c')
+    swBox.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.sc===activeScene))
+    fwWrap.style.top=activeScene==='c'?'11.5%':'9.5%'
+    try{localStorage.setItem('zzn_snow_scene', activeScene)}catch{}
+  }
+  const qSc=new URLSearchParams(location.search).get('scene')
+  let initSc=qSc
+  if(!initSc){try{initSc=localStorage.getItem('zzn_snow_scene')}catch{}}
+  setScene(initSc==='c'?'c':'f')
+  swBox.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-sc]')
+    if(!b)return
+    e.stopPropagation()
+    setScene(b.dataset.sc)
+  })
 
-  // Realistic high-altitude Japanese/coastal pyrotechnic color recipes (richly saturated blackbody cooling, never whiteout!)
-  const recipes=[
-    // 0: Kamuro Imperial Gold Willow (signature weeping liquid gold -> amber ember)
-    {hot:'#ffefb8', main:'#ffbe44', cool:'#df721e', ember:'#8c320d', smoke:'#e89f44', inner:'#fff0b0'},
-    // 1: Sakura Rose Peony (warm sakura pink -> deep rose -> gold pistil)
-    {hot:'#ffd6e8', main:'#ff74a8', cool:'#d83e7c', ember:'#7d1e48', smoke:'#e86a9e', inner:'#ffd478'},
-    // 2: Moonlight Sapphire + Gold Core (luminous starlight blue -> deep azure)
-    {hot:'#c8ecff', main:'#4eb4ff', cool:'#2664dc', ember:'#143082', smoke:'#4b94ec', inner:'#ffd66e'},
-    // 3: Warm Champagne & Ice Silver Strobe (luxury amber gold -> soft silver)
-    {hot:'#fff0c6', main:'#ffc966', cool:'#cf7f30', ember:'#783a14', smoke:'#dea256', inner:'#9ed8ff'},
-    // 4: Lilac Pearl & Blush (ethereal lavender -> rich violet -> blush)
-    {hot:'#e8d2ff', main:'#b274ff', cool:'#723cd4', ember:'#3d1c7c', smoke:'#9666e0', inner:'#ffa4c8'},
-  ]
-
-  // Organic distant coastal town light clusters (irregular warm clusters + dark bays for photorealistic scale!)
-  const coastLights=(()=>{
-    const r=rng(9042), pts=[]
-    const clusters=[[42,58,8],[205,46,6],[348,68,9]]
-    for(const [cx,span,cnt] of clusters){
-      for(let i=0;i<cnt;i++){
-        pts.push({x:cx+(r()-.5)*span, y:HORIZON-1.2-r()*2.8, sz:.55+r()*.95, warm:r()<.85, ph:r()*T, b:.35+.65*r()})
-      }
-    }
-    return pts
-  })()
-
-  function realisticBoom(scale=1){
+  function boomSfx(scale=1, crackle=true, delay=0){
     if(song.muted||document.hidden||!audioCtx||!master||audioCtx.state!=='running')return
     try{
-      const now=audioCtx.currentTime
-      // 1. Deep distant coastal cannon thump (sub-bass chest resonance)
+      const now=audioCtx.currentTime+delay
       const osc=audioCtx.createOscillator(), og=audioCtx.createGain()
       osc.type='sine'
-      osc.frequency.setValueAtTime(102+Math.random()*22, now)
-      osc.frequency.exponentialRampToValueAtTime(30, now+.42)
+      osc.frequency.setValueAtTime(98+Math.random()*18, now)
+      osc.frequency.exponentialRampToValueAtTime(28, now+.48)
       og.gain.setValueAtTime(.001, now)
-      og.gain.linearRampToValueAtTime(.24*min(1.35,scale), now+.018)
-      og.gain.exponentialRampToValueAtTime(.0006, now+.52)
-      osc.connect(og); og.connect(master); osc.start(now); osc.stop(now+.54)
+      og.gain.linearRampToValueAtTime(.25*min(1.4,scale), now+.022)
+      og.gain.exponentialRampToValueAtTime(.0006, now+.60)
+      osc.connect(og); og.connect(master); osc.start(now); osc.stop(now+.64)
 
-      // 2. Rolling open-ocean air pressure echo
-      const dur=1.15, len=Math.floor(audioCtx.sampleRate*dur)
+      const dur=1.35, len=Math.floor(audioCtx.sampleRate*dur)
       const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), ch=buf.getChannelData(0)
       for(let i=0;i<len;i++){
         const p=i/len
-        ch[i]=(Math.random()*2-1)*exp(-p*3.8)*(p<.02?p/.02:1)
+        ch[i]=(Math.random()*2-1)*exp(-p*3.2)*(p<.025?p/.025:1)
       }
       const src=audioCtx.createBufferSource(); src.buffer=buf
       const lp=audioCtx.createBiquadFilter(); lp.type='lowpass'
-      lp.frequency.setValueAtTime(320,now); lp.frequency.exponentialRampToValueAtTime(75,now+1.05)
-      const g=audioCtx.createGain(); g.gain.value=.22*min(1.3,scale)
+      lp.frequency.setValueAtTime(290,now); lp.frequency.exponentialRampToValueAtTime(68,now+1.25)
+      const g=audioCtx.createGain(); g.gain.value=.23*min(1.35,scale)
       src.connect(lp); lp.connect(g); g.connect(master); src.start(now)
 
-      // 3. Soft high-altitude sparkling crackle tail
-      const cDur=.75, cLen=Math.floor(audioCtx.sampleRate*cDur)
-      const cBuf=audioCtx.createBuffer(1,cLen,audioCtx.sampleRate), cCh=cBuf.getChannelData(0)
-      for(let i=0;i<cLen;i++){
-        const p=i/cLen
-        cCh[i]=(Math.random()<.028?(Math.random()*2-1):0)*sin(p*PI)*.48
+      if(crackle){
+        const cDur=1.1, cLen=Math.floor(audioCtx.sampleRate*cDur)
+        const cBuf=audioCtx.createBuffer(1,cLen,audioCtx.sampleRate), cCh=cBuf.getChannelData(0)
+        for(let i=0;i<cLen;i++){
+          const p=i/cLen
+          cCh[i]=(Math.random()<.026?(Math.random()*2-1):0)*sin(p*PI)*.42
+        }
+        const cSrc=audioCtx.createBufferSource(); cSrc.buffer=cBuf
+        const bp=audioCtx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=3200; bp.Q.value=1.0
+        const cg=audioCtx.createGain(); cg.gain.value=.11*min(1.3,scale)
+        cSrc.connect(bp); bp.connect(cg); cg.connect(master); cSrc.start(now+.52)
       }
-      const cSrc=audioCtx.createBufferSource(); cSrc.buffer=cBuf
-      const bp=audioCtx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=3400; bp.Q.value=1.1
-      const cg=audioCtx.createGain(); cg.gain.value=.11*min(1.25,scale)
-      cSrc.connect(bp); bp.connect(cg); cg.connect(master); cSrc.start(now+.48)
     }catch{}
   }
 
-  function launch(tx,ty,opts={}){
-    const rec=recipes[opts.pal!==undefined?opts.pal:floor(Math.random()*recipes.length)]
-    const sx=tx+(Math.random()-.5)*42, sy=HORIZON-2
-    shells.push({
-      x:sx, y:sy, ox:sx, oy:sy, sx, sy, tx, ty,
-      t:0, dur:opts.dur||(.78+Math.random()*.22),
-      rec, kind:opts.kind||(Math.random()<.55?'kamuro':(Math.random()<.55?'double':'strobe')),
-      scale:opts.scale||1.05, silent:!!opts.silent,
-      sway:(Math.random()-.5)*16
-    })
+  function playRealShow(){
+    bgVeil.classList.add('open')
+    videoPlaying=true
+    videoPlayStart=elapsed
+    videoBooms=[
+      {t:0.55, s:1.15, c:true, col:'#fff0d2', a:.34}, // Act 1 giant champagne chrysanthemum
+      {t:4.15, s:0.82, c:true, col:'#ffbe6b', a:.26}, // Act 2 thousand gold blossoms volley 1
+      {t:4.85, s:0.90, c:true, col:'#ffae58', a:.30}, // Act 2 thousand gold blossoms volley 2
+      {t:7.55, s:1.38, c:true, col:'#ffd474', a:.46}, // Act 3 colossal 36-inch Nagaoka Golden Kamuro!
+      {t:9.15, s:0.65, c:true, col:'#ffaa4c', a:.24}, // Act 3 weeping gold rain
+    ]
+    fwWrap.classList.add('on')
+    try{
+      fwVid.pause()
+      fwVid.currentTime=0
+      const pr=fwVid.play()
+      if(pr&&pr.catch)pr.catch(()=>{
+        fwWrap.classList.remove('on'); videoPlaying=false
+        launchTap(225,215,0,1.25); setTimeout(()=>launchTap(135,250,1,1.05),650); setTimeout(()=>launchTap(315,240,2,1.08),1150)
+      })
+    }catch{
+      fwWrap.classList.remove('on'); videoPlaying=false
+    }
   }
 
-  function burst(sh){
-    if(!sh.silent)realisticBoom(sh.scale)
-    horizonGlow=min(.42, horizonGlow+.16*sh.scale)
-    horizonCol=sh.rec.main
+  fwVid.addEventListener('ended',()=>{
+    fwWrap.classList.remove('on')
+    videoPlaying=false
+  })
 
-    // Illuminated pyrotechnic smoke cloud (subtle real-world atmospheric air scatter!)
-    smokes.push({
-      x:sh.tx, y:sh.ty, r:38*sh.scale, maxR:155*sh.scale,
-      col:sh.rec.smoke, core:sh.rec.hot, age:0, life:1.35
-    })
+  function stopRealShow(){
+    videoPlaying=false; videoBooms.length=0
+    fwWrap.classList.remove('on')
+    try{fwVid.pause(); fwVid.currentTime=0}catch{}
+  }
 
-    const isKamuro=sh.kind==='kamuro'
-    const isDouble=sh.kind==='double'
-    const isStrobe=sh.kind==='strobe'
-    const count=Math.round((isKamuro?145:(isDouble?115:130))*sh.scale)
+  // ---- 4-LAYER 35MM DEPTH-OF-FIELD REAL SNOWFALL ENGINE ----
+  const snowSprites=[0,1,2].map(tier=>{
+    const sz=tier===2?48:(tier===1?24:12), cv=document.createElement('canvas')
+    cv.width=cv.height=sz
+    const g=cv.getContext('2d'), r=sz/2
+    const gr=g.createRadialGradient(r,r,0,r,r,r)
+    if(tier===0){
+      gr.addColorStop(0,'rgba(246,250,255,.95)')
+      gr.addColorStop(.5,'rgba(225,238,255,.45)')
+      gr.addColorStop(1,'rgba(215,232,255,0)')
+    }else if(tier===1){
+      gr.addColorStop(0,'rgba(252,254,255,.92)')
+      gr.addColorStop(.38,'rgba(232,242,255,.55)')
+      gr.addColorStop(.75,'rgba(210,228,255,.16)')
+      gr.addColorStop(1,'rgba(210,228,255,0)')
+    }else{
+      gr.addColorStop(0,'rgba(245,250,255,.44)')
+      gr.addColorStop(.58,'rgba(232,242,255,.32)')
+      gr.addColorStop(.82,'rgba(240,247,255,.14)')
+      gr.addColorStop(1,'rgba(230,242,255,0)')
+    }
+    g.fillStyle=gr; g.fillRect(0,0,sz,sz)
+    return cv
+  })
 
-    // True 3D spherical shell projection (slightly asymmetric real gunpowder spread!)
+  const flakes=(()=>{
+    const r=rng(202701), list=[]
+    for(let i=0;i<115;i++){
+      list.push({tier:0, x:r()*520-35, y:r()*840-20, sz:2.2+r()*2.4, vy:14+r()*16, vx:-6+r()*12, amp:5+r()*9, freq:.5+r()*.7, ph:r()*T, a:.26+r()*.36})
+    }
+    for(let i=0;i<80;i++){
+      list.push({tier:1, x:r()*520-35, y:r()*840-20, sz:4.8+r()*4.8, vy:28+r()*26, vx:-10+r()*20, amp:10+r()*18, freq:.7+r()*.9, ph:r()*T, a:.50+r()*.42})
+    }
+    for(let i=0;i<26;i++){
+      list.push({tier:2, x:r()*520-35, y:r()*840-20, sz:13+r()*19, vy:48+r()*42, vx:-16+r()*32, amp:18+r()*26, freq:.6+r()*.8, ph:r()*T, a:.40+r()*.40})
+    }
+    return list
+  })()
+
+  function drawSnow(dt,fade){
+    if(reduce||fade<=.01)return
+    const stepDt=min(dt,.05)
+    const wind=sin(now*.32)*14 + cos(now*.19)*7
+    c.save()
+    c.globalCompositeOperation='screen'
+    for(const f of flakes){
+      const sway=sin(now*f.freq+f.ph)*f.amp
+      f.x+=(f.vx+wind*(f.tier===0?.35:(f.tier===1?.7:1.15))+sway*.22)*stepDt
+      f.y+=f.vy*stepDt
+      if(f.y>worldB+24){f.y=worldT-24; f.x=worldL+Math.random()*(worldR-worldL)}
+      if(f.x<worldL-32)f.x=worldR+28
+      if(f.x>worldR+32)f.x=worldL-28
+      const tw=.82+.18*sin(now*2.1+f.ph)
+      const litBoost=skyLight.a>0.02&&f.y<520 ? (1+skyLight.a*1.15) : 1
+      c.globalAlpha=min(.95, f.a*tw*litBoost*fade)
+      const sp=snowSprites[f.tier]
+      c.drawImage(sp, f.x-f.sz/2, f.y-f.sz/2, f.sz, f.sz)
+    }
+    if(skyLight.a>.03){
+      c.globalCompositeOperation='lighter'
+      aura(c, skyLight.x, skyLight.y, 260, 210, skyLight.col, skyLight.a*.28*fade)
+    }
+    c.restore()
+  }
+
+  // ---- PURE ADDITIVE LUMINOUS BAY WATER REFLECTION (ZERO dark bars, silky water shimmer!) ----
+  function drawWaterReflection(fade){
+    if(reduce||!started||fade<=.01)return
+    const waterTop=activeScene==='c'?515:468
+    const waterH=activeScene==='c'?128:96
+    // Active reflection energy from real Nagaoka video acts + interactive tap bursts
+    let glowA=skyLight.a, glowCol=skyLight.col, glowX=skyLight.x
+    if(videoPlaying){
+      const vt=fwVid.currentTime||(elapsed-videoPlayStart)
+      if(vt>.35&&vt<3.9){glowA=max(glowA,.36*(1-abs(vt-2.0)/2.1)); glowCol='#ffebc2'; glowX=225}
+      else if(vt>=3.9&&vt<7.1){glowA=max(glowA,.30*(.75+.25*sin(now*6))); glowCol='#ffaf58'; glowX=225}
+      else if(vt>=7.1&&vt<13.8){glowA=max(glowA,.44*clamp(1-(vt-8.2)/6.2)); glowCol='#ffc45c'; glowX=225}
+    }
+    if(glowA<=.015)return
+    c.save()
+    c.globalCompositeOperation='lighter'
+    const rx=activeScene==='c'?glowX:mix(glowX,262,.42)
+    // Broad warm reflection wash over harbor water
+    aura(c, rx, waterTop+waterH*.46, 155, 42, glowCol, glowA*.30*fade)
+    // Delicate shimmering horizontal water ripples catching the firework glow
+    for(let i=0;i<14;i++){
+      const f=i/14
+      const ry=waterTop+10+f*(waterH-18)
+      const rw=(115-f*68)*(.75+.25*sin(now*3.1+i*1.9))
+      const sx=rx+sin(now*2.2+i*2.3)*(8+f*14)
+      const ra=glowA*(1-f*.72)*(.14+.10*sin(now*4.5+i*3.1))*fade
+      if(ra>.004){
+        const g=c.createLinearGradient(sx-rw/2,ry,sx+rw/2,ry)
+        g.addColorStop(0,'rgba(255,214,138,0)')
+        g.addColorStop(.5,glowCol)
+        g.addColorStop(1,'rgba(255,214,138,0)')
+        c.fillStyle=g; c.globalAlpha=ra
+        c.fillRect(sx-rw/2, ry, rw, 1.8)
+      }
+    }
+    c.restore()
+  }
+
+  // ---- INTERACTIVE FINGERTIP SOFT-GLOW TAP FIREWORKS ----
+  const FW_W=560, FW_H=620, OFFSET_X=55
+  const fwCv=document.createElement('canvas'); fwCv.width=FW_W; fwCv.height=FW_H
+  const fx=fwCv.getContext('2d')
+  const shells=[], sparks=[], smokes=[]
+  const palettes=[
+    {hot:'#fff0c0', main:'#ffbe44', cool:'#dc6e1c', ember:'#7e2d0c', smoke:'#e8a048'},
+    {hot:'#ffd8e8', main:'#ff7ca8', cool:'#cf3e78', ember:'#721c44', smoke:'#e0709e'},
+    {hot:'#d0eeff', main:'#5cc0ff', cool:'#2b6ae0', ember:'#163284', smoke:'#5498ec'},
+    {hot:'#fff2cc', main:'#ffd072', cool:'#c68436', ember:'#6e3814', smoke:'#d8a65c'},
+  ]
+
+  function launchTap(tx,ty,palIdx,scale=1.08){
+    const rec=palettes[palIdx!==undefined?palIdx:floor(Math.random()*palettes.length)]
+    const sy=activeScene==='c'?505:465
+    shells.push({x:tx+(Math.random()-.5)*28, y:sy, sx:tx+(Math.random()-.5)*28, sy, tx, ty, t:0, dur:.72+Math.random()*.18, rec, scale, sway:(Math.random()-.5)*14})
+  }
+
+  function burstTap(sh){
+    boomSfx(sh.scale*.92, true, 0)
+    skyLight={a:min(.48, skyLight.a+.34*sh.scale), col:sh.rec.main, x:sh.tx, y:sh.ty}
+    smokes.push({x:sh.tx, y:sh.ty, r:34*sh.scale, maxR:150*sh.scale, col:sh.rec.smoke, core:sh.rec.hot, age:0, life:1.3})
+    const count=Math.round(135*sh.scale)
     for(let i=0;i<count;i++){
       const u=Math.random()*2-1, phi=Math.random()*T, s=sqrt(max(0,1-u*u))
-      const asym=.84+Math.random()*.30
-      const baseSpd=(isKamuro?322:(isDouble?288:298))*asym*sh.scale
-      // 3D depth factor z in [-1, 1] slightly modulates brightness & size for genuine spherical volume!
-      const z=s*sin(phi), depthScale=.78+.22*z
-      const vx=s*cos(phi)*baseSpd
-      const vy=u*baseSpd*.94 - (isKamuro?28:14)
-      const life=(isKamuro?3.15:(isStrobe?2.55:2.25))*(.78+Math.random()*.42)
+      const spd=(270+Math.random()*65)*sh.scale
+      const z=s*sin(phi), depth=.76+.24*z
       sparks.push({
         x:sh.tx, y:sh.ty, ox:sh.tx, oy:sh.ty,
-        vx, vy,
-        drag:isKamuro?2.05:(isStrobe?2.35:2.20),
-        grav:isKamuro?78:(isStrobe?54:62),
-        age:0, life,
-        sz:(1.15+Math.random()*.95)*depthScale*min(1.25,sh.scale),
-        rec:sh.rec,
-        useInner:false,
-        strobe:isStrobe||(isKamuro&&Math.random()<.28),
-        shed:isKamuro&&Math.random()<.35, // weeping willow sheds tiny warm embers as it falls!
-        endPop:(isKamuro||isStrobe)&&Math.random()<.16,
-        tw:Math.random()*T, depth:depthScale
+        vx:s*cos(phi)*spd, vy:u*spd*.92-22,
+        drag:2.08, grav:74,
+        age:0, life:(2.4+Math.random()*.9),
+        sz:(1.1+Math.random()*.9)*depth,
+        rec:sh.rec, strobe:Math.random()<.35, tw:Math.random()*T, depth
       })
     }
-
-    // Inner contrasting pistil sphere (double-shell peony!)
-    if(isDouble){
-      const inCount=Math.round(58*sh.scale)
-      for(let i=0;i<inCount;i++){
-        const u=Math.random()*2-1, phi=Math.random()*T, s=sqrt(max(0,1-u*u))
-        const spd=138*(.86+Math.random()*.24)*sh.scale
-        sparks.push({
-          x:sh.tx, y:sh.ty, ox:sh.tx, oy:sh.ty,
-          vx:s*cos(phi)*spd, vy:u*spd*.94 - 8,
-          drag:2.55, grav:40,
-          age:0, life:1.35+Math.random()*.4,
-          sz:(1.05+Math.random()*.75)*min(1.2,sh.scale),
-          rec:sh.rec, useInner:true, strobe:true, shed:false, endPop:false,
-          tw:Math.random()*T, depth:.92
-        })
-      }
-    }
   }
 
-  // Opening choreography: staggered, unhurried, museum-grade seaside New Year bloom (never washed-out white!)
-  function startOpening(){
-    reset()
-    const openScript=[
-      {at:0.08, tx:225, ty:208, dur:0.86, pal:0, kind:'kamuro', scale:1.18}, // Hero golden willow rises from sea
-      {at:1.25, tx:116, ty:252, dur:0.82, pal:1, kind:'double', scale:0.98}, // Sakura rose double peony left
-      {at:1.75, tx:336, ty:236, dur:0.84, pal:2, kind:'strobe', scale:1.02}, // Moonlight sapphire strobe right
-      {at:2.75, tx:225, ty:182, dur:0.90, pal:3, kind:'kamuro', scale:1.26}, // Grand champagne willow crown
-    ]
-    for(const item of openScript)showQueue.push(item)
-  }
-
-  // 14-second Seaside Grand Finale Show (staggered spatial breathing, zero whiteout, lush ocean reflections!)
-  function startShow(){
-    showQueue=[]
-    const script=[
-      [0.05, 132, 240, 0, 'kamuro', 1.05],
-      [0.65, 326, 224, 2, 'double', 1.02],
-      [1.55, 225, 188, 1, 'kamuro', 1.18],
-      [2.65, 96,  272, 3, 'strobe', 0.96],
-      [3.15, 354, 260, 4, 'double', 0.98],
-      [4.15, 178, 200, 0, 'kamuro', 1.15],
-      [4.85, 286, 208, 2, 'strobe', 1.12],
-      [5.95, 225, 172, 0, 'kamuro', 1.28],
-      [7.10, 114, 232, 1, 'double', 1.08],
-      [7.55, 338, 228, 3, 'kamuro', 1.08],
-      [8.65, 165, 195, 4, 'strobe', 1.14],
-      [9.10, 290, 195, 0, 'kamuro', 1.16],
-      // Grand Golden Kamuro Trio Finale cascading into the sea
-      [10.20, 112, 230, 0, 'kamuro', 1.15],
-      [10.45, 338, 230, 3, 'kamuro', 1.15],
-      [10.85, 225, 166, 0, 'kamuro', 1.34],
-    ]
-    for(const it of script)showQueue.push({at:elapsed+it[0], tx:it[1], ty:it[2], pal:it[3], kind:it[4], scale:it[5]})
-  }
-
-  function stepFireworks(dt){
+  function stepAndDrawTap(dt,fade){
+    if(reduce||fade<=.01)return
     const stepDt=min(dt,.045)
-    // Ambient seaside night firework every 5.8..9.2s when idle
-    if(free&&!deck.open&&!letterDlg.open&&!showQueue.length){
-      if(!nextAuto)nextAuto=elapsed+4.2
-      if(elapsed>=nextAuto){
-        const side=Math.random()<.5
-        const tx=side?(82+Math.random()*92):(276+Math.random()*92)
-        const ty=176+Math.random()*110
-        launch(tx,ty,{scale:.94+Math.random()*.18})
-        nextAuto=elapsed+5.8+Math.random()*3.4
+    if(skyLight.a>.002)skyLight.a*=exp(-2.1*stepDt)
+    if(videoPlaying){
+      const vt=fwVid.currentTime||(elapsed-videoPlayStart)
+      if(vt>7.4&&vt<13.2){
+        const pulse=.20+.12*sin(now*3.4)
+        if(skyLight.a<pulse){skyLight.a=pulse; skyLight.col='#ffc962'; skyLight.x=225; skyLight.y=230}
+      }
+      while(videoBooms.length&&vt>=videoBooms[0].t){
+        const bm=videoBooms.shift()
+        boomSfx(bm.s, bm.c, 0)
+        skyLight={a:max(skyLight.a, bm.a), col:bm.col, x:225, y:230}
       }
     }
-    while(showQueue.length&&elapsed>=showQueue[0].at){
-      const it=showQueue.shift()
-      launch(it.tx,it.ty,it)
-    }
-    if(horizonGlow>.002)horizonGlow*=exp(-2.8*stepDt)
 
-    // 1. Gently fade the offscreen trail canvas (destination-out creates authentic velvety curved firework arcs!)
-    const fadeAmt=1-exp(-4.0*stepDt)
+    const fadeAmt=1-exp(-4.2*stepDt)
     fx.save()
     fx.globalCompositeOperation='destination-out'
     fx.fillStyle=`rgba(0,0,0,${clamp(fadeAmt,.035,.22)})`
     fx.fillRect(0,0,FW_W,FW_H)
     fx.restore()
 
-    // 2. Advance ascending shells (drawn directly on main canvas as delicate short comet sparks — NO tall sticks on fwCv!)
     for(let i=shells.length-1;i>=0;i--){
-      const sh=shells[i]
-      sh.ox=sh.x; sh.oy=sh.y
-      sh.t+=stepDt
-      const p=clamp(sh.t/sh.dur), ease=1-pow(1-p,2.15)
+      const sh=shells[i]; sh.t+=stepDt
+      const p=clamp(sh.t/sh.dur), ease=1-pow(1-p,2.1)
       sh.x=mix(sh.sx,sh.tx,p)+sin(p*PI)*sh.sway*(1-p)
       sh.y=mix(sh.sy,sh.ty,ease)
-      // Delicate shedding micro-sparks along the climb
-      if(Math.random()<.35&&crackles.length<260){
-        crackles.push({x:sh.x+(Math.random()-.5)*3,y:sh.y+3,vx:(Math.random()-.5)*12,vy:10+Math.random()*18,age:0,life:.22,sz:.9,col:'#ffbe76'})
-      }
-      if(p>=1){burst(sh); shells.splice(i,1)}
+      if(p>=1){burstTap(sh); shells.splice(i,1)}
     }
 
-    // 3. Draw falling pyrotechnic stars onto trail canvas (source-over prevents whiteout blowouts!)
-    fx.save()
-    fx.lineCap='round'
+    fx.save(); fx.lineCap='round'
     for(let i=sparks.length-1;i>=0;i--){
-      const sp=sparks[i]
-      sp.ox=sp.x; sp.oy=sp.y
-      sp.age+=stepDt
+      const sp=sparks[i]; sp.ox=sp.x; sp.oy=sp.y; sp.age+=stepDt
       const p=sp.age/sp.life
-      if(p>=1){
-        if(sp.endPop&&crackles.length<320){
-          for(let k=0;k<3;k++){
-            const a=Math.random()*T, v=18+Math.random()*34
-            crackles.push({x:sp.x,y:sp.y,vx:cos(a)*v,vy:sin(a)*v,age:0,life:.22+Math.random()*.18,sz:1.25,col:'#fff6dc'})
-          }
-        }
-        sparks.splice(i,1); continue
-      }
+      if(p>=1){sparks.splice(i,1); continue}
       const damp=exp(-sp.drag*stepDt)
-      sp.vx*=damp; sp.vy=sp.vy*damp + sp.grav*stepDt
+      sp.vx*=damp; sp.vy=sp.vy*damp+sp.grav*stepDt
       sp.x+=sp.vx*stepDt; sp.y+=sp.vy*stepDt
-      // Stop sparks gracefully if they reach the ocean horizon
-      if(sp.y>=HORIZON-2){sparks.splice(i,1); continue}
-
-      // Authentic richly saturated blackbody color cooling curve (no whiteout!)
-      let col
-      if(sp.useInner) col=p<.08?sp.rec.hot:sp.rec.inner
-      else if(p<.05) col=sp.rec.hot
-      else if(p<.56) col=sp.rec.main
-      else if(p<.82) col=sp.rec.cool
-      else col=sp.rec.ember
-
+      const col=p<.06?sp.rec.hot:(p<.54?sp.rec.main:(p<.82?sp.rec.cool:sp.rec.ember))
       const env=(1-smooth(.52,1,p))*sp.depth
-      const flicker=sp.strobe&&p>.38 ? (sin(elapsed*28+sp.tw)>0?1:.12) : (.82+.18*sin(elapsed*12+sp.tw))
-      const a=env*flicker
+      const flk=sp.strobe&&p>.42?(sin(elapsed*26+sp.tw)>0?1:.15):(.84+.16*sin(elapsed*11+sp.tw))
+      const a=env*flk
       if(a>.02){
         fx.globalCompositeOperation='source-over'
-        fx.globalAlpha=min(.95,a*.90)
-        fx.beginPath()
-        fx.moveTo(sp.ox+OFFSET_X, sp.oy)
-        fx.lineTo(sp.x+OFFSET_X, sp.y)
-        fx.strokeStyle=col
-        fx.lineWidth=sp.sz*(1.05-p*.42)
-        fx.stroke()
-        // Subtle tinted hot pinpoint head (preserves rich gold / rose / sapphire hue!)
-        if(p<.68){
+        fx.globalAlpha=min(.94,a*.88)
+        fx.beginPath(); fx.moveTo(sp.ox+OFFSET_X,sp.oy); fx.lineTo(sp.x+OFFSET_X,sp.y)
+        fx.strokeStyle=col; fx.lineWidth=sp.sz*(1.05-p*.42); fx.stroke()
+        if(p<.65){
           fx.globalCompositeOperation='lighter'
-          fx.globalAlpha=a*(p<.15?.26:.18)
-          fx.fillStyle=col
-          fx.beginPath(); fx.arc(sp.x+OFFSET_X, sp.y, sp.sz*(.68-p*.28), 0, T); fx.fill()
+          fx.globalAlpha=a*.26; fx.fillStyle=col
+          fx.beginPath(); fx.arc(sp.x+OFFSET_X,sp.y,sp.sz*(.68-p*.28),0,T); fx.fill()
         }
       }
-      // Weeping willow sheds delicate ember dust along its downward curve
-      if(sp.shed&&p>.28&&p<.82&&Math.random()<.16&&crackles.length<320){
-        crackles.push({x:sp.x,y:sp.y,vx:sp.vx*.2+(Math.random()-.5)*10,vy:12+Math.random()*16,age:0,life:.32,sz:.95,col:sp.rec.cool})
-      }
-    }
-
-    // 4. Micro-embers & silver crackle pops
-    for(let i=crackles.length-1;i>=0;i--){
-      const cr=crackles[i]; cr.age+=stepDt
-      const p=cr.age/cr.life
-      if(p>=1){crackles.splice(i,1); continue}
-      cr.x+=cr.vx*stepDt; cr.y+=cr.vy*stepDt
-      fx.globalCompositeOperation='lighter'
-      fx.globalAlpha=(1-p)*(.55+.45*sin(cr.age*42))*.75
-      fx.fillStyle=cr.col
-      fx.beginPath(); fx.arc(cr.x+OFFSET_X, cr.y, cr.sz*(1-p*.4), 0, T); fx.fill()
     }
     fx.restore()
 
-    // Update smoke clouds
-    for(let i=smokes.length-1;i>=0;i--){
-      smokes[i].age+=stepDt
-      if(smokes[i].age>=smokes[i].life)smokes.splice(i,1)
-    }
-  }
-
-  function drawScene(dt,fade){
-    if(reduce||!started||fade<=.01)return
-    stepFireworks(dt)
-    const seaVis=smooth(.45,1.8,t)*fade
-
-    // A. Subtle atmospheric horizon twilight & firework sky illumination
     c.save()
-    if(seaVis>.01){
-      const hg=c.createLinearGradient(0,HORIZON-115,0,HORIZON)
-      hg.addColorStop(0,'rgba(8,18,38,0)')
-      hg.addColorStop(1,`rgba(18,32,62,${(.32*seaVis).toFixed(3)})`)
-      c.fillStyle=hg; c.fillRect(worldL,HORIZON-115,W/S,115)
-    }
-    if(horizonGlow>.004){
-      c.globalCompositeOperation='lighter'
-      aura(c,225,HORIZON-12,280,120,horizonCol,horizonGlow*fade*.28)
-    }
-
-    // B. Soft illuminated pyrotechnic smoke clouds behind the crisp sparks
     c.globalCompositeOperation='lighter'
-    for(const sm of smokes){
-      const p=sm.age/sm.life
-      const r=mix(sm.r,sm.maxR,1-pow(1-p,2.2))
-      const a=sin(p*PI)*(1-p)*.22*fade
+    for(let i=smokes.length-1;i>=0;i--){
+      const sm=smokes[i]; sm.age+=stepDt
+      if(sm.age>=sm.life){smokes.splice(i,1); continue}
+      const p=sm.age/sm.life, r=mix(sm.r,sm.maxR,1-pow(1-p,2.1)), a=sin(p*PI)*(1-p)*.22*fade
       if(a>.003)aura(c,sm.x,sm.y,r,r*.92,sm.col,a)
-      if(p<.22){
-        const flashA=(1-p/.22)*(1-p/.22)*.34*fade
-        aura(c,sm.x,sm.y,r*.45,r*.45,sm.core,flashA)
-      }
+      if(p<.20)aura(c,sm.x,sm.y,r*.42,r*.42,sm.core,(1-p/.20)*(1-p/.20)*.30*fade)
     }
-
-    // C. Composite the velvety offscreen firework trail canvas cleanly onto the night sky
-    c.globalCompositeOperation='screen'
-    c.globalAlpha=fade
+    c.globalCompositeOperation='screen'; c.globalAlpha=fade
     c.drawImage(fwCv,-OFFSET_X,0,FW_W,FW_H)
 
-    // C2. Draw delicate short ascending rocket sparks directly (max 22px soft ember tail, zero vertical sticks!)
     c.globalCompositeOperation='lighter'
     for(const sh of shells){
-      const p=clamp(sh.t/sh.dur), tailP=max(0,p-.055), tailEase=1-pow(1-tailP,2.15)
-      const tx0=mix(sh.sx,sh.tx,tailP)+sin(tailP*PI)*sh.sway*(1-tailP), ty0=mix(sh.sy,sh.ty,tailEase)
+      const p=clamp(sh.t/sh.dur), tp=max(0,p-.055), te=1-pow(1-tp,2.1)
+      const tx0=mix(sh.sx,sh.tx,tp)+sin(tp*PI)*sh.sway*(1-tp), ty0=mix(sh.sy,sh.ty,te)
       const g=c.createLinearGradient(sh.x,sh.y,tx0,ty0)
-      g.addColorStop(0,'rgba(255,236,198,.85)'); g.addColorStop(.45,'rgba(255,180,104,.45)'); g.addColorStop(1,'rgba(255,150,70,0)')
+      g.addColorStop(0,'rgba(255,236,198,.85)'); g.addColorStop(.5,'rgba(255,180,104,.4)'); g.addColorStop(1,'rgba(255,150,70,0)')
       c.beginPath(); c.moveTo(sh.x,sh.y); c.lineTo(tx0,ty0)
       c.strokeStyle=g; c.lineWidth=1.5; c.lineCap='round'; c.globalAlpha=.85*fade; c.stroke()
-      c.globalAlpha=.9*fade
-      c.drawImage(dots[2],sh.x-3.5,sh.y-3.5,7,7)
+      c.globalAlpha=.9*fade; c.drawImage(dots[2],sh.x-3.5,sh.y-3.5,7,7)
     }
     c.restore()
-
-    // D. Dark tranquil ocean + distant silhouette + live rippling multicolored firework reflections!
-    if(seaVis>.01){
-      c.save()
-      const seaH=max(230, worldB-HORIZON+10)
-      const sg=c.createLinearGradient(0,HORIZON,0,HORIZON+seaH)
-      sg.addColorStop(0,'#060e20')
-      sg.addColorStop(.4,'#040916')
-      sg.addColorStop(1,'#02050d')
-      c.globalAlpha=.94*seaVis
-      c.fillStyle=sg
-      c.fillRect(worldL,HORIZON,W/S,seaH)
-
-      // Live rippling ocean reflection focused directly on the blooming high-altitude fireworks!
-      c.save()
-      c.beginPath(); c.rect(worldL,HORIZON,W/S,seaH); c.clip()
-      c.globalCompositeOperation='screen'
-      const strips=54, reflH=195
-      for(let k=0;k<strips;k++){
-        const frac=k/strips
-        const dy=HORIZON+frac*reflH
-        const sh=reflH/strips+1.2
-        // Map water depth directly onto the high-altitude firework bloom band (y = 95..460)
-        const srcY=455 - frac*355
-        const srcH=16
-        const waveShift=sin(now*2.4 + frac*26)*(3.5 + frac*14) + cos(now*1.5 - frac*17)*(2.0 + frac*7)
-        const alpha=(1-frac*.82)*(.64 + .22*sin(now*3.1 + frac*32))*seaVis
-        if(srcY>0&&alpha>.01){
-          c.globalAlpha=alpha
-          c.drawImage(fwCv, 0, srcY, FW_W, srcH, -OFFSET_X+waveShift, dy, FW_W, sh)
-        }
-      }
-      // Broad soft reflection shimmer across water when fireworks illuminate the sky
-      for(const sm of smokes){
-        const p=sm.age/sm.life
-        const a=sin(p*PI)*(1-p)*.28*seaVis
-        if(a>.004){
-          c.globalCompositeOperation='lighter'
-          aura(c,sm.x,HORIZON+42+(HORIZON-sm.y)*.22,120+p*70,38+p*22,sm.col,a)
-        }
-      }
-      c.restore()
-
-      // Ultra-minimal distant headland silhouette & tiny warm shore lights for monumental scale
-      c.fillStyle='rgba(3,7,16,.88)'
-      c.globalAlpha=seaVis
-      c.beginPath()
-      c.moveTo(worldL,HORIZON+1)
-      c.lineTo(worldL,HORIZON-3)
-      c.quadraticCurveTo(95,HORIZON-11,210,HORIZON-4)
-      c.quadraticCurveTo(335,HORIZON-13,worldR,HORIZON-2)
-      c.lineTo(worldR,HORIZON+1)
-      c.closePath(); c.fill()
-
-      // Crisp whisper-thin water horizon line
-      c.strokeStyle='rgba(175,198,236,.12)'; c.lineWidth=.8
-      c.beginPath(); c.moveTo(worldL,HORIZON+.5); c.lineTo(worldR,HORIZON+.5); c.stroke()
-
-      // Tiny organic warm coastal town lights + faint water glints
-      c.globalCompositeOperation='lighter'
-      for(const cl of coastLights){
-        const tw=(.65+.35*sin(now*1.8+cl.ph))*seaVis*cl.b
-        c.fillStyle=cl.warm?'#ffd89c':'#c8dfff'
-        c.globalAlpha=.44*tw
-        c.beginPath(); c.arc(cl.x,cl.y,cl.sz,0,T); c.fill()
-        c.globalAlpha=.14*tw
-        c.fillRect(cl.x-.5, HORIZON+2, 1, 6+sin(now*2.8+cl.ph)*3.5)
-      }
-      c.restore()
-    }
   }
 
   function reset(){
-    shells.length=0; sparks.length=0; smokes.length=0; crackles.length=0; showQueue.length=0
-    nextAuto=0; horizonGlow=0
+    stopRealShow()
+    bgVeil.classList.remove('open')
+    shells.length=0; sparks.length=0; smokes.length=0; skyLight.a=0
     fx.clearRect(0,0,FW_W,FW_H)
   }
-  return {launch, startOpening, startShow, drawScene, reset}
+
+  return {playRealShow, launchTap, drawSnow, drawWaterReflection, stepAndDrawTap, reset}
 })()
 
 function draw(stamp){
@@ -3064,14 +3037,14 @@ function draw(stamp){
     angle=extraTurn
   }
   c.save()
-  if(started&&t<5.4)c.clearRect(worldL-2,worldT-2,W/S+4,H/S+4);else c.clearRect(-260,-14,970,840)
+  c.clearRect(worldL-2,worldT-2,W/S+4,H/S+4)
   const end=elapsed-finalAt,closing=windowAt(end,0,6.3,.8,1.1)
   const fade=1-.924*closing
   const flow=reduce?1.2:now
-  atmosphere(flow,dt,stamp,fade)
+  // backdrop WebP + video replaces WebGL atmosphere
   if(browsing){c.restore();return}
   if(!started){
-    object(flow,-1)
+    cinemaStage.drawSnow(dt, 1)
     drawForYouStars(flow,dt)
   }
   else{
@@ -3079,11 +3052,11 @@ function draw(stamp){
     if(reduce){t=8;free=true}
     scaleP=1.5+.12*smooth(0,.48,t)*(1-smooth(.48,.74,t))-.78*smooth(.48,.96,t)*(1-smooth(2.35,5.88,t))
     originY=411-360/scaleP
-    if(!layerRender){buf.fill(0);sea(reduce?0:elapsed,fade)}
-    if(!reduce)object(now,t)
     if(!reduce)drawForYouStars(flow,dt)
-    gemLights(reduce?1.2:elapsed,fade*(1-closing))
-    seasideFX.drawScene(dt,fade*(1-closing))
+    cinemaStage.drawWaterReflection(fade*(1-closing))
+    cinemaStage.stepAndDrawTap(dt, fade*(1-closing))
+    gemLights(reduce?1.2:elapsed, fade*(1-closing))
+    cinemaStage.drawSnow(dt, fade*(1-closing))
 
     t=time
     if(closing>.001){
@@ -3097,7 +3070,7 @@ function draw(stamp){
     lines()
   }
   c.restore()
-  syncLetterDock(started&&t>=6.8&&closing<.04&&!deck.open&&!letterDlg.open)
+  syncLetterDock(started&&t>=3.8&&closing<.04&&!deck.open&&!letterDlg.open)
 }
 let frameId
 function step(stamp){
