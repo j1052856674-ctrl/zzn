@@ -496,7 +496,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 <div id="bg-veil" aria-hidden="true"></div>
 <div id="bg-vignette" aria-hidden="true"></div>
 <div id="fw-video-wrap" aria-hidden="true">
-  <video id="fw-vid" src="assets/fw-open.mp4" muted playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto"></video>
+  <video id="fw-vid" src="assets/fw-open.mp4?v=sync2" muted playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto"></video>
 </div>
 <div id="blessing-cinema" aria-live="polite">
   <span class="bc-rule"></span>
@@ -2767,7 +2767,8 @@ const BLESSINGS=(window.ZZN_SHARED&&window.ZZN_SHARED.BLESSINGS)||[
 
 const cinemaStage=(()=>{
   const fwWrap=$('fw-video-wrap'), fwVid=$('fw-vid'), bgVeil=$('bg-veil')
-  let videoPlaying=false, videoPlayStart=0, videoBooms=[], introShowDone=false, introGuardTimer=0
+  let videoPlaying=false, videoHasStarted=false, playClickAt=0, lastVideoTime=0, lastProgressAt=0
+  let videoBooms=[], introShowDone=false, introWatchTimer=0
   let skyLight={a:0, col:'#ffd488', x:225, y:235}
   const meteors=[], lakeRipples=[], lakeArcs=[]
   let lakeStarPos={x:152, y:526}, lakeStarAlpha=0, lakeStarTarget=0
@@ -2792,12 +2793,26 @@ const cinemaStage=(()=>{
   }
   function preloadFwAudio(){ensureAudio(); loadFwClip(0); loadFwClip(1); loadFwClip(2)}
 
+  function getVideoTime(){
+    if(!videoPlaying||fwVid.paused||fwVid.ended||fwVid.readyState<2)return 0
+    const t=fwVid.currentTime
+    if(Number.isFinite(t)&&t>0.06){
+      if(!videoHasStarted||t>lastVideoTime+0.02){
+        videoHasStarted=true
+        lastVideoTime=t
+        lastProgressAt=performance.now()
+      }
+      return t
+    }
+    return 0
+  }
+
   function finishIntroShow(){
     if(introShowDone)return
     introShowDone=true
-    clearTimeout(introGuardTimer)
+    clearInterval(introWatchTimer); introWatchTimer=0
     fwWrap.classList.remove('on')
-    videoPlaying=false
+    videoPlaying=false; videoHasStarted=false; videoBooms.length=0
   }
 
   function chimeNote(freq, delay=0, dur=1.4, vol=.11, harmonic=2){
@@ -2892,43 +2907,71 @@ const cinemaStage=(()=>{
 
   function playRealShow(isOpening=false){
     bgVeil.classList.add('open')
-    videoPlaying=true; videoPlayStart=elapsed
+    clearInterval(introWatchTimer); introWatchTimer=0
+    videoPlaying=true; videoHasStarted=false
+    playClickAt=performance.now(); lastVideoTime=0; lastProgressAt=playClickAt
     if(isOpening){
       introShowDone=false
-      clearTimeout(introGuardTimer)
-      // Fallback safety unlock (15.6s) in case an environment blocks video ended event
-      introGuardTimer=setTimeout(()=>finishIntroShow(), 15600)
+      // Progress-aware watchdog: never cuts off an actively playing video!
+      // Only falls back if video fails to start within 12s or genuinely stalls >9s mid-stream.
+      introWatchTimer=setInterval(()=>{
+        if(!videoPlaying){clearInterval(introWatchTimer); introWatchTimer=0; return}
+        const nowMs=performance.now()
+        const curT=Number.isFinite(fwVid.currentTime)?fwVid.currentTime:0
+        if(curT>0.06&&curT>lastVideoTime+0.02){
+          videoHasStarted=true; lastVideoTime=curT; lastProgressAt=nowMs
+        }
+        if(fwVid.ended||(Number.isFinite(fwVid.duration)&&fwVid.duration>1&&curT>=fwVid.duration-0.12)){
+          finishIntroShow(); return
+        }
+        if(!videoHasStarted&&nowMs-playClickAt>12000){
+          fwWrap.classList.remove('on'); videoPlaying=false; videoBooms.length=0
+          launchTap(225,215,0,1.22); setTimeout(()=>launchTap(140,250,1,1.04),620); setTimeout(()=>launchTap(312,240,2,1.06),1120)
+          clearInterval(introWatchTimer); introWatchTimer=0
+          setTimeout(()=>finishIntroShow(), 3800)
+          return
+        }
+        if(videoHasStarted&&!fwVid.ended&&nowMs-lastProgressAt>9000){
+          finishIntroShow()
+        }
+      }, 400)
     }
+    // Frame-accurate boom cues matched to measured fw-open.mp4 brightness peaks (strictly driven by fwVid.currentTime!)
     videoBooms=[
-      {t:0.55, s:1.15, c:true, col:'#fff0d2', a:.36},
-      {t:4.15, s:0.82, c:true, col:'#ffbe6b', a:.28},
-      {t:4.85, s:0.90, c:true, col:'#ffae58', a:.32},
-      {t:7.55, s:1.38, c:true, col:'#ffd474', a:.48},
-      {t:9.15, s:0.65, c:true, col:'#ffaa4c', a:.26},
+      {t:0.52, s:0.92, c:true, col:'#fff0d2', a:.34},
+      {t:1.38, s:1.24, c:true, col:'#fff2d8', a:.44},
+      {t:4.78, s:0.85, c:true, col:'#ffbe6b', a:.28},
+      {t:5.35, s:0.90, c:true, col:'#ffae58', a:.32},
+      {t:8.12, s:1.36, c:true, col:'#ffd474', a:.48},
+      {t:9.55, s:0.68, c:true, col:'#ffaa4c', a:.26},
     ]
     fwWrap.classList.add('on')
     try{
       fwVid.pause(); fwVid.currentTime=0
       const pr=fwVid.play()
       if(pr&&pr.catch)pr.catch(()=>{
-        fwWrap.classList.remove('on'); videoPlaying=false
+        fwWrap.classList.remove('on'); videoPlaying=false; videoBooms.length=0
+        clearInterval(introWatchTimer); introWatchTimer=0
         launchTap(225,215,0,1.22); setTimeout(()=>launchTap(140,250,1,1.04),620); setTimeout(()=>launchTap(312,240,2,1.06),1120)
         if(isOpening)setTimeout(()=>finishIntroShow(), 3800)
       })
     }catch{
-      fwWrap.classList.remove('on'); videoPlaying=false
+      fwWrap.classList.remove('on'); videoPlaying=false; videoBooms.length=0
+      clearInterval(introWatchTimer); introWatchTimer=0
       if(isOpening)setTimeout(()=>finishIntroShow(), 2200)
     }
   }
 
   fwVid.addEventListener('ended',()=>{
     fwWrap.classList.remove('on')
-    videoPlaying=false
+    videoPlaying=false; videoHasStarted=false; videoBooms.length=0
+    clearInterval(introWatchTimer); introWatchTimer=0
     if(!introShowDone)finishIntroShow()
   })
 
   function stopRealShow(){
-    videoPlaying=false; videoBooms.length=0; clearTimeout(introGuardTimer)
+    videoPlaying=false; videoHasStarted=false; videoBooms.length=0
+    clearInterval(introWatchTimer); introWatchTimer=0
     fwWrap.classList.remove('on')
     try{fwVid.pause(); fwVid.currentTime=0}catch{}
   }
@@ -3007,11 +3050,11 @@ const cinemaStage=(()=>{
       star(rx0, ry0, 6.8+1.5*pulse+st*1.1, sa, 1)
     }
     let glowA=skyLight.a, glowCol=skyLight.col, glowX=skyLight.x
-    if(videoPlaying){
-      const vt=fwVid.currentTime||(elapsed-videoPlayStart)
+    const vt=getVideoTime()
+    if(vt>0){
       if(vt>.35&&vt<3.9){glowA=max(glowA,.36*(1-abs(vt-2.0)/2.1)); glowCol='#ffebc2'; glowX=225}
       else if(vt>=3.9&&vt<7.1){glowA=max(glowA,.32*(.75+.25*sin(now*6))); glowCol='#ffaf58'; glowX=225}
-      else if(vt>=7.1&&vt<13.8){glowA=max(glowA,.45*clamp(1-(vt-8.2)/6.2)); glowCol='#ffc45c'; glowX=225}
+      else if(vt>=7.1&&vt<14.2){glowA=max(glowA,.45*clamp(1-(vt-8.2)/6.2)); glowCol='#ffc45c'; glowX=225}
     }
     if(glowA>.015){
       const rx=mix(glowX,225,.28)
@@ -3071,9 +3114,9 @@ const cinemaStage=(()=>{
     if(reduce||fade<=.01)return
     const stepDt=min(dt,.045)
     if(skyLight.a>.002)skyLight.a*=exp(-2.1*stepDt)
-    if(videoPlaying){
-      const vt=fwVid.currentTime||(elapsed-videoPlayStart)
-      if(vt>7.4&&vt<13.2){
+    const vt=getVideoTime()
+    if(vt>0){
+      if(vt>7.8&&vt<13.8){
         const pulse=.20+.12*sin(now*3.4)
         if(skyLight.a<pulse){skyLight.a=pulse; skyLight.col='#ffc962'; skyLight.x=225; skyLight.y=230}
       }

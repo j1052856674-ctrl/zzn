@@ -7,8 +7,11 @@
 <meta name="robots" content="noindex,nofollow">
 <title>星河</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd593' d='M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z'/%3E%3C/svg%3E">
+<script src="../shared/content.js?v=2027"></script>
 <style>
-@font-face{font-family:WinterZH;src:url(assets/zh.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'LtWenKaiXmas';font-weight:400;font-style:normal;font-display:swap;src:url('../christmas/assets/lt-wenkai.woff2') format('woff2')}
+@font-face{font-family:'LtSerifXmas';font-weight:400;font-style:normal;font-display:swap;src:url('../christmas/assets/lt-serif4.woff2') format('woff2')}
+@font-face{font-family:WinterZH;src:url(../christmas/assets/zh.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Hand;src:url(../christmas/assets/hand.woff2) format('woff2');font-display:swap}
 @font-face{font-family:WinterEN;src:url(../fonts/great-vibes.woff2) format('woff2');font-display:swap}
 @font-face{font-family:LtWenKai;src:url(assets/lt-wenkai.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -18,255 +21,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 body,html{background:#030c18;margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;color:#ffedc6}
 main{position:fixed;inset:0;isolation:isolate}
-#sky,#projector{display:none!important}
-#bg-stage{
-  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
-  background:#070c1e;
-}
-.bg-photo{
-  position:absolute;inset:-2%;width:104%;height:104%;
-  background:url(assets/scene-lakeside.webp) center 50%/cover no-repeat;
-  opacity:1;transform:scale(1.01);
-  animation:bgBreathe 32s ease-in-out infinite alternate;
-  will-change:transform;
-}
-@keyframes bgBreathe{
-  0%{transform:scale(1.005) translate3d(0,0,0)}
-  100%{transform:scale(1.04) translate3d(0,-.45%,0)}
-}
-#bg-veil{
-  position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(ellipse 88% 72% at 50% 42%,rgba(8,14,36,.34),rgba(4,8,22,.72));
-  opacity:.82;
-  transition:opacity 1.5s cubic-bezier(.22,1,.36,1);
-}
-#bg-veil.open{opacity:0}
-#bg-vignette{
-  position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:
-    linear-gradient(180deg,rgba(6,10,28,.36) 0%,rgba(6,10,28,.08) 16%,rgba(6,10,28,0) 34%,rgba(6,10,28,0) 76%,rgba(5,8,22,.48) 92%,rgba(4,7,18,.74) 100%);
-}
-/* Real Nagaoka 3-Act Fireworks Video (z-index:1, Screen blend, radial feather + black crush) */
-#fw-video-wrap{
-  position:absolute;z-index:1;pointer-events:none;
-  left:50%;top:9%;
-  width:min(98vw, 56vh);
-  aspect-ratio:1/1;
-  transform:translateX(-50%);
-  mix-blend-mode:screen;
-  opacity:0;
-  transition:opacity .7s ease;
-  -webkit-mask-image:radial-gradient(ellipse 49% 48% at 50% 48%, #000 56%, rgba(0,0,0,.62) 76%, transparent 100%);
-  mask-image:radial-gradient(ellipse 49% 48% at 50% 48%, #000 56%, rgba(0,0,0,.62) 76%, transparent 100%);
-}
-#fw-video-wrap.on{opacity:1}
-#fw-vid{
-  width:100%;height:100%;object-fit:contain;display:block;background:#000;
-  filter:contrast(1.06) brightness(.96);
-}
-canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:pointer;z-index:2}
-#open{
-  z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding-bottom:14vh;border:0;cursor:pointer;
-  transition:opacity 1.05s cubic-bezier(.22,1,.36,1),transform 1.05s cubic-bezier(.22,1,.36,1);
-}
-#open.gone{opacity:0;transform:translateY(-12px);pointer-events:none}
-.op-cover{
-  display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none;
-  animation:opFadeIn 1.4s cubic-bezier(.22,1,.36,1) both;
-}
-.op-rule{
-  width:1px;height:30px;
-  background:linear-gradient(180deg,transparent,rgba(246,236,222,.72),transparent);
-}
-.op-line{
-  font-family:'WinterZH','LtWenKai',serif;font-size:clamp(26px,7.4vw,34px);line-height:1.35;
-  color:#fffbf2;font-weight:400;letter-spacing:.12em;padding-left:.12em;
-  text-shadow:0 0 26px rgba(255,222,166,.68),0 2px 18px rgba(6,10,30,.90);
-  animation:opBreath 4.2s ease-in-out infinite alternate;
-  white-space:nowrap;
-}
-@keyframes opFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes opBreath{0%{opacity:.84;text-shadow:0 0 20px rgba(255,222,166,.46),0 2px 18px rgba(6,10,30,.90)}100%{opacity:1;text-shadow:0 0 34px rgba(255,228,176,.82),0 0 52px rgba(170,196,255,.32),0 2px 18px rgba(6,10,30,.90)}}
-#actions{z-index:7}
-/* Shinkai Cinema Vertical 4-Char Blessing Overlay (Mode A+C) */
-#blessing-cinema{
-  position:fixed;z-index:3;pointer-events:none;
-  left:50%;top:27%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:10px;
-  opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
-}
-#blessing-cinema.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#blessing-cinema.out{opacity:0;transform:translateX(-50%) translateY(-10px)}
-#blessing-cinema .bc-rule{
-  width:1px;height:30px;
-  background:linear-gradient(180deg,transparent,rgba(255,248,236,.84),transparent);
-}
-#blessing-cinema .bc-chars{
-  writing-mode:vertical-rl;text-orientation:upright;
-  font-family:'WinterZH','LtWenKai',serif;
-  font-size:clamp(34px,9.2vw,44px);line-height:1.05;letter-spacing:.30em;padding-top:.30em;
-  color:#fffdf7;
-  text-shadow:0 0 22px rgba(255,222,158,.80),0 2px 18px rgba(8,14,38,.94);
-}
-#blessing-cinema .bc-meta{
-  font-family:'LtCormorant','WinterEN',serif;font-size:11px;letter-spacing:.26em;
-  color:rgba(245,236,226,.82);text-shadow:0 1px 8px rgba(6,12,32,.88);
-}
-/* Borderless Shinkai Cinema Subtitle Overlay for Easter Eggs (ZERO modal card box!) */
-#egg-cinema{
-  position:fixed;z-index:4;pointer-events:none;
-  left:50%;top:35%;transform:translate(-50%,-50%) translateY(8px);
-  width:min(88vw,360px);text-align:center;
-  display:flex;flex-direction:column;align-items:center;gap:10px;
-  opacity:0;transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);
-}
-#egg-cinema.show{opacity:1;transform:translate(-50%,-50%) translateY(0)}
-#egg-cinema.out{opacity:0;transform:translate(-50%,-50%) translateY(-10px)}
-#egg-cinema .ec-line-rule{
-  width:46px;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,238,204,.72),transparent);
-}
-#egg-cinema .ec-lines{
-  display:flex;flex-direction:column;gap:8px;align-items:center;
-}
-#egg-cinema .ec-l0{
-  font-family:'LtWenKai','WinterZH',serif;
-  font-size:clamp(16px,4.5vw,20px);line-height:1.4;letter-spacing:.22em;padding-left:.22em;
-  color:rgba(246,238,228,.90);
-  text-shadow:0 0 16px rgba(180,208,255,.55),0 2px 12px rgba(6,10,30,.94);
-  margin-bottom:2px;
-}
-#egg-cinema .ec-l0:empty{display:none}
-#egg-cinema .ec-l1, #egg-cinema .ec-l2{
-  font-family:'WinterZH','LtWenKai',serif;
-  font-size:clamp(25px,7vw,33px);line-height:1.3;letter-spacing:.14em;
-  color:#fffdf6;
-  text-shadow:0 0 24px rgba(255,216,154,.84),0 2px 16px rgba(6,10,30,.96),0 0 40px rgba(130,174,255,.34);
-}
-#egg-cinema .ec-l2:empty{display:none}
-/* Bottom Dock Bar: Blessing Menu + Letter Envelope */
-#bottom-bar{
-  position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));
-  transform:translateX(-50%) translateY(14px);z-index:6;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  opacity:0;pointer-events:none;
-  transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1);
-  max-width:94vw;flex-wrap:nowrap;
-}
-#bottom-bar.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
-.dock-pill{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:8px 14px;border-radius:999px;cursor:pointer;
-  background:rgba(10,16,38,.66);border:1px solid rgba(255,236,206,.28);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  color:#fff6e8;font-family:'LtWenKai',sans-serif;font-size:12.5px;letter-spacing:.05em;
-  white-space:nowrap;transition:background .22s ease,border-color .22s ease,transform .18s ease;
-}
-.dock-pill:hover{background:rgba(20,28,58,.84);border-color:rgba(255,224,174,.52)}
-.dock-pill:active{transform:scale(.96)}
-#letter-dock{
-  position:static!important;transform:none!important;opacity:1!important;pointer-events:auto!important;
-  flex-direction:row!important;width:auto!important;height:auto!important;margin:0!important;
-  padding:8px 14px!important;border-radius:999px!important;white-space:nowrap!important;flex:0 0 auto!important;
-  background:rgba(10,16,38,.66)!important;border:1px solid rgba(255,236,206,.26)!important;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
-}
-#letter-dock svg{width:14px!important;height:10px!important;flex:0 0 auto!important;margin:0!important}
-#letter-dock .env-label{font-family:'LtWenKai',sans-serif!important;font-size:12.5px!important;letter-spacing:.05em!important;line-height:1!important;margin:0!important;white-space:nowrap!important}
-#mode-hint{
-  position:fixed;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 52px);
-  transform:translateX(-50%);z-index:5;pointer-events:none;
-  font-family:'LtWenKai',sans-serif;font-size:11.5px;letter-spacing:.1em;
-  color:rgba(244,238,232,.78);text-shadow:0 1px 10px rgba(6,10,28,.92);
-  white-space:nowrap;opacity:0;transition:opacity .7s ease;
-}
-#mode-hint.show{opacity:1}
-/* Luxury Midnight Stationery Blessing Menu (aligned 100% with #letter-card aesthetic!) */
-#slip-dlg{
-  margin:auto;padding:0;border:0;background:transparent;
-  width:min(88vw,356px);max-width:none;color:#f3ece0;overflow:visible;
-}
-#slip-dlg::backdrop{background:rgba(5,9,24,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.slip-wrap{position:relative;width:100%}
-.slip-card{
-  position:relative;display:flex;flex-direction:column;
-  padding:26px 24px 20px;border-radius:14px;
-  border:1px solid rgba(196,172,128,.28);
-  background:radial-gradient(ellipse 80% 44% at 85% 0%,#222340 0%,transparent 65%),#11172b;
-  box-shadow:0 24px 62px rgba(0,0,0,.62);
-}
-.slip-head{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
-  padding-bottom:16px;border-bottom:1px solid rgba(196,172,128,.16);
-}
-.slip-en{font:italic 21px/1 LtCormorant,Georgia,serif;color:#d9c6a4;letter-spacing:.03em}
-.slip-sub{font:400 11.5px/1.2 LtWenKai,sans-serif;letter-spacing:.12em;color:rgba(243,236,224,.50);margin-top:8px}
-.slip-toggle{
-  background:none;border:0;padding:4px 0;cursor:pointer;flex:0 0 auto;
-  color:rgba(217,198,164,.82);font:400 12px/1.2 LtWenKai,sans-serif;letter-spacing:.12em;
-  border-bottom:1px solid rgba(196,172,128,.28);transition:color .22s,border-color .22s;
-}
-.slip-toggle:hover{color:#fff6e6;border-color:rgba(235,210,164,.68)}
-.slip-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  padding:10px 0 8px;
-}
-.slip-item{
-  position:relative;border:0;background:none;padding:16px 4px 15px;
-  text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;
-  border-bottom:1px solid rgba(196,172,128,.09);
-  transition:opacity .22s ease,transform .18s ease;
-}
-.slip-item:nth-last-child(-n+3){border-bottom:0}
-.slip-item:active{transform:scale(.96)}
-.slip-item .si-txt{
-  font:400 15.5px/1.2 LtWenKai,"Kaiti SC","STKaiti",serif;
-  letter-spacing:.16em;padding-left:.16em;white-space:nowrap;
-  transition:color .25s ease,text-shadow .25s ease;
-}
-.slip-item .si-bar{
-  width:18px;height:1px;border-radius:1px;
-  background:rgba(196,172,128,.18);transition:width .25s ease,background .25s ease;
-}
-.slip-item.sealed .si-txt{color:rgba(217,198,164,.36);font-size:15px;letter-spacing:0;padding-left:0}
-.slip-item.sealed:hover .si-txt{color:rgba(235,216,182,.68)}
-.slip-item.peek .si-txt{color:rgba(234,238,248,.76)}
-.slip-item.peek .si-bar{background:rgba(196,210,242,.26)}
-.slip-item.lit .si-txt{color:#fbf2e2;text-shadow:0 0 14px rgba(255,222,166,.36)}
-.slip-item.lit .si-bar{width:24px;background:rgba(232,202,148,.62)}
-.slip-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding-top:14px;border-top:1px solid rgba(196,172,128,.16);
-}
-.slip-foot span{font:400 11.5px/1.3 LtWenKai,sans-serif;letter-spacing:.08em;color:rgba(243,236,224,.50)}
-.slip-fw-link{
-  background:none;border:0;padding:4px 0;cursor:pointer;
-  color:rgba(217,198,164,.82);font:400 12px/1.2 LtWenKai,sans-serif;letter-spacing:.12em;
-  border-bottom:1px solid rgba(196,172,128,.26);transition:color .22s,border-color .22s;
-}
-.slip-fw-link:hover{color:#fff6e6;border-color:rgba(235,210,164,.66)}
-#slip-close{
-  position:absolute;display:grid;place-items:center;
-  left:calc(50% - 23px);top:calc(100% + 14px);width:46px;height:46px;
-  background:none;border:0;border-radius:50%;cursor:pointer;
-}
-#slip-close svg{stroke:#e8dcca;stroke-width:1.1;fill:none;width:32px;height:32px}
-#slip-close:hover svg{stroke:#fff}
-.cat-archive{
-  margin-top:16px;padding-top:14px;border-top:1px solid rgba(191,165,117,.18);
-  display:flex;justify-content:center;gap:8px;flex-wrap:wrap;
-}
-.cat-archive a{
-  display:inline-flex;align-items:center;gap:6px;
-  font-family:'LtWenKai',sans-serif;font-size:12.5px;color:rgba(220,204,174,.80);
-  text-decoration:none;padding:6px 13px;border-radius:999px;
-  border:1px solid rgba(191,165,117,.26);background:rgba(191,165,117,.08);
-}
-/* Fine-tune mobile long-letter typography so zero single-char orphan wraps appear */
-.lt-body.long{font-size:14.4px!important;line-height:1.9!important;letter-spacing:.01em!important}
-.lt-body.long .lt-confess{font-size:17px!important;line-height:1.7!important;letter-spacing:.03em!important;margin-top:20px!important}
+canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:pointer}
 button{margin:0;border:0;padding:0;cursor:pointer;color:inherit}
 [hidden]{display:none!important}
 button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offset:-3px}
@@ -334,18 +89,32 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 #turn{text-align:center;overflow:visible}#turn:focus:not(:focus-visible){outline:none}
 #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#030c18;color:rgba(246,228,196,.62);font:13px/1.4 WinterZH,system-ui,sans-serif;letter-spacing:.18em;z-index:20}#loading .ld-dot{width:8px;height:8px;border-radius:50%;background:#ffe6b8;box-shadow:0 0 18px 4px rgba(255,222,164,.55);animation:ldp 1.6s ease-in-out infinite}@keyframes ldp{0%,100%{opacity:.32;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
 
-#letter-dock{position:fixed;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));transform:translateX(-50%) translateY(8px);z-index:6;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:104px;min-height:48px;padding:6px 16px;
-  background:none;border:0;color:#d8c49e;
+#bottom-docks{position:fixed;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));transform:translateX(-50%) translateY(8px);z-index:6;
+  display:flex;align-items:center;justify-content:center;gap:18px;
   opacity:0;pointer-events:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-#letter-dock.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
-#letter-dock:active{transform:translateX(-50%) scale(.95)}
-#letter-dock svg{width:25px;height:18px;flex:none;overflow:visible;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55));transition:transform .3s ease}
-#letter-dock:hover svg{transform:translateY(-1px)}
-#letter-dock .env-label{font:400 11.5px/1 LtSerif,"Songti SC","STSong",serif;letter-spacing:.24em;padding-left:.24em;color:rgba(243,236,224,.78);
-  text-shadow:0 2px 10px rgba(3,8,20,.88);transition:color .25s ease}
-#letter-dock:hover .env-label{color:#fff6e6}
+#bottom-docks.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.dock-sep{width:1px;height:22px;flex:none;background:linear-gradient(180deg,rgba(216,196,158,0),rgba(216,196,158,.30),rgba(216,196,158,0))}
+#letter-dock,#ny-dock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:96px;min-height:48px;padding:6px 10px;
+  background:none;border:0;color:#d8c49e;text-decoration:none;cursor:pointer;transition:transform .25s ease}
+#letter-dock:active,#ny-dock:active{transform:scale(.95)}
+#letter-dock svg,#ny-dock svg{width:25px;height:18px;flex:none;overflow:visible;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55));transition:transform .3s ease}
+#letter-dock:hover svg,#ny-dock:hover svg{transform:translateY(-1px)}
+#letter-dock .env-label,#ny-dock .env-label{font:400 11.5px/1 LtSerif,LtSerifXmas,"Songti SC","STSong",serif;letter-spacing:.2em;padding-left:.2em;color:rgba(243,236,224,.80);
+  text-shadow:0 2px 10px rgba(3,8,20,.88);white-space:nowrap;transition:color .25s ease}
+#letter-dock:hover .env-label,#ny-dock:hover .env-label{color:#fff6e6}
 #letter-dock.read .env-seal{opacity:.68}
+#ny-dock .ny-arrow{font-size:10px;opacity:.72;margin-left:1px;color:#e5cda0}
+@keyframes nyTwinkle{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+#ny-dock .ny-core{transform-origin:12px 9px;animation:nyTwinkle 3.4s ease-in-out infinite}
+.lt-fw-row{margin-top:16px;text-align:center}
+.lt-fw-link{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:999px;text-decoration:none;
+  background:rgba(196,172,128,.08);border:1px solid rgba(196,172,128,.28);color:#ead8b4;
+  font:400 12px/1 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.14em;transition:background .25s ease,border-color .25s ease,color .25s ease}
+.lt-fw-link:hover{background:rgba(196,172,128,.16);border-color:rgba(239,216,172,.52);color:#fff6e6}
+.dir-archive{margin-top:16px;padding-top:12px;border-top:1px solid rgba(196,172,128,.14);text-align:center}
+.dir-arch-link{display:inline-block;padding:6px 10px;color:rgba(216,196,158,.76);text-decoration:none;
+  font:400 12px/1.4 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.16em;transition:color .25s ease}
+.dir-arch-link:hover{color:#fff6e6}
 
 #letter-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;overflow:hidden;
   background:transparent;color:#f3ece0;touch-action:manipulation;isolation:isolate}
@@ -362,7 +131,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 #side-mark{position:absolute;right:-26px;top:66px;width:27px;padding:12px 0;border-radius:0 7px 7px 0;z-index:2;
   background:#19223a;border:1px solid rgba(196,172,128,.44);border-left:0;color:#dfd0b2;
   box-shadow:6px 6px 18px rgba(0,0,0,.44);
-  writing-mode:vertical-rl;text-orientation:upright;font:400 11px/1 LtSerif,"Songti SC",serif;letter-spacing:.24em;
+  writing-mode:vertical-rl;text-orientation:upright;font:400 11px/1 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.24em;
   display:flex;align-items:center;justify-content:center;gap:5px;transition:transform .24s ease,background .24s ease,color .24s ease,border-color .24s ease}
 #side-mark .mark-dot{font-size:9px;color:#f3d59c;text-shadow:0 0 8px rgba(243,213,156,.65);transition:opacity .3s ease}
 #side-mark.all-acc .mark-dot{opacity:.35;text-shadow:none}
@@ -380,12 +149,13 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 #letter-stage.turn-out-r{opacity:0;transform:translateX(10px)}
 
 .lt-en{font:italic 21px/1 LtCormorant,Georgia,serif;color:#d9c6a4;letter-spacing:.03em}
-.lt-date{font:400 12px/1 LtWenKai,LtSerif,serif;letter-spacing:.14em;color:rgba(243,236,224,.5);margin-top:8px}
-.lt-body{margin-top:30px;min-height:186px;font:400 18.5px/1.92 LtWenKai,"Kaiti SC","STKaiti",serif;letter-spacing:.04em;color:#f3ece0}
-.lt-body.long{margin-top:18px;min-height:0;font-size:15.2px;line-height:1.86;letter-spacing:.02em}
+.lt-date{font:400 12px/1 LtWenKai,LtWenKaiXmas,LtSerif,LtSerifXmas,serif;letter-spacing:.14em;color:rgba(243,236,224,.5);margin-top:8px}
+.lt-body{margin-top:30px;min-height:186px;font:400 18.5px/1.92 LtWenKai,LtWenKaiXmas,"Kaiti SC","STKaiti",serif;letter-spacing:.04em;color:#f3ece0}
+.lt-body.long{margin-top:16px;min-height:0;font-size:14.4px;line-height:1.84;letter-spacing:.015em}
+.lt-body.long .lt-confess{margin-top:20px!important;font-size:17px;line-height:1.72;letter-spacing:.03em}
 .lt-body p{margin:0}
 .lt-body p+p{margin-top:14px}
-.lt-confess{margin-top:26px!important;font:400 20px/1.76 LtWenKai,"Kaiti SC","STKaiti",serif;letter-spacing:.06em;color:#faf3e6}
+.lt-confess{margin-top:26px!important;font:400 20px/1.76 LtWenKai,LtWenKaiXmas,"Kaiti SC","STKaiti",serif;letter-spacing:.06em;color:#faf3e6}
 .lt-closing{margin-top:16px!important;color:#faf3e6}
 
 .lt-attach{margin-top:26px;position:relative;display:block;width:100%;text-align:left;padding:18px 18px 16px;border-radius:8px;
@@ -393,21 +163,21 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
   box-shadow:0 10px 24px rgba(0,0,0,.38);overflow:hidden;transition:background .28s ease,border-color .28s ease,transform .2s ease}
 .lt-attach:active{transform:scale(.99)}
 .lt-attach.acc,.lt-attach.done{background:#222c47;border-left-color:#e5cda0}
-.p-kicker{font:400 11px/1 LtSerif,"Songti SC",serif;letter-spacing:.2em;color:rgba(205,180,136,.84)}
-.p-title{margin-top:8px;font:600 21px/1.35 LtSerif,"Songti SC",serif;letter-spacing:.08em;color:#f8f2e6}
-.p-sub{margin-top:7px;font:400 13.8px/1.6 LtWenKai,"Kaiti SC",serif;letter-spacing:.01em;color:rgba(243,236,224,.78)}
-.p-foot{margin-top:12px;display:flex;align-items:center;justify-content:space-between;font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.16em;color:rgba(205,180,136,.85)}
+.p-kicker{font:400 11px/1 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.2em;color:rgba(205,180,136,.84)}
+.p-title{margin-top:8px;font:600 21px/1.35 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.08em;color:#f8f2e6}
+.p-sub{margin-top:7px;font:400 13.8px/1.6 LtWenKai,LtWenKaiXmas,"Kaiti SC",serif;letter-spacing:.01em;color:rgba(243,236,224,.78)}
+.p-foot{margin-top:12px;display:flex;align-items:center;justify-content:space-between;font:400 12px/1.2 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.16em;color:rgba(205,180,136,.85)}
 .corner-star{font-size:13px;opacity:.34;color:#f2d8a8;transition:opacity .3s ease,text-shadow .3s ease}
 .lt-attach.acc .corner-star,.lt-attach.done .corner-star{opacity:1;text-shadow:0 0 10px rgba(242,216,168,.55)}
 
 .vc-postmark{position:absolute;top:12px;right:14px;width:52px;height:52px;border-radius:50%;transform:rotate(13deg);pointer-events:none;
   border:1px solid rgba(229,205,160,.62);color:rgba(245,226,188,.86);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.vc-postmark b{font:400 10px/1 LtSerif,serif;letter-spacing:.1em}
+.vc-postmark b{font:400 10px/1 LtSerif,LtSerifXmas,serif;letter-spacing:.1em}
 .vc-postmark i{font:400 8.5px/1 Georgia,serif;letter-spacing:.05em;opacity:.85}
 
 .book-nav{flex:none;margin-top:18px;padding-top:13px;border-top:1px solid rgba(196,172,128,.16);
-  display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.12em}
+  display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 12px/1.2 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.12em}
 .nav-btn{background:none;color:rgba(243,236,224,.72);padding:4px 2px;font:inherit;letter-spacing:.12em;transition:color .2s}
 .nav-btn:hover{color:#fff}
 .nav-btn.off{visibility:hidden;pointer-events:none}
@@ -415,26 +185,26 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 .nav-date:hover{color:#fff6e6}
 
 .pbook-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px}
-.pbook-title{font:400 13px/1 LtSerif,"Songti SC",serif;letter-spacing:.2em;color:rgba(243,236,224,.68)}
-.pbook-back{background:none;color:rgba(205,180,136,.84);font:400 12px/1 LtSerif,"Songti SC",serif;letter-spacing:.12em;padding:4px 0}
+.pbook-title{font:400 13px/1 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.2em;color:rgba(243,236,224,.68)}
+.pbook-back{background:none;color:rgba(205,180,136,.84);font:400 12px/1 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.12em;padding:4px 0}
 .pbook-back:hover{color:#fff6e6}
 .pbook-stage{min-height:220px;display:flex;flex-direction:column;justify-content:center}
 .pbook-stage .lt-attach{margin-top:0;padding:22px 22px 18px}
 .pbook-stage .p-title{font-size:23px}
-.pbook-note{margin-top:18px;text-align:center;font:400 12px/1.6 LtWenKai,serif;letter-spacing:.12em;color:rgba(243,236,224,.42)}
+.pbook-note{margin-top:18px;text-align:center;font:400 12px/1.6 LtWenKai,LtWenKaiXmas,serif;letter-spacing:.12em;color:rgba(243,236,224,.42)}
 
 .dir-list{display:flex;flex-direction:column;gap:4px;margin-top:6px;min-height:210px}
 .dir-year{font:400 11px/1 Georgia,serif;letter-spacing:.2em;color:rgba(205,180,136,.62);margin:10px 0 4px}
 .dir-item{background:none;text-align:left;color:#f3ece0;padding:10px 0;border-bottom:1px solid rgba(196,172,128,.14);
   display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.dir-item span{font:400 15px/1.4 LtWenKai,serif;letter-spacing:.04em;opacity:.92}
-.dir-item small{font:400 11.5px/1 LtSerif,serif;letter-spacing:.1em;opacity:.54;flex:none}
+.dir-item span{font:400 15px/1.4 LtWenKai,LtWenKaiXmas,serif;letter-spacing:.04em;opacity:.92}
+.dir-item small{font:400 11.5px/1 LtSerif,LtSerifXmas,serif;letter-spacing:.1em;opacity:.54;flex:none}
 .dir-item.cur span{color:#fff4dc}
 
 #echo-mark{position:absolute;right:-26px;top:164px;width:27px;padding:12px 0;border-radius:0 7px 7px 0;z-index:2;
   background:#19223a;border:1px solid rgba(196,172,128,.44);border-left:0;color:#dfd0b2;
   box-shadow:6px 6px 18px rgba(0,0,0,.44);
-  writing-mode:vertical-rl;text-orientation:upright;font:400 11px/1 LtSerif,"Songti SC",serif;letter-spacing:.24em;
+  writing-mode:vertical-rl;text-orientation:upright;font:400 11px/1 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.24em;
   display:flex;align-items:center;justify-content:center;gap:5px;transition:transform .24s ease,background .24s ease,color .24s ease,border-color .24s ease}
 #echo-mark:hover{transform:translateX(2px);color:#fff4dc}
 #echo-mark.active{background:#243050;color:#fff6e6;border-color:rgba(226,200,150,.72)}
@@ -442,7 +212,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 #echo-mark.has-notes .echo-dot{display:block}
 
 .echo-entry-row{flex:none;margin-top:14px;display:flex;justify-content:flex-end}
-.echo-entry-btn{background:none;padding:4px 0;color:rgba(217,198,164,.78);font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.14em;
+.echo-entry-btn{background:none;padding:4px 0;color:rgba(217,198,164,.78);font:400 12px/1.2 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.14em;
   border-bottom:1px solid rgba(196,172,128,.24);transition:color .22s,border-color .22s}
 .echo-entry-btn:hover{color:#fff6e6;border-color:rgba(235,210,164,.62)}
 
@@ -477,7 +247,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 .echo-role-opt.active{background:rgba(217,188,136,.2);color:#fff4dc;box-shadow:inset 0 0 0 1px rgba(226,200,150,.36)}
 .echo-role-opt.opt-her.active{background:rgba(162,188,238,.2);color:#eef4ff;box-shadow:inset 0 0 0 1px rgba(186,206,246,.38)}
 .echo-send{padding:6px 16px;border-radius:999px;background:rgba(217,188,136,.16);border:1px solid rgba(226,200,150,.48);color:#fff4dc;
-  font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.18em;transition:all .22s}
+  font:400 12px/1.2 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.18em;transition:all .22s}
 .echo-send:hover{background:rgba(217,188,136,.26);border-color:rgba(240,216,170,.76)}
 .echo-send:disabled{opacity:.42;cursor:default}
 .echo-status{font:300 11px/1.3 "PingFang SC","Microsoft YaHei",sans-serif;color:rgba(235,204,160,.72);min-height:14px}
@@ -490,40 +260,15 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 </head>
 <body>
 <main>
-<div id="bg-stage" aria-hidden="true">
-  <div id="bg-lakeside" class="bg-photo"></div>
-</div>
-<div id="bg-veil" aria-hidden="true"></div>
-<div id="bg-vignette" aria-hidden="true"></div>
-<div id="fw-video-wrap" aria-hidden="true">
-  <video id="fw-vid" src="assets/fw-open.mp4" muted playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto"></video>
-</div>
-<div id="blessing-cinema" aria-live="polite">
-  <span class="bc-rule"></span>
-  <span class="bc-chars"></span>
-  <span class="bc-rule"></span>
-  <span class="bc-meta"></span>
-</div>
-<div id="egg-cinema" aria-live="polite">
-  <span class="ec-line-rule"></span>
-  <div class="ec-lines">
-    <span class="ec-l0"></span>
-    <span class="ec-l1"></span>
-    <span class="ec-l2"></span>
-  </div>
-  <span class="ec-line-rule"></span>
-</div>
-<div id="mode-hint"></div>
-<canvas id="sky" role="img" aria-label="新海诚微月光星夜雪湖"></canvas>
+<canvas id="sky" role="img" aria-label="星河"></canvas>
 <canvas id="c" tabindex="-1" aria-label="圣诞树"></canvas>
-<button id="open" aria-label="zzn，下次一起看烟花吧"><div class="op-cover"><span class="op-rule"></span><span class="op-line">zzn，下次一起看烟花吧</span><span class="op-rule"></span></div></button>
+<button id="open" aria-label="&#28857;&#20142;&#26143;&#26680;"></button>
 <div id="actions" hidden>
-<button type="button" id="fw-show" aria-label="放一场真实新年烟花" title="放一场真实新年烟花"><svg viewBox="0 0 24 24"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button>
 <button id="replay" aria-label="重新播放" title="重新播放"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.3 9.5A8.4 8.4 0 1 1 4 15"/></svg></button>
 <button id="mute" aria-label="音乐和音效开关" title="音乐和音效开关" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
 </div>
 <div id="words" role="status" aria-live="polite"></div>
-<div id="bottom-bar"><button type="button" id="slip-dock" class="dock-pill">✦ 祝福</button><button type="button" id="letter-dock" aria-label="打开给你的信"><svg viewBox="0 0 24 17" aria-hidden="true"><rect x="1" y="1" width="22" height="15" rx="2" fill="none" stroke="#c4ac80" stroke-width="1.15"/><path d="M1.5 2 12 9.5 22.5 2" fill="none" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path class="env-seal" d="M12 6.5 13 8.8 15.3 9.8 13 10.8 12 13.1 11 10.8 8.7 9.8 11 8.8Z" fill="#efd8ac"/></svg><span class="env-label">给你的信</span></button></div>
+<div id="bottom-docks"><button type="button" id="letter-dock" aria-label="打开给你的信"><svg viewBox="0 0 24 17" aria-hidden="true"><rect x="1" y="1" width="22" height="15" rx="2" fill="none" stroke="#c4ac80" stroke-width="1.15"/><path d="M1.5 2 12 9.5 22.5 2" fill="none" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path class="env-seal" d="M12 6.5 13 8.8 15.3 9.8 13 10.8 12 13.1 11 10.8 8.7 9.8 11 8.8Z" fill="#efd8ac"/></svg><span class="env-label">给你的信</span></button><span class="dock-sep" aria-hidden="true"></span><a id="ny-dock" href="../2027/" aria-label="前往 2027 雪夜看烟花"><svg viewBox="0 0 24 18" aria-hidden="true"><g class="ny-core"><path d="M12 2.2 13.2 7.2 18.2 8.4 13.2 9.6 12 14.6 10.8 9.6 5.8 8.4 10.8 7.2Z" fill="#efd8ac"/><path d="M12 0.8v2.2M12 13.8v2.2M4.4 8.4h2.2M17.4 8.4h2.2M6.7 3.5l1.5 1.5M15.8 11.8l1.5 1.5M17.3 3.5l-1.5 1.5M8.2 11.8l-1.5 1.5" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" opacity=".82"/></g></svg><span class="env-label">2027 烟花<span class="ny-arrow" aria-hidden="true">↗</span></span></a></div>
 <audio id="song" loop preload="none" playsinline webkit-playsinline src="../christmas/assets/bgm.mp3"></audio>
 </main>
 <div id="loading" aria-label="载入中"><span class="ld-dot"></span><span>星河载入中…</span></div>
@@ -536,27 +281,6 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
     <button type="button" id="fold" aria-label="收起卡片"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" stroke-opacity=".45"/><path d="M11 11l10 10m0-10L11 21"/></svg></button>
   </div>
 </dialog>
-<dialog id="slip-dlg" aria-label="新年祝福">
-  <div class="slip-wrap">
-    <div class="slip-card">
-      <div class="slip-head">
-        <div>
-          <div class="slip-en">Twelve Wishes</div>
-          <div class="slip-sub" id="slip-sub">新年祝福 · 轻点放一朵烟花</div>
-        </div>
-        <button type="button" class="slip-toggle" id="slip-toggle-btn">全部翻开</button>
-      </div>
-      <div class="slip-grid" id="slip-grid"></div>
-      <div class="slip-foot">
-        <span>愿星夜微光，岁岁陪你</span>
-        <button type="button" class="slip-fw-link" id="slip-fw-btn">重温烟花 ✦</button>
-      </div>
-    </div>
-    <button type="button" id="slip-close" aria-label="收起祝福">
-      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" stroke-opacity=".45"/><path d="M11 11l10 10m0-10L11 21"/></svg>
-    </button>
-  </div>
-</dialog>
 <dialog id="letter-dialog" aria-label="给你的信">
   <div id="letter-wrap">
     <button type="button" id="side-mark" aria-label="打开约定簿"><span class="mark-dot" aria-hidden="true">✦</span>约定簿</button>
@@ -565,7 +289,6 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
     <button type="button" id="letter-close" aria-label="收起信件"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" stroke-opacity=".45"/><path d="M11 11l10 10m0-10L11 21"/></svg></button>
   </div>
 </dialog>
-<script src="../shared/content.js"></script>
 <script>
 (()=>{
 'use strict'
@@ -590,12 +313,13 @@ function meta(){
     else if(q.has('to'))pair=[q.get('to'),q.get('call')||'']
   }catch{}
   ;[name,call]=[0,1].map(i=>[...(pair[i]||'').trim()].slice(0,16).join(''))
-  window.zznRecipientName=name;title='新年快乐'+(name?'，'+name:'')
+  window.zznRecipientName=name
+  title='天天快乐'+(name?'，'+name:'')
 }
 meta();addEventListener('hashchange',meta)
 document.fonts.load('26px WinterZH',title+ending).catch(()=>{})
-document.fonts.load('36px WinterZH','新年快乐岁岁平安万事胜意喜乐常伴').catch(()=>{});document.fonts.load('16px LtWenKai','祝福菜单展开全部仅看已拆新年信雪坡长椅').catch(()=>{})
-document.fonts.load('30px WinterEN','Happy New Year 2027').catch(()=>{})
+document.fonts.load('27px Hand',ending+'安全降落一切顺利陪你毕业喜欢').catch(()=>{})
+document.fonts.load('30px WinterEN','Be Happy Every Day').catch(()=>{})
 let W,H,S,D,ox,oy,worldL,worldR,worldT,worldB
 function stops(g,cols){cols.forEach((k,i)=>Array.isArray(k)?g.addColorStop(...k):g.addColorStop(i/(cols.length-1),k));return g}
 function grad(g,x,y,u,v,...colors){return stops(g.createLinearGradient(x,y,u,v),colors)}
@@ -638,7 +362,7 @@ function star(x,y,r,k=1,col=1,a=0){
 }
 let style=0,browsing=true,now=0,t=-1,elapsed=0,last=0,start=0,angle=0,spin=0,pressed=null,started=false
 const OPEN_SLOW=1.45,OPEN_END=6.4
-let goTime=3.4,free=false,hit=null,fire=-30,finalAt=Infinity,seen=new Set(),hintAt=-1
+let goTime=6.36,free=false,hit=null,fire=-30,finalAt=Infinity,seen=new Set(),hintAt=-1
 const status=$('words'),startButton=$('open')
 let scene=2,impact=1,az=0,alt=0,aim=0,tilt=0,drifter=null,ignoreOpen=0,travel=0
 let drawn=-1,coarse=false
@@ -1000,9 +724,65 @@ void main(){
   float k=exp(-r*(6.6-3.2*blur))+.12*exp(-r*3.);
   frag=vec4(glow.rgb,k*glow.a);
 }`
-function starwood(){return {treeCount:0,positions:new Float32Array(0)}}
-function stage(eye,at){return {yaw:0,elev:0,depth:0}}
-let pulsePose=null,layerRender=null
+function starwood(){
+  const r=rng(81292),data=[]
+  const palette=[[1,.72,.83],[.78,.89,1],[1,.95,.85],[.5,.78,1],[.95,.76,1],[1,.57,.52]]
+  for(let i=0;i<forest.length;i++){
+    const [u,x,z,a,f,s,col]=forest[i]
+    data.push(x,-236+419*u,z,[2.4,3.43,4.8][s],...palette[col],.61,u,r(),a,f)
+    if(i%41===0)data.push(x,-236+419*u,z,13,...palette[col],.066,u,r(),a,f)
+  }
+  for(let i=0;i<1200;i++){
+    const u=i/1200,angle0=u*TURN-PI*.58,R=169*pow(1-u,.86)
+    const x=cos(angle0)*R,y=-236+419*u,z=sin(angle0)*R
+    for(let j=0;j<2;j++){
+      const s=j===0?0:j===1?6:13,ph=T*r()
+      data.push(x+(r()-.5)*s,y+(r()-.5)*s,z+(r()-.5)*s,[4.6,2.6,1.9][j],
+        ...palette[j===2?4:(cos(u*19)>.23?0:1)],[.32,.61,.5][j],u,-1,ph,1)
+    }
+    if(i%3===0)data.push(x,y,z,15,...palette[1],.038,u,-1,0,0)
+  }
+  const treeCount=data.length/12
+  // Points live on both sides of the focal plane, out past every edge of the screen.
+  for(let i=0;i<3350;i++){
+    const a=T*r(),z=2*r()-1,d=sqrt(1-z*z)
+    const R=180+r()**.68*2110,x=R*d*cos(a),y=R*z,v=R*d*sin(a)
+    const m=r()**6,lum=.19+.43*r()+.33*m,col=[1,1,2,3,4,1,0][i%7]
+    const ph=T*r(),speed=.37+r()*.94,drift=6+34*r()
+    data.push(x,y,v,2.3+4.4*m,...palette[col],lum,-1,drift,ph,speed)
+    if(m>.50)data.push(x,y,v,12+13*m,...palette[col],.046+.097*m,-1,drift,ph,speed)
+  }
+  // A loose, rippled spiral intersects the lower branches, curls past the lens and trails into the distance.
+  const gauss=()=>sqrt(-2*Math.log(max(1e-8,r())))*cos(T*r())
+  for(let j=0;j<340;j++){
+    const u=r(),a=PI*(j%2)+.32+4.18*u+gauss()*.11,R=104+813*u**1.58
+    const spread=(.036+.17*r()**2)*R
+    const h=-202+.43*R*sin(a-.59)+.17*R*sin(3*a+u*3)+.14*R
+    const c0=[1,1,3,4,0,1,1,2][j%8]
+    for(let k=0;k<14;k++){
+      const w=spread*(.12+1.32*r()),m=r()**11
+      const x=R*cos(a)+gauss()*w,z=R*sin(a)+gauss()*w
+      const y=h+gauss()*(7+w*.75),ph=T*r()
+      data.push(x,y,z,2.02+2.87*m,...palette[c0],.31+.43*m+.22*r(),-2,1+w*.11,ph,.44+r())
+      if(k===1)data.push(x,y,z,17,...palette[c0],.06,-2,1+w*.11,ph,.44)
+    }
+  }
+  return {treeCount,positions:new Float32Array(data)}
+}
+function stage(eye,at){
+  const elev=mix(alt,.153+.097*sin(alt),smooth(1.1,3.5,at))
+  return {yaw:eye.yaw,elev,depth:eye.cam/8}
+}
+let pulsePose=null,layerRender
+function projectGem(g,time){
+  const {yaw,elev,depth}=pulsePose,i=g.i
+  const theta=i*2.63+.28+yaw
+  const x=i?(26+i*16)*sin(theta):0, z=i?-(26+i*16)*cos(theta):0
+  const y=405-(i?TOP+26+62*i+3*sin(1.5*time+i):TOP)
+  const lens=1.032*H/S, k=lens/(lens*depth-(y*sin(elev)+z*cos(elev)))
+  g.x=225+x*k;g.y=405-(y*cos(elev)-z*sin(elev))*k
+}
+
 function createDepth(canvas){
   const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,premultipliedAlpha:false,depth:false,stencil:false,preserveDrawingBuffer:false})
   if(!gl)return null
@@ -1228,7 +1008,7 @@ function resizeSpace(fast){
 }
 function chooseCamera(){
   pane=sky
-  drawSpace=null;layerRender=null
+  try{if(!lost)drawSpace=createDepth(sky)}catch(e){console.warn('GPU unavailable',e.message)}
   if(!drawSpace||lost){
     pane=document.createElement('canvas');pane.id='projector';sky.after(pane);sky.hidden=true
     layerRender=null;drawSpace=lowDepth(pane)
@@ -1576,7 +1356,34 @@ function drawTree(time,fade){
     if(!(j%4))mist(x,y,4,color,light*.13)
   }
 }
-function gemLights(){}
+function gemLights(time,fade){
+  if(t<5.62||fade<=0)return
+  const peak=bell(t,5.96,.34),show=smooth(5.76,6.18,t)*fade,topLit=seen.has(0)
+  if(layerRender)projectGem(gems[0],time)
+  if(topLit){
+    aura(c,gems[0].x,gems[0].y,32,34,'#ffd699',show*.12)
+    star(gems[0].x,gems[0].y,9.2,show*.52,3)
+  }else{
+    aura(c,gems[0].x,gems[0].y,54+peak*68,58+peak*74,'#fcd1dd',show*(.22+.26*peak+.07*sin(time*1.9)))
+    star(gems[0].x,gems[0].y,13.5+4.5*peak+2.0*sin(time*1.55),show*.88,1)
+  }
+  for(let i=1;i<7;i++){
+    const g=gems[i]
+    g.x=225+(26+i*16)*sin(angle+i*2.63+.28)
+    g.y=TOP+26+62*i+3*sin(1.5*time+i)
+    if(layerRender)projectGem(g,time)
+    const k=fade*smooth(5.68+i*.11,6.2+i*.11,t),pulse=.5+.5*cos(time*2.1-i*.75)
+    const lit=seen.has(i),pop=3.2*bell(time-g.age,.22,.12)
+    if(k>0){
+      if(lit){
+        star(g.x,g.y,2.8+pop,k*.24,3,.07)
+      }else{
+        aura(c,g.x,g.y,20+10*pulse,20+10*pulse,'#ffe8c2',k*(.12+.15*pulse))
+        star(g.x,g.y,7.6+2.4*pulse+pop,k*(.66+.30*pulse),1,.09)
+      }
+    }
+  }
+}
 // Camera, gas and foreground parallax. The clouds are seeded light fields generated once in small slices.
 const fxSpace=(()=>{
   const random=rng(3190),gas=[null,null]
@@ -1797,7 +1604,7 @@ function assemble(time,fade){
     if(brightStar||f.size>.86+.05*tier)mist(x,y,3,brightStar?0:p[6],min(1,.44*alpha*(1-join)))
   }
 }
-const hand=zh
+const hand='Hand,'+zh
 const widths=new Map()
 function lettering(msg,y,size,a,face=hand,space=0,light='#fff3d5',maxWidth=380){
   if(a<=.005||!msg)return
@@ -1849,20 +1656,20 @@ function wishTrail(age,top){
   c.restore()
 }
 function lines(){
-  if(t<1.4)return
+  if(t<5.88)return
   const final=elapsed-finalAt
   if(final>=0&&final<6.29){
     const a=windowAt(final,.36,6.18,1,.96)
     lettering(ending,392,31,a*.88,hand,1.4,'#eddfd4')
     speak(a>.04?ending:'');return
   }
-  const y=W>H?76:clamp(84+worldT*.25,54,88)
-  const base=smooth(1.5,2.8,t)*(final>6?smooth(6.29,7.18,final):1)
+  const y=W>H?88:clamp(102+worldT*.32,65,106)
+  const base=smooth(6.23,7.38,t)*(final>6?smooth(6.29,7.18,final):1)
   const a=base*headingMix(),top=y+17
   const sz=clamp(20/S,27,39)
   if(base>.12&&document.title!==title)document.title=title
   lettering(title,y,sz,a*.84,hand,1.55,'#ecdfd2',348)
-  lettering('Happy New Year 2027',y+36,sz*.78,a*.84*smooth(2.1,3.3,t),en,0,'#f4e4ee')
+  lettering('Be Happy Every Day',y+36,sz*.82,a*.67*smooth(6.67,7.73,t),en,0,'#d9bbcb')
   if(hit){
     const age=elapsed-hit.when
     wishTrail(age,top)
@@ -1877,7 +1684,7 @@ function lines(){
 let audioCtx=null,master=null,lim=null,wasPlaying=false,tapTime=-12,sfxNode=null,sfxGain=null,duckTimer=0
 const sfxUrls=['../christmas/assets/wake.mp3','../christmas/assets/star.mp3','../christmas/assets/mars.mp3'],sfxBuf=[null,null,null],sfxFetch=[null,null,null]
 const starRates=[1,1.06,1.03,1,.97,.95,.93]
-const BGM_BASE=.48,BGM_DUCK=.48
+const BGM_BASE=.76,BGM_DUCK=.64
 let sfxSeq=0,bgmRetries=0,bgmRetryTimer=0
 function ensureAudio(){
   if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)()
@@ -1992,7 +1799,7 @@ function begin(){
   finalAt=Infinity;hit=null;fire=-30;angle=spin=0;extraTurn=0;tapTime=-12
   startButton.hidden=true;$('actions').hidden=false
   for(const g of gems)g.age=-50;cv.tabIndex=0;cv.setAttribute('aria-label',title)
-  $('open').classList.add('gone');song.preload='auto';song.volume=BGM_BASE;play();cinemaStage.playOpeningCue();cinemaStage.playRealShow(true);syncPreview();size()
+  song.preload='auto';song.volume=BGM_BASE;play();wakeTone();syncPreview();size()
 }
 startButton.addEventListener('click',begin)
 $('mute').onclick=()=>{
@@ -2001,9 +1808,8 @@ $('mute').onclick=()=>{
 }
 $('replay').onclick=()=>{
   hush();song.pause();song.currentTime=0;started=false;free=false;elapsed=0;t=-1;pressed=null
-  cv.tabIndex=-1;$('actions').hidden=true;document.title='星河';cv.setAttribute('aria-label','圣诞树');startButton.hidden=false;introClock=0;speak('');angle=extraTurn=spin=0;last=0;$('open').classList.remove('gone');cinemaStage.reset();blessingHub.reset();syncLetterDock(false);syncPreview();size()
+  cv.tabIndex=-1;$('actions').hidden=true;document.title='星河';cv.setAttribute('aria-label','圣诞树');startButton.hidden=false;introClock=0;speak('');angle=extraTurn=spin=0;last=0;syncLetterDock(false);syncPreview();size()
 }
-$('fw-show').onclick=()=>{if(!started||!cinemaStage.introDone||deck.open||letterDlg.open||blessingHub.isOpen)return;keepBgm();cinemaStage.playRealShow(false)}
 const tracks=[
  ['一起去火星吧','','','','#d968523e'],
  ['爱能克服远距离','多远都要在一起','邓紫棋','异地不算问题','#9862bd4d'],
@@ -2116,7 +1922,7 @@ function flipCard(back){
  part('back').setAttribute('aria-hidden',String(!back))
 }
 function celebrate(g){
- if(deck.open||letterDlg.open||blessingHub.isOpen||(isFinite(finalAt)&&elapsed-finalAt<6.5))return
+ if(deck.open||letterDlg.open||(isFinite(finalAt)&&elapsed-finalAt<6.5))return
  const {x,y,i}=g,[line,name,artist,note,color]=tracks[i]
  keepBgm();starTone(i);g.age=elapsed;seen.add(i);spin=0;tapTime=-12
  if(!i)fire=elapsed
@@ -2150,13 +1956,15 @@ let armed=false;deck.addEventListener("pointerdown",()=>armed=true,true);deck.ad
 deck.onclick=e=>{if(e.target===deck)foldCard()}
 $('fold').onclick=foldCard
 const letterDock=$('letter-dock'),letterDlg=$('letter-dialog'),letterCard=$('letter-card'),letterStage=$('letter-stage'),sideMark=$('side-mark'),echoMark=$('echo-mark')
-const LETTERS=window.ZZN_SHARED.LETTERS
-const PROMISES=window.ZZN_SHARED.PROMISES
-const SB_URL=window.ZZN_SHARED.SB_URL
-const SB_KEY=window.ZZN_SHARED.SB_KEY
+const bottomDocks=$('bottom-docks')
+const S_DATA=window.ZZN_SHARED||{}
+const LETTERS=S_DATA.LETTERS||[]
+const PROMISES=S_DATA.PROMISES||[]
+const SB_URL=S_DATA.SB_URL||'https://dnkaqlcnvtfynnqdcfoa.supabase.co/rest/v1/star_notes'
+const SB_KEY=S_DATA.SB_KEY||'sb_publishable_ago4IOiSs42wGjQvRpsEoA_0ut-NUdP'
 const URL_PARAMS=new URLSearchParams(location.search)
 const IS_ADMIN=URL_PARAMS.get('me')==='1'
-const STORE_PREFIX='zzn_lab_v4_'
+const STORE_PREFIX='zzn_star_v2_'
 const readStore=k=>{try{return localStorage.getItem(STORE_PREFIX+k)}catch{return null}}
 const writeStore=(k,v)=>{try{localStorage.setItem(STORE_PREFIX+k,v)}catch{}}
 const getMyNoteIds=()=>{try{return new Set(JSON.parse(readStore('my_ids')||'[]').map(String))}catch{return new Set()}}
@@ -2169,7 +1977,7 @@ let allNotes=[],notesLoaded=false,notesLoading=false,notesError='',notesSending=
 function syncLetterDock(show){
   if(show===letterShown)return
   letterShown=show
-  letterDock.classList.toggle('show',show);blessingHub.syncBar(show)
+  bottomDocks.classList.toggle('show',show)
 }
 function updateDockLabel(){
   const lbl=letterDock.querySelector('.env-label')
@@ -2208,8 +2016,50 @@ async function fetchNotes(silent){
     if(letterDlg.open&&mySeq===notesSeq)renderLetterCard()
   }
 }
-async function submitNote(text){notesError='实验预览版暂不写入正式留言库';renderLetterCard();return}
-async function deleteNote(id){notesError='实验预览版暂不修改正式留言库';renderLetterCard();return}
+async function submitNote(text){
+  const body=(text||'').trim()
+  if(!body||notesSending)return
+  ++notesSeq
+  notesSending=true;notesError=''
+  const btn=letterCard.querySelector('.echo-send')
+  if(btn)btn.disabled=true
+  try{
+    const r=await fetch(SB_URL,{
+      method:'POST',
+      headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=representation'},
+      body:JSON.stringify({scope:echoScope,author:postAs,body:body.slice(0,500)})
+    })
+    if(!r.ok)throw new Error('HTTP '+r.status)
+    const rows=await r.json()
+    if(Array.isArray(rows)&&rows[0]){allNotes.push(rows[0]);addMyNoteId(rows[0].id)}
+    notesLoaded=true;clearDraftOnce=true
+    playSfx(1,.42,1.08,800)
+  }catch(e){
+    notesError='寄出失败，请检查网络后重试'
+  }finally{
+    notesSending=false
+    syncSideMark()
+    renderLetterCard()
+    const list=letterCard.querySelector('.echo-list')
+    if(list)list.scrollTop=list.scrollHeight
+  }
+}
+async function deleteNote(id){
+  if(!IS_ADMIN&&!getMyNoteIds().has(String(id)))return
+  try{
+    const r=await fetch(`${SB_URL}?id=eq.${encodeURIComponent(id)}`,{
+      method:'DELETE',
+      headers:{apikey:SB_KEY}
+    })
+    if(!r.ok)throw new Error('HTTP '+r.status)
+    allNotes=allNotes.filter(n=>String(n.id)!==String(id))
+    syncSideMark()
+    renderLetterCard()
+  }catch{
+    notesError='删除失败，请重试'
+    renderLetterCard()
+  }
+}
 
 function promiseCardHtml(pr,isPrimary,extraCount){
   const isDone=pr.status==='done'
@@ -2308,11 +2158,11 @@ function renderLetterCard(dirAnim){
       letterStage.innerHTML=
         `<div class="pbook-head"><span class="pbook-title">来信目录</span>`+
         `<button type="button" class="pbook-back" data-act="to-letter">‹ 返回</button></div>`+
-        `<div class="dir-list">${rows}</div><div class="cat-archive">${(window.ZZN_SHARED.PAGES||[]).map(p=>`<a href="${p.href}">${p.label}</a>`).join("")}</div>`
+        `<div class="dir-list">${rows}<div class="dir-archive"><a href="../2027/" class="dir-arch-link">✦ 去 2027 雪夜看烟花 ↗</a></div></div>`
       return
     }
     const cur=LETTERS[activeLetterIdx]||LETTERS[0]
-    const confessText=typeof cur.confess==='function'?cur.confess():(cur.confess||'')
+    const confessText=typeof cur.confess==='function'?cur.confess(name):(cur.confess||'')
     const headHtml=`<div class="lt-en">${escHtml(cur.en)}</div>`
     let bodyInner=''
     const isLong=!!cur.paragraphs
@@ -2323,11 +2173,11 @@ function renderLetterCard(dirAnim){
       bodyInner=`<p>${cur.lines.map(escHtml).join('<br>')}</p>`
     }
     if(confessText)bodyInner+=`<p class="lt-confess" id="letter-confess">${escHtml(confessText)}</p>`
-    const bodyHtml=`<div class="lt-body${isLong?' long':''}">${bodyInner}</div>`
+    const fwPortal=cur.hasFireworkBtn?`<div class="lt-fw-row"><a class="lt-fw-link" href="../2027/">去 2027 雪夜看烟花 ✦ ↗</a></div>`:''
+    const bodyHtml=`<div class="lt-body${isLong?' long':''}">${bodyInner}</div>${fwPortal}`
     const cnt=scopeNotes(cur.id).length
     const echoBtnTxt=cnt>0?`${cnt} 条回音 · 写一句 ›`:'写句回音 ›'
-    const fwBtn=cur.hasFireworkBtn?`<button type="button" class="echo-entry-btn" data-act="watch-fw" style="margin-right:auto">一起看场烟花 ✦</button>`:''
-    const echoRow=`<div class="echo-entry-row">${fwBtn}<button type="button" class="echo-entry-btn" data-act="letter-echo">${echoBtnTxt}</button></div>`
+    const echoRow=`<div class="echo-entry-row"><button type="button" class="echo-entry-btn" data-act="letter-echo">${echoBtnTxt}</button></div>`
     const navHtml=`<div class="book-nav">`+
       `<button type="button" class="nav-btn${activeLetterIdx>=LETTERS.length-1?' off':''}" data-act="older">‹ 上一封</button>`+
       `<button type="button" class="nav-date" data-act="dir">${escHtml(cur.date)} ▾</button>`+
@@ -2378,7 +2228,6 @@ letterCard.addEventListener('click',e=>{
     if(act==='pnext'&&activePromiseIdx<PROMISES.length-1){activePromiseIdx++;renderLetterCard(1);return}
     if(act==='dir'){bookView='dir';renderLetterCard(1);return}
     if(act==='to-letter'){bookView='letter';renderLetterCard(-1);return}
-    if(act==='watch-fw'){closeLetter();setTimeout(()=>cinemaStage.playRealShow(),260);return}
     if(act==='letter-echo'){
       echoScope=(LETTERS[activeLetterIdx]||LETTERS[0]).id
       bookView='echo';renderLetterCard(1);fetchNotes(true);return
@@ -2419,7 +2268,7 @@ letterCard.addEventListener('pointerup',e=>{
   }
 })
 function openLetter(){
-  if(deck.open||letterDlg.open||blessingHub.isOpen||letterDlg.classList.contains('leaving'))return
+  if(deck.open||letterDlg.open||letterDlg.classList.contains('leaving'))return
   keepBgm();playSfx(1,.44,1.02,900)
   if(LETTERS[0])writeStore('read_'+LETTERS[0].id,'1')
   bookView='letter';activeLetterIdx=0;activePromiseIdx=0
@@ -2432,7 +2281,7 @@ function openLetter(){
 function closeLetter(){
   if(!letterDlg.open||letterDlg.classList.contains('leaving'))return
   keepBgm();letterDlg.classList.add('leaving')
-  setTimeout(()=>{letterDlg.close();letterDlg.classList.remove('leaving');syncLetterDock(started&&cinemaStage.introDone&&!deck.open&&!blessingHub.isOpen&&!(isFinite(finalAt)&&elapsed-finalAt<6.5))},reduce?0:240)
+  setTimeout(()=>{letterDlg.close();letterDlg.classList.remove('leaving');syncLetterDock(started&&t>=6.8&&!deck.open&&!(isFinite(finalAt)&&elapsed-finalAt<6.5))},reduce?0:240)
 }
 letterDock.addEventListener('click',openLetter)
 letterDlg.addEventListener('pointerdown',()=>letterArmed=true,true)
@@ -2467,15 +2316,22 @@ cv.addEventListener('pointermove',e=>{
 cv.addEventListener('pointerup',e=>{
   if(!pressed||pressed.id!==e.pointerId)return
   const pressedX=pressed.x,pressedY=pressed.y,[x,y]=local(e),drift=max(pressed.dist,hypot(x-pressed.x,y-pressed.y));pressed=null
-  if((!free&&!cinemaStage.introDone)||drift>11)return
-  fire=elapsed;blessingHub.onSkyTap(clamp(pressedX,52,398),pressedY)
+  if(!free||drift>11)return
+  let best=41,pick=null
+  for(const g of gems){
+    const d=hypot(pressedX-g.x,pressedY-g.y)
+    if(d<best){best=d;pick=g}
+  }
+  if(pick)celebrate(pick)
+  else if(elapsed-tapTime<.4){fire=elapsed;tapTime=-12;playSfx(1,.42,1.12,700)}
+  else tapTime=elapsed
 })
 cv.onpointercancel=()=>pressed=null
 addEventListener('keydown',e=>{
-  if(deck.open||letterDlg.open||blessingHub.isOpen||browsing||e.repeat||['BUTTON','INPUT','TEXTAREA'].includes(e.target.tagName)||!['Enter',' '].includes(e.key))return
+  if(deck.open||letterDlg.open||browsing||e.repeat||['BUTTON','INPUT','TEXTAREA'].includes(e.target.tagName)||!['Enter',' '].includes(e.key))return
   e.preventDefault()
   if(!started)begin()
-  else if(free)blessingHub.onSkyTap(225,235)
+  else if(free)celebrate(gems.find(g=>!seen.has(g.i))||gems[0])
 })
 
 let introClock=0,forYouPts=[],forYouGlints=[]
@@ -2714,660 +2570,6 @@ const choreoFX = (() => {
   };
 })();
 
-
-// =========================================================================
-// SHINKAI MOONLIT RAIL STARRY LAKE + NAGAOKA FIREWORKS + MODE A+C
-// 12 Count-free Blessing Menu (Reveal All / Hide All) + Borderless Cinema Eggs
-// =========================================================================
-const BLESSINGS=(window.ZZN_SHARED&&window.ZZN_SHARED.BLESSINGS)||[
-  '岁岁平安','万事胜意','喜乐常伴','顺遂无忧'
-]
-
-const cinemaStage=(()=>{
-  const fwWrap=$('fw-video-wrap'), fwVid=$('fw-vid'), bgVeil=$('bg-veil')
-  let videoPlaying=false, videoPlayStart=0, videoBooms=[], introShowDone=false, introGuardTimer=0
-  let skyLight={a:0, col:'#ffd488', x:225, y:235}
-  const meteors=[], lakeRipples=[], lakeArcs=[]
-  let lakeStarPos={x:152, y:526}, lakeStarAlpha=0, lakeStarTarget=0
-
-  // ---- EAR-VERIFIED DISTANT-LAKESIDE MOVIE FIREWORK BANK (ZERO LAUNCH SPRAY, ZERO CROWD VOICE) ----
-  const fwClips=[
-    'assets/fw-boom.mp3?v=lake1',
-    'assets/fw-burst.mp3?v=lake1',
-    'assets/fw-deep.mp3?v=lake1'
-  ]
-  const fwBufs=[null,null,null], fwLoads=[null,null,null]
-  function loadFwClip(idx){
-    if(fwBufs[idx])return Promise.resolve(fwBufs[idx])
-    if(!audioCtx)return Promise.resolve(null)
-    if(!fwLoads[idx]){
-      fwLoads[idx]=fetch(fwClips[idx]).then(r=>r.ok?r.arrayBuffer():null)
-        .then(ab=>ab&&audioCtx?audioCtx.decodeAudioData(ab.slice(0)):null)
-        .then(buf=>{if(buf)fwBufs[idx]=buf; return buf})
-        .catch(()=>null)
-    }
-    return fwLoads[idx]
-  }
-  function preloadFwAudio(){ensureAudio(); loadFwClip(0); loadFwClip(1); loadFwClip(2)}
-
-  function finishIntroShow(){
-    if(introShowDone)return
-    introShowDone=true
-    clearTimeout(introGuardTimer)
-    fwWrap.classList.remove('on')
-    videoPlaying=false
-  }
-
-  function chimeNote(freq, delay=0, dur=1.4, vol=.11, harmonic=2){
-    if(song.muted||document.hidden)return
-    ensureAudio()
-    if(!audioCtx||!master||audioCtx.state!=='running')return
-    try{
-      const t0=audioCtx.currentTime+delay
-      const o1=audioCtx.createOscillator(), o2=audioCtx.createOscillator(), g=audioCtx.createGain()
-      o1.type='sine'; o2.type='triangle'
-      o1.frequency.setValueAtTime(freq, t0)
-      o2.frequency.setValueAtTime(freq*harmonic, t0)
-      const g2=audioCtx.createGain(); g2.gain.value=.18
-      g.gain.setValueAtTime(.0001, t0)
-      g.gain.linearRampToValueAtTime(vol, t0+.018)
-      g.gain.exponentialRampToValueAtTime(.0005, t0+dur)
-      o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master)
-      o1.start(t0); o2.start(t0); o1.stop(t0+dur+.05); o2.stop(t0+dur+.05)
-    }catch{}
-  }
-
-  function whooshSfx(){
-    // Silent snowy lakeside ascent — zero close-mic spray/inflating sound!
-  }
-
-  function playOpeningCue(){
-    preloadFwAudio()
-  }
-
-  function lakeDropSfx(){
-    if(song.muted||document.hidden)return
-    ensureAudio()
-    if(!audioCtx||!master||audioCtx.state!=='running')return
-    try{
-      const t0=audioCtx.currentTime
-      const osc=audioCtx.createOscillator(), g=audioCtx.createGain()
-      osc.type='sine'
-      osc.frequency.setValueAtTime(540+Math.random()*40, t0)
-      osc.frequency.exponentialRampToValueAtTime(860+Math.random()*60, t0+.11)
-      g.gain.setValueAtTime(.0001, t0)
-      g.gain.linearRampToValueAtTime(.11, t0+.010)
-      g.gain.exponentialRampToValueAtTime(.0004, t0+.28)
-      osc.connect(g); g.connect(master); osc.start(t0); osc.stop(t0+.32)
-    }catch{}
-  }
-
-  function lakeStarStepSfx(step){
-    // Clean bright celesta note (no clashing drone): step 0 -> G5, step 1 -> B5
-    if(step===0){chimeNote(783.99, 0, 1.15, .14, 2)}
-    else{chimeNote(987.77, 0, 1.25, .15, 2)}
-  }
-
-  function meteorChordSfx(){
-    // Light, crisp sparkling meteor wind-chime shimmer (no low clashing pad against BGM!)
-    const notes=[1046.5, 1318.5, 1567.98, 2093.0]
-    notes.forEach((f,i)=>chimeNote(f, i*.085, 1.35-i*.12, .11-i*.012, 2))
-  }
-
-  function paperSfx(up=true){
-    chimeNote(up?880:740, 0, .42, .055, 2)
-  }
-
-  function duckBgmBriefly(ms=1100){
-    try{
-      if(!song.muted&&!song.paused){
-        song.volume=BGM_DUCK
-        clearTimeout(duckTimer)
-        duckTimer=setTimeout(()=>{try{song.volume=BGM_BASE}catch{}}, ms)
-      }
-    }catch{}
-  }
-
-  function boomSfx(scale=1, crackle=true, delay=0, deep=false){
-    if(song.muted||document.hidden)return
-    ensureAudio()
-    if(!audioCtx||!master||audioCtx.state!=='running')return
-    const clipIdx=deep?0:(Math.random()<.65?1:2)
-    const buf=fwBufs[clipIdx]||fwBufs[1]||fwBufs[0]||fwBufs[2]
-    if(buf){
-      try{
-        const nowT=audioCtx.currentTime+delay
-        const src=audioCtx.createBufferSource(); src.buffer=buf
-        src.playbackRate.value=(deep?(.94+Math.random()*.08):(.93+Math.random()*.12))
-        const g=audioCtx.createGain()
-        g.gain.setValueAtTime(min(.58, (deep?.46:.38)*scale), nowT)
-        src.connect(g); g.connect(master); src.start(nowT)
-        return
-      }catch{}
-    }
-    loadFwClip(clipIdx)
-  }
-
-  function playRealShow(isOpening=false){
-    bgVeil.classList.add('open')
-    videoPlaying=true; videoPlayStart=elapsed
-    if(isOpening){
-      introShowDone=false
-      clearTimeout(introGuardTimer)
-      // Fallback safety unlock (15.6s) in case an environment blocks video ended event
-      introGuardTimer=setTimeout(()=>finishIntroShow(), 15600)
-    }
-    videoBooms=[
-      {t:0.55, s:1.15, c:true, col:'#fff0d2', a:.36},
-      {t:4.15, s:0.82, c:true, col:'#ffbe6b', a:.28},
-      {t:4.85, s:0.90, c:true, col:'#ffae58', a:.32},
-      {t:7.55, s:1.38, c:true, col:'#ffd474', a:.48},
-      {t:9.15, s:0.65, c:true, col:'#ffaa4c', a:.26},
-    ]
-    fwWrap.classList.add('on')
-    try{
-      fwVid.pause(); fwVid.currentTime=0
-      const pr=fwVid.play()
-      if(pr&&pr.catch)pr.catch(()=>{
-        fwWrap.classList.remove('on'); videoPlaying=false
-        launchTap(225,215,0,1.22); setTimeout(()=>launchTap(140,250,1,1.04),620); setTimeout(()=>launchTap(312,240,2,1.06),1120)
-        if(isOpening)setTimeout(()=>finishIntroShow(), 3800)
-      })
-    }catch{
-      fwWrap.classList.remove('on'); videoPlaying=false
-      if(isOpening)setTimeout(()=>finishIntroShow(), 2200)
-    }
-  }
-
-  fwVid.addEventListener('ended',()=>{
-    fwWrap.classList.remove('on')
-    videoPlaying=false
-    if(!introShowDone)finishIntroShow()
-  })
-
-  function stopRealShow(){
-    videoPlaying=false; videoBooms.length=0; clearTimeout(introGuardTimer)
-    fwWrap.classList.remove('on')
-    try{fwVid.pause(); fwVid.currentTime=0}catch{}
-  }
-
-  // ---- 4-LAYER 35MM DEPTH-OF-FIELD REAL SNOWFALL ----
-  const snowSprites=[0,1,2].map(tier=>{
-    const sz=tier===2?48:(tier===1?24:12), cv=document.createElement('canvas')
-    cv.width=cv.height=sz
-    const g=cv.getContext('2d'), r=sz/2, gr=g.createRadialGradient(r,r,0,r,r,r)
-    if(tier===0){
-      gr.addColorStop(0,'rgba(250,252,255,.95)'); gr.addColorStop(.5,'rgba(232,242,255,.46)'); gr.addColorStop(1,'rgba(220,235,255,0)')
-    }else if(tier===1){
-      gr.addColorStop(0,'rgba(255,255,255,.94)'); gr.addColorStop(.4,'rgba(236,245,255,.55)'); gr.addColorStop(.78,'rgba(218,232,255,.16)'); gr.addColorStop(1,'rgba(218,232,255,0)')
-    }else{
-      gr.addColorStop(0,'rgba(248,252,255,.44)'); gr.addColorStop(.58,'rgba(236,244,255,.32)'); gr.addColorStop(.82,'rgba(242,248,255,.14)'); gr.addColorStop(1,'rgba(234,244,255,0)')
-    }
-    g.fillStyle=gr; g.fillRect(0,0,sz,sz); return cv
-  })
-
-  const flakes=(()=>{
-    const r=rng(202703), list=[]
-    for(let i=0;i<110;i++)list.push({tier:0,x:r()*520-35,y:r()*840-20,sz:2.1+r()*2.3,vy:14+r()*15,vx:-6+r()*12,amp:5+r()*9,freq:.5+r()*.7,ph:r()*T,a:.28+r()*.36})
-    for(let i=0;i<78;i++)list.push({tier:1,x:r()*520-35,y:r()*840-20,sz:4.6+r()*4.5,vy:27+r()*25,vx:-10+r()*20,amp:10+r()*18,freq:.7+r()*.9,ph:r()*T,a:.50+r()*.42})
-    for(let i=0;i<24;i++)list.push({tier:2,x:r()*520-35,y:r()*840-20,sz:13+r()*18,vy:46+r()*40,vx:-15+r()*30,amp:18+r()*26,freq:.6+r()*.8,ph:r()*T,a:.38+r()*.38})
-    return list
-  })()
-
-  function drawSnow(dt,fade){
-    if(reduce||fade<=.01)return
-    const stepDt=min(dt,.05), wind=sin(now*.32)*13+cos(now*.19)*6
-    c.save(); c.globalCompositeOperation='screen'
-    for(const f of flakes){
-      const sway=sin(now*f.freq+f.ph)*f.amp
-      f.x+=(f.vx+wind*(f.tier===0?.35:(f.tier===1?.7:1.12))+sway*.22)*stepDt
-      f.y+=f.vy*stepDt
-      if(f.y>worldB+24){f.y=worldT-24; f.x=worldL+Math.random()*(worldR-worldL)}
-      if(f.x<worldL-32)f.x=worldR+28
-      if(f.x>worldR+32)f.x=worldL-28
-      const tw=.82+.18*sin(now*2.1+f.ph)
-      const litBoost=skyLight.a>.02&&f.y<520?(1+skyLight.a*1.12):1
-      c.globalAlpha=min(.95, f.a*tw*litBoost*fade)
-      c.drawImage(snowSprites[f.tier], f.x-f.sz/2, f.y-f.sz/2, f.sz, f.sz)
-    }
-    if(skyLight.a>.03){
-      c.globalCompositeOperation='lighter'
-      aura(c, skyLight.x, skyLight.y, 260, 210, skyLight.col, skyLight.a*.28*fade)
-    }
-    c.restore()
-  }
-
-  // ---- ALPINE LAKE MIRROR REFLECTION + SEQUENTIAL 3-STAR LAKE CHASE CLUE ----
-  function drawWaterReflection(fade, dt=.016, activeStar=null){
-    if(reduce||!started||fade<=.01)return
-    const waterTop=448, waterH=152
-    if(activeStar){
-      lakeStarTarget=1
-      lakeStarPos={x:activeStar.x, y:activeStar.y, step:activeStar.step||0}
-    }else{
-      lakeStarTarget=0
-    }
-    lakeStarAlpha+=(lakeStarTarget-lakeStarAlpha)*min(1, dt*3.0)
-    c.save(); c.globalCompositeOperation='lighter'
-    // Draw the active sequential lake starlight point (step 0 -> 1 -> 2 across the lake!)
-    if(lakeStarAlpha>.015){
-      const rx0=lakeStarPos.x, ry0=lakeStarPos.y, st=lakeStarPos.step||0
-      const pulse=.55+.45*sin(now*(2.1+st*.45))
-      const cyc=(now*(.30+st*.06))%1
-      const ringA=sin(cyc*PI)*sin(cyc*PI)*(.34+st*.06)*lakeStarAlpha*fade
-      const ringCol=st===0?'rgba(226,238,255,.86)':(st===1?'rgba(255,232,188,.90)':'rgba(255,220,152,.95)')
-      if(ringA>.006){
-        c.beginPath(); c.ellipse(rx0, ry0, 9+cyc*40, 2.4+cyc*9, 0, 0, T)
-        c.strokeStyle=ringCol; c.lineWidth=1.15; c.globalAlpha=ringA; c.stroke()
-      }
-      const sa=(.46+.38*pulse)*lakeStarAlpha*fade
-      aura(c, rx0, ry0, 22+5*pulse+st*3, 9+2*pulse+st*1.5, st===0?'#d6e6ff':'#ffe4b0', sa*.42)
-      star(rx0, ry0, 6.8+1.5*pulse+st*1.1, sa, 1)
-    }
-    let glowA=skyLight.a, glowCol=skyLight.col, glowX=skyLight.x
-    if(videoPlaying){
-      const vt=fwVid.currentTime||(elapsed-videoPlayStart)
-      if(vt>.35&&vt<3.9){glowA=max(glowA,.36*(1-abs(vt-2.0)/2.1)); glowCol='#ffebc2'; glowX=225}
-      else if(vt>=3.9&&vt<7.1){glowA=max(glowA,.32*(.75+.25*sin(now*6))); glowCol='#ffaf58'; glowX=225}
-      else if(vt>=7.1&&vt<13.8){glowA=max(glowA,.45*clamp(1-(vt-8.2)/6.2)); glowCol='#ffc45c'; glowX=225}
-    }
-    if(glowA>.015){
-      const rx=mix(glowX,225,.28)
-      aura(c, rx, waterTop+waterH*.44, 165, 42, glowCol, glowA*.34*fade)
-      for(let i=0;i<14;i++){
-        const f=i/14, ry=waterTop+8+f*(waterH-16)
-        const rw=(124-f*72)*(.75+.25*sin(now*3.1+i*1.9))
-        const sx=rx+sin(now*2.2+i*2.3)*(7+f*12)
-        const ra=glowA*(1-f*.70)*(.16+.10*sin(now*4.5+i*3.1))*fade
-        if(ra>.004){
-          const g=c.createLinearGradient(sx-rw/2,ry,sx+rw/2,ry)
-          g.addColorStop(0,'rgba(255,214,138,0)'); g.addColorStop(.5,glowCol); g.addColorStop(1,'rgba(255,214,138,0)')
-          c.fillStyle=g; c.globalAlpha=ra; c.fillRect(sx-rw/2, ry, rw, 1.9)
-        }
-      }
-    }
-    c.restore()
-  }
-
-  // ---- INTERACTIVE FINGERTIP SOFT-GLOW TAP FIREWORKS ----
-  const FW_W=560, FW_H=620, OFFSET_X=55
-  const fwCv=document.createElement('canvas'); fwCv.width=FW_W; fwCv.height=FW_H
-  const fx=fwCv.getContext('2d')
-  const shells=[], sparks=[], smokes=[]
-  const palettes=[
-    {hot:'#fff0c0', main:'#ffbe44', cool:'#dc6e1c', ember:'#7e2d0c', smoke:'#e8a048'},
-    {hot:'#ffd8e8', main:'#ff7ca8', cool:'#cf3e78', ember:'#721c44', smoke:'#e0709e'},
-    {hot:'#d0eeff', main:'#5cc0ff', cool:'#2b6ae0', ember:'#163284', smoke:'#5498ec'},
-    {hot:'#fff2cc', main:'#ffd072', cool:'#c68436', ember:'#6e3814', smoke:'#d8a65c'},
-  ]
-
-  function launchTap(tx,ty,palIdx,scale=1.08,onBurst=null){
-    const rec=palettes[palIdx!==undefined?palIdx:floor(Math.random()*palettes.length)]
-    const sy=438
-    whooshSfx(0, .26*min(1.2, scale))
-    shells.push({x:tx+(Math.random()-.5)*24,y:sy,sx:tx+(Math.random()-.5)*24,sy,tx,ty,t:0,dur:.68+Math.random()*.16,rec,scale,sway:(Math.random()-.5)*14,onBurst})
-  }
-
-  function burstTap(sh){
-    boomSfx(sh.scale*.92, true, 0, sh.scale>=1.2)
-    skyLight={a:min(.50, skyLight.a+.36*sh.scale), col:sh.rec.main, x:sh.tx, y:sh.ty}
-    smokes.push({x:sh.tx, y:sh.ty, r:34*sh.scale, maxR:150*sh.scale, col:sh.rec.smoke, core:sh.rec.hot, age:0, life:1.3})
-    const count=Math.round(135*sh.scale)
-    for(let i=0;i<count;i++){
-      const u=Math.random()*2-1, phi=Math.random()*T, s=sqrt(max(0,1-u*u))
-      const spd=(268+Math.random()*65)*sh.scale, z=s*sin(phi), depth=.76+.24*z
-      sparks.push({
-        x:sh.tx,y:sh.ty,ox:sh.tx,oy:sh.ty,vx:s*cos(phi)*spd,vy:u*spd*.92-22,
-        drag:2.08,grav:74,age:0,life:2.35+Math.random()*.9,sz:(1.1+Math.random()*.9)*depth,
-        rec:sh.rec,strobe:Math.random()<.35,tw:Math.random()*T,depth
-      })
-    }
-    if(sh.onBurst)try{sh.onBurst(sh.tx,sh.ty)}catch{}
-  }
-
-  function stepAndDrawTap(dt,fade){
-    if(reduce||fade<=.01)return
-    const stepDt=min(dt,.045)
-    if(skyLight.a>.002)skyLight.a*=exp(-2.1*stepDt)
-    if(videoPlaying){
-      const vt=fwVid.currentTime||(elapsed-videoPlayStart)
-      if(vt>7.4&&vt<13.2){
-        const pulse=.20+.12*sin(now*3.4)
-        if(skyLight.a<pulse){skyLight.a=pulse; skyLight.col='#ffc962'; skyLight.x=225; skyLight.y=230}
-      }
-      while(videoBooms.length&&vt>=videoBooms[0].t){
-        const bm=videoBooms.shift(); boomSfx(bm.s,bm.c,0,bm.s>=1.1)
-        skyLight={a:max(skyLight.a,bm.a), col:bm.col, x:225, y:230}
-      }
-    }
-    const fadeAmt=1-exp(-4.2*stepDt)
-    fx.save(); fx.globalCompositeOperation='destination-out'
-    fx.fillStyle=`rgba(0,0,0,${clamp(fadeAmt,.035,.22)})`; fx.fillRect(0,0,FW_W,FW_H); fx.restore()
-
-    for(let i=shells.length-1;i>=0;i--){
-      const sh=shells[i]; sh.t+=stepDt
-      const p=clamp(sh.t/sh.dur), ease=1-pow(1-p,2.1)
-      sh.x=mix(sh.sx,sh.tx,p)+sin(p*PI)*sh.sway*(1-p)
-      sh.y=mix(sh.sy,sh.ty,ease)
-      if(p>=1){burstTap(sh); shells.splice(i,1)}
-    }
-    fx.save(); fx.lineCap='round'
-    for(let i=sparks.length-1;i>=0;i--){
-      const sp=sparks[i]; sp.ox=sp.x; sp.oy=sp.y; sp.age+=stepDt
-      const p=sp.age/sp.life
-      if(p>=1){sparks.splice(i,1); continue}
-      const damp=exp(-sp.drag*stepDt)
-      sp.vx*=damp; sp.vy=sp.vy*damp+sp.grav*stepDt; sp.x+=sp.vx*stepDt; sp.y+=sp.vy*stepDt
-      const col=p<.06?sp.rec.hot:(p<.54?sp.rec.main:(p<.82?sp.rec.cool:sp.rec.ember))
-      const env=(1-smooth(.52,1,p))*sp.depth
-      const flk=sp.strobe&&p>.42?(sin(elapsed*26+sp.tw)>0?1:.15):(.84+.16*sin(elapsed*11+sp.tw))
-      const a=env*flk
-      if(a>.02){
-        fx.globalCompositeOperation='source-over'; fx.globalAlpha=min(.94,a*.88)
-        fx.beginPath(); fx.moveTo(sp.ox+OFFSET_X,sp.oy); fx.lineTo(sp.x+OFFSET_X,sp.y)
-        fx.strokeStyle=col; fx.lineWidth=sp.sz*(1.05-p*.42); fx.stroke()
-        if(p<.65){
-          fx.globalCompositeOperation='lighter'; fx.globalAlpha=a*.26; fx.fillStyle=col
-          fx.beginPath(); fx.arc(sp.x+OFFSET_X,sp.y,sp.sz*(.68-p*.28),0,T); fx.fill()
-        }
-      }
-    }
-    fx.restore()
-
-    c.save(); c.globalCompositeOperation='lighter'
-    for(let i=smokes.length-1;i>=0;i--){
-      const sm=smokes[i]; sm.age+=stepDt
-      if(sm.age>=sm.life){smokes.splice(i,1); continue}
-      const p=sm.age/sm.life, r=mix(sm.r,sm.maxR,1-pow(1-p,2.1)), a=sin(p*PI)*(1-p)*.22*fade
-      if(a>.003)aura(c,sm.x,sm.y,r,r*.92,sm.col,a)
-      if(p<.20)aura(c,sm.x,sm.y,r*.42,r*.42,sm.core,(1-p/.20)*(1-p/.20)*.30*fade)
-    }
-    c.globalCompositeOperation='screen'; c.globalAlpha=fade; c.drawImage(fwCv,-OFFSET_X,0,FW_W,FW_H)
-    c.globalCompositeOperation='lighter'
-    for(const sh of shells){
-      const p=clamp(sh.t/sh.dur), tp=max(0,p-.055), te=1-pow(1-tp,2.1)
-      const tx0=mix(sh.sx,sh.tx,tp)+sin(tp*PI)*sh.sway*(1-tp), ty0=mix(sh.sy,sh.ty,te)
-      const g=c.createLinearGradient(sh.x,sh.y,tx0,ty0)
-      g.addColorStop(0,'rgba(255,236,198,.85)'); g.addColorStop(.5,'rgba(255,180,104,.4)'); g.addColorStop(1,'rgba(255,150,70,0)')
-      c.beginPath(); c.moveTo(sh.x,sh.y); c.lineTo(tx0,ty0)
-      c.strokeStyle=g; c.lineWidth=1.5; c.lineCap='round'; c.globalAlpha=.85*fade; c.stroke()
-      c.globalAlpha=.9*fade; c.drawImage(dots[2],sh.x-3.5,sh.y-3.5,7,7)
-    }
-    c.restore()
-  }
-
-  function spawnLakeArc(x0, y0, x1, y1){
-    lakeArcs.push({x0, y0, x1, y1, age:0, life:.75})
-  }
-
-  function spawnLakeRipple(rx=238, ry=548, rings=1, warm=false){
-    lakeRipples.push({x:rx, y:clamp(ry,456,645), age:0, life:1.7+rings*.35, rings, warm})
-  }
-
-  function spawnMeteorShower(rx=238, ry=548){
-    spawnLakeRipple(rx, ry, 3, true)
-    const specs=[
-      {x:375, y:88, vx:-220, vy:108, col:'#c2e6ff', trail:'#ffd796', sz:2.6, delay:0},
-      {x:412, y:125, vx:-245, vy:114, col:'#ffdcf0', trail:'#9cc8ff', sz:2.0, delay:.28},
-      {x:340, y:62, vx:-205, vy:102, col:'#fff0c6', trail:'#7eb4ff', sz:1.7, delay:.62},
-    ]
-    specs.forEach(sp=>meteors.push({...sp, age:-sp.delay, life:1.5}))
-    skyLight={a:max(skyLight.a,.32), col:'#b8d8ff', x:225, y:190}
-  }
-
-  function drawMeteorsAndRipples(dt,fade){
-    if(reduce||fade<=.01)return
-    const stepDt=min(dt,.045)
-    c.save(); c.globalCompositeOperation='lighter'
-    for(let i=lakeRipples.length-1;i>=0;i--){
-      const rp=lakeRipples[i]; rp.age+=stepDt
-      const p=rp.age/rp.life
-      if(p>=1){lakeRipples.splice(i,1); continue}
-      const nRings=rp.rings||3
-      for(let k=0;k<nRings;k++){
-        const kp=clamp((p-k*.16)/.84)
-        if(kp<=0)continue
-        const rx=10+kp*(64+nRings*18), ry=3+kp*(11+nRings*3.5), a=(1-kp)*(1-kp)*(rp.warm?.48:.34)*fade
-        c.beginPath(); c.ellipse(rp.x, rp.y, rx, ry, 0, 0, T)
-        c.strokeStyle=rp.warm?'rgba(255,224,162,.92)':'rgba(218,234,255,.85)'
-        c.lineWidth=1.35*(1-kp*.5); c.globalAlpha=a; c.stroke()
-      }
-    }
-    for(let i=lakeArcs.length-1;i>=0;i--){
-      const ar=lakeArcs[i]; ar.age+=stepDt
-      const p=ar.age/ar.life
-      if(p>=1){lakeArcs.splice(i,1); continue}
-      const ease=1-pow(1-p,2.2)
-      const cx=mix(ar.x0,ar.x1,ease), cy=mix(ar.y0,ar.y1,ease)-sin(ease*PI)*24
-      const pt=max(0,ease-.22)
-      const tx=mix(ar.x0,ar.x1,pt), ty=mix(ar.y0,ar.y1,pt)-sin(pt*PI)*24
-      const a=sin(p*PI)*fade
-      const g=c.createLinearGradient(cx,cy,tx,ty)
-      g.addColorStop(0,'#fff8e0'); g.addColorStop(.5,'rgba(255,216,148,.65)'); g.addColorStop(1,'rgba(255,216,148,0)')
-      c.beginPath(); c.moveTo(cx,cy); c.lineTo(tx,ty)
-      c.strokeStyle=g; c.lineWidth=2.0; c.lineCap='round'; c.globalAlpha=a; c.stroke()
-      aura(c,cx,cy,14,14,'#ffe4b0',a*.6)
-    }
-    for(let i=meteors.length-1;i>=0;i--){
-      const m=meteors[i]; m.age+=stepDt
-      if(m.age<0)continue
-      const p=m.age/m.life
-      if(p>=1){meteors.splice(i,1); continue}
-      const x=m.x+m.vx*m.age, y=m.y+m.vy*m.age
-      const tx=x-m.vx*.26, ty=y-m.vy*.26
-      const a=sin(p*PI)*fade
-      const g=c.createLinearGradient(x,y,tx,ty)
-      g.addColorStop(0,'#ffffff'); g.addColorStop(.28,m.col); g.addColorStop(.68,m.trail); g.addColorStop(1,'rgba(126,180,255,0)')
-      c.beginPath(); c.moveTo(x,y); c.lineTo(tx,ty)
-      c.strokeStyle=g; c.lineWidth=m.sz; c.lineCap='round'; c.globalAlpha=a*.95; c.stroke()
-      aura(c,x,y,14,14,m.col,a*.55)
-    }
-    c.restore()
-  }
-
-  function reset(){
-    stopRealShow(); introShowDone=false; bgVeil.classList.remove('open'); lakeStarAlpha=0; lakeStarTarget=0
-    shells.length=0; sparks.length=0; smokes.length=0; meteors.length=0; lakeRipples.length=0; lakeArcs.length=0; skyLight.a=0; fx.clearRect(0,0,FW_W,FW_H)
-  }
-  return {playRealShow, playOpeningCue, preloadFwAudio, launchTap, lakeDropSfx, lakeStarStepSfx, meteorChordSfx, paperSfx, spawnLakeArc, spawnLakeRipple, spawnMeteorShower, drawMeteorsAndRipples, drawSnow, drawWaterReflection, stepAndDrawTap, reset, get introDone(){return introShowDone}}
-})()
-
-const blessingHub=(()=>{
-  const cin=$('blessing-cinema'), eggCin=$('egg-cinema'), hint=$('mode-hint')
-  const bottomBar=$('bottom-bar'), slipDock=$('slip-dock')
-  const slipDlg=$('slip-dlg'), slipGrid=$('slip-grid'), slipSub=$('slip-sub')
-  const toggleBtn=$('slip-toggle-btn')
-  let unlocked=new Set(), cursor=0, hideTimer=0, eggTimer=0
-  // viewMode: 'normal' (show unlocked + sealed) | 'all' (all revealed) | 'hidden' (all tucked back to sealed)
-  let viewMode='normal', silentCount=0, seventhFired=false, finaleLockUntil=0
-  // Sequential 3-star lake chase points across the alpine lake (left -> right -> heart!)
-  const LAKE_STARS=[
-    {x:148, y:530, step:0},
-    {x:304, y:568, step:1},
-    {x:226, y:506, step:2},
-  ]
-  let lakeSeqStep=0, lakeSeqAt=0, lakeCooldownUntil=0
-
-  try{
-    const saved=JSON.parse(readStore('blessings')||'[]')
-    if(Array.isArray(saved))saved.forEach(i=>{if(i>=0&&i<BLESSINGS.length)unlocked.add(i)})
-  }catch{}
-
-  function saveUnlocked(){writeStore('blessings', JSON.stringify([...unlocked]))}
-
-  function isAllShown(){return viewMode==='all'||(viewMode==='normal'&&unlocked.size>=BLESSINGS.length)}
-
-  function updateUI(){
-    slipDock.textContent='✦ 祝福'
-    hint.textContent='轻点夜空放烟花，收下四字祝福'
-    toggleBtn.textContent=isAllShown()?'全部收起':'全部翻开'
-    if(slipDlg.open)renderSlipGrid()
-  }
-
-  function clearOverlay(){
-    clearTimeout(hideTimer); clearTimeout(eggTimer)
-    cin.classList.remove('show','out')
-    eggCin.classList.remove('show','out')
-  }
-
-  function showEggLines(l0, l1, l2='', ms=6000){
-    clearOverlay()
-    eggCin.querySelector('.ec-l0').textContent=l0
-    eggCin.querySelector('.ec-l1').textContent=l1
-    eggCin.querySelector('.ec-l2').textContent=l2
-    requestAnimationFrame(()=>eggCin.classList.add('show'))
-    eggTimer=setTimeout(()=>{eggCin.classList.remove('show'); eggCin.classList.add('out')}, ms)
-  }
-
-  function triggerLakeMeteorEgg(rx=238, ry=548){
-    keepBgm(); cinemaStage.meteorChordSfx()
-    cinemaStage.spawnMeteorShower(rx, ry)
-    showEggLines('如果可以的话', '2028 的祝福', '我想亲口说给你听', 6200)
-  }
-
-  function getActiveLakeStar(){
-    if(!cinemaStage.introDone)return null
-    if(silentCount<4&&unlocked.size<4)return null
-    const nowMs=performance.now()
-    if(nowMs<lakeCooldownUntil)return null
-    if(lakeSeqStep>0&&nowMs-lakeSeqAt>12000)lakeSeqStep=0
-    return LAKE_STARS[lakeSeqStep]||null
-  }
-
-  function handleLakeTap(tx, ty){
-    const target=getActiveLakeStar()
-    if(!target){
-      keepBgm(); cinemaStage.lakeDropSfx()
-      cinemaStage.spawnLakeRipple(tx, ty, 1, false)
-      return
-    }
-    // Must tap accurately near the glowing lake starlight point (within 48 world px!)
-    const dist=hypot(tx-target.x, ty-target.y)
-    if(dist>48){
-      keepBgm(); cinemaStage.lakeDropSfx()
-      cinemaStage.spawnLakeRipple(tx, ty, 1, false)
-      return
-    }
-    lakeSeqAt=performance.now()
-    if(lakeSeqStep<LAKE_STARS.length-1){
-      const next=LAKE_STARS[lakeSeqStep+1]
-      keepBgm(); cinemaStage.lakeStarStepSfx(lakeSeqStep)
-      cinemaStage.spawnLakeRipple(target.x, target.y, lakeSeqStep+1, lakeSeqStep>0)
-      cinemaStage.spawnLakeArc(target.x, target.y, next.x, next.y)
-      lakeSeqStep++
-    }else{
-      lakeSeqStep=0
-      lakeCooldownUntil=performance.now()+8500
-      triggerLakeMeteorEgg(target.x, target.y)
-    }
-  }
-
-  function showBlessing(idx, autoHideMs=3800){
-    if(performance.now()<finaleLockUntil)return
-    unlocked.add(idx); saveUnlocked()
-    if(viewMode==='hidden')viewMode='normal'
-    updateUI()
-    clearOverlay()
-    cin.querySelector('.bc-chars').textContent=BLESSINGS[idx]
-    cin.querySelector('.bc-meta').textContent='2027 · NEW YEAR'
-    requestAnimationFrame(()=>cin.classList.add('show'))
-    if(autoHideMs>0)hideTimer=setTimeout(()=>{cin.classList.remove('show'); cin.classList.add('out')}, autoHideMs)
-  }
-
-  function nextIndex(){
-    for(let k=0;k<BLESSINGS.length;k++){
-      const i=(cursor+k)%BLESSINGS.length
-      if(!unlocked.has(i)){cursor=(i+1)%BLESSINGS.length; return i}
-    }
-    const i=cursor%BLESSINGS.length; cursor=(i+1)%BLESSINGS.length; return i
-  }
-
-  function onSkyTap(tx,ty){
-    // Gate ALL tap interactions until the full opening fireworks animation finishes!
-    if(!cinemaStage.introDone)return
-    if(ty>=445&&ty<=665){
-      handleLakeTap(tx, ty)
-      return
-    }
-    silentCount++
-    if(silentCount===7&&!seventhFired){
-      seventhFired=true
-      finaleLockUntil=performance.now()+3600
-      clearOverlay()
-      // Pure wordless grand 3-volley golden & rose firework finale — keeps the spotlight on the 2028 lake egg!
-      cinemaStage.launchTap(135, 225, 0, 1.24)
-      setTimeout(()=>cinemaStage.launchTap(315, 215, 1, 1.22), 260)
-      setTimeout(()=>cinemaStage.launchTap(225, 178, 3, 1.38), 580)
-      setTimeout(()=>cinemaStage.launchTap(168, 250, 2, 1.15), 1020)
-      setTimeout(()=>cinemaStage.launchTap(286, 245, 0, 1.18), 1180)
-      return
-    }
-    const idx=nextIndex()
-    cinemaStage.launchTap(tx, clamp(ty,118,430), undefined, 1.08, ()=>showBlessing(idx, 3800))
-  }
-
-  function renderSlipGrid(){
-    slipSub.textContent=isAllShown()
-      ?'新年祝福 · 点任意一句放烟花'
-      :'新年祝福 · 轻点夜空或星点拆启'
-    slipGrid.innerHTML=BLESSINGS.map((txt,i)=>{
-      const lit=unlocked.has(i)
-      let cls='slip-item sealed', label='·'
-      if(viewMode==='all'){
-        cls=lit?'slip-item lit':'slip-item peek'
-        label=txt
-      }else if(viewMode==='normal'&&lit){
-        cls='slip-item lit'
-        label=txt
-      }
-      return `<button type="button" class="${cls}" data-bi="${i}"><span class="si-txt">${label}</span><span class="si-bar"></span></button>`
-    }).join('')
-  }
-
-  function openSlip(){
-    if(letterDlg.open||slipDlg.open)return
-    keepBgm(); cinemaStage.paperSfx(true)
-    renderSlipGrid(); slipDlg.showModal(); syncBar(false)
-  }
-  function closeSlip(){
-    if(!slipDlg.open)return
-    keepBgm(); cinemaStage.paperSfx(false); slipDlg.close(); syncBar(started&&cinemaStage.introDone&&!letterDlg.open)
-  }
-
-  function syncBar(show){
-    bottomBar.classList.toggle('show', !!show)
-    hint.classList.toggle('show', !!show)
-  }
-
-  updateUI()
-  slipDock.addEventListener('click', openSlip)
-  toggleBtn.addEventListener('click',()=>{
-    keepBgm(); cinemaStage.paperSfx(!isAllShown())
-    viewMode=isAllShown()?'hidden':'all'
-    updateUI()
-  })
-  $('slip-close').addEventListener('click', closeSlip)
-  $('slip-fw-btn').addEventListener('click',()=>{closeSlip(); setTimeout(()=>cinemaStage.playRealShow(false),220)})
-  slipDlg.addEventListener('click',e=>{if(e.target===slipDlg)closeSlip()})
-  slipDlg.oncancel=e=>{e.preventDefault(); closeSlip()}
-  slipGrid.addEventListener('click',e=>{
-    const b=e.target.closest('button[data-bi]')
-    if(!b)return
-    const idx=Number(b.dataset.bi)
-    closeSlip()
-    setTimeout(()=>{
-      const rx=155+Math.random()*140, ry=185+Math.random()*75
-      cinemaStage.launchTap(rx, ry, undefined, 1.12, ()=>showBlessing(idx, 4000))
-    }, 220)
-  })
-
-  function onTick(){
-    // No premature gift during opening fireworks; user initiates blessings freely once opening ends
-  }
-  function reset(){silentCount=0; seventhFired=false; finaleLockUntil=0; lakeSeqStep=0; lakeSeqAt=0; lakeCooldownUntil=0; clearOverlay(); syncBar(false)}
-  return {onSkyTap, triggerLakeMeteorEgg, openSlip, closeSlip, syncBar, onTick, reset, getActiveLakeStar, get isOpen(){return slipDlg.open}}
-})()
-
 function draw(stamp){
   if(document.hidden)return
   const dt=last?max(0,(stamp-last)/1000):0
@@ -3376,29 +2578,32 @@ function draw(stamp){
     elapsed+=dt
     t=elapsed<OPEN_END*OPEN_SLOW ? elapsed/OPEN_SLOW : elapsed-OPEN_END*(OPEN_SLOW-1)
     free=t>=goTime
-    if(!deck.open&&!letterDlg.open&&!blessingHub.isOpen&&!pressed&&!reduce){extraTurn+=.235*min(dt,max(0,t-5.88))+spin*(1-exp(-dt*3.1))/3.1;spin*=exp(-dt*3.1)}
+    if(!deck.open&&!letterDlg.open&&!pressed&&!reduce){extraTurn+=.235*min(dt,max(0,t-5.88))+spin*(1-exp(-dt*3.1))/3.1;spin*=exp(-dt*3.1)}
     angle=extraTurn
   }
   c.save()
-  c.clearRect(worldL-2,worldT-2,W/S+4,H/S+4)
+  if(started&&t<5.4)c.clearRect(worldL-2,worldT-2,W/S+4,H/S+4);else c.clearRect(-260,-14,970,840)
   const end=elapsed-finalAt,closing=windowAt(end,0,6.3,.8,1.1)
   const fade=1-.924*closing
   const flow=reduce?1.2:now
-  // Shinkai Starry Night WebP + video replaces WebGL atmosphere
+  atmosphere(flow,dt,stamp,fade)
   if(browsing){c.restore();return}
   if(!started){
-    cinemaStage.drawSnow(dt, 1)
+    object(flow,-1)
+    drawForYouStars(flow,dt)
   }
   else{
     const time=t
     if(reduce){t=8;free=true}
     scaleP=1.5+.12*smooth(0,.48,t)*(1-smooth(.48,.74,t))-.78*smooth(.48,.96,t)*(1-smooth(2.35,5.88,t))
     originY=411-360/scaleP
-    cinemaStage.drawWaterReflection(fade*(1-closing), dt, blessingHub.getActiveLakeStar())
-    cinemaStage.drawMeteorsAndRipples(dt, fade*(1-closing))
-    cinemaStage.stepAndDrawTap(dt, fade*(1-closing))
-    cinemaStage.drawSnow(dt, fade*(1-closing))
-    blessingHub.onTick()
+    if(!layerRender){buf.fill(0);sea(reduce?0:elapsed,fade)}
+    if(!reduce)object(now,t)
+    if(!layerRender)drawTree(reduce?0:elapsed,fade)
+    if(!reduce){drawForYouStars(flow,dt);supernova();choreoFX.draw(t,elapsed,fade)}
+    if(t>.42&&!layerRender)renderMist()
+    if(t>.72)orbitDraw(flow,t,fade*(1-closing))
+    gemLights(reduce?1.2:elapsed,fade*(1-closing))
 
     t=time
     if(closing>.001){
@@ -3412,7 +2617,7 @@ function draw(stamp){
     lines()
   }
   c.restore()
-  syncLetterDock(started&&cinemaStage.introDone&&closing<.04&&!deck.open&&!letterDlg.open&&!blessingHub.isOpen)
+  syncLetterDock(started&&t>=6.8&&closing<.04&&!deck.open&&!letterDlg.open)
 }
 let frameId
 function step(stamp){
