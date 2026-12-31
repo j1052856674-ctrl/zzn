@@ -1992,7 +1992,7 @@ function begin(){
   finalAt=Infinity;hit=null;fire=-30;angle=spin=0;extraTurn=0;tapTime=-12
   startButton.hidden=true;$('actions').hidden=false
   for(const g of gems)g.age=-50;cv.tabIndex=0;cv.setAttribute('aria-label',title)
-  $('open').classList.add('gone');song.preload='auto';song.volume=BGM_BASE;play();wakeTone();cinemaStage.playRealShow(true);syncPreview();size()
+  $('open').classList.add('gone');song.preload='auto';song.volume=BGM_BASE;play();cinemaStage.playOpeningCue();cinemaStage.playRealShow(true);syncPreview();size()
 }
 startButton.addEventListener('click',begin)
 $('mute').onclick=()=>{
@@ -2730,6 +2730,22 @@ const cinemaStage=(()=>{
   const meteors=[], lakeRipples=[], lakeArcs=[]
   let lakeStarPos={x:152, y:526}, lakeStarAlpha=0, lakeStarTarget=0
 
+  // ---- REAL NAGAOKA FIREWORK SAMPLE BANK + BESPOKE WINTER LAKE AUDIO SUITE ----
+  const fwClips=['assets/fw-boom.mp3','assets/fw-burst.mp3']
+  const fwBufs=[null,null], fwLoads=[null,null]
+  function loadFwClip(idx){
+    if(fwBufs[idx])return Promise.resolve(fwBufs[idx])
+    if(!audioCtx)return Promise.resolve(null)
+    if(!fwLoads[idx]){
+      fwLoads[idx]=fetch(fwClips[idx]).then(r=>r.ok?r.arrayBuffer():null)
+        .then(ab=>ab&&audioCtx?audioCtx.decodeAudioData(ab.slice(0)):null)
+        .then(buf=>{if(buf)fwBufs[idx]=buf; return buf})
+        .catch(()=>null)
+    }
+    return fwLoads[idx]
+  }
+  function preloadFwAudio(){ensureAudio(); loadFwClip(0); loadFwClip(1)}
+
   function finishIntroShow(){
     if(introShowDone)return
     introShowDone=true
@@ -2738,43 +2754,130 @@ const cinemaStage=(()=>{
     videoPlaying=false
   }
 
-  function boomSfx(scale=1, crackle=true, delay=0){
+  function chimeNote(freq, delay=0, dur=1.4, vol=.11, harmonic=2){
+    if(song.muted||document.hidden)return
+    ensureAudio()
+    if(!audioCtx||!master||audioCtx.state!=='running')return
+    try{
+      const t0=audioCtx.currentTime+delay
+      const o1=audioCtx.createOscillator(), o2=audioCtx.createOscillator(), g=audioCtx.createGain()
+      o1.type='sine'; o2.type='triangle'
+      o1.frequency.setValueAtTime(freq, t0)
+      o2.frequency.setValueAtTime(freq*harmonic, t0)
+      const g2=audioCtx.createGain(); g2.gain.value=.18
+      g.gain.setValueAtTime(.0001, t0)
+      g.gain.linearRampToValueAtTime(vol, t0+.018)
+      g.gain.exponentialRampToValueAtTime(.0005, t0+dur)
+      o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master)
+      o1.start(t0); o2.start(t0); o1.stop(t0+dur+.05); o2.stop(t0+dur+.05)
+    }catch{}
+  }
+
+  function whooshSfx(delay=0, vol=.085){
+    if(song.muted||document.hidden)return
+    ensureAudio()
+    if(!audioCtx||!master||audioCtx.state!=='running')return
+    try{
+      const t0=audioCtx.currentTime+delay, dur=.56, len=Math.floor(audioCtx.sampleRate*dur)
+      const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), ch=buf.getChannelData(0)
+      for(let i=0;i<len;i++){
+        const p=i/len
+        ch[i]=(Math.random()*2-1)*sin(p*PI)*pow(1-p,.45)
+      }
+      const src=audioCtx.createBufferSource(); src.buffer=buf
+      const bp=audioCtx.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=2.4
+      bp.frequency.setValueAtTime(420, t0)
+      bp.frequency.exponentialRampToValueAtTime(1180, t0+.34)
+      bp.frequency.exponentialRampToValueAtTime(560, t0+dur)
+      const g=audioCtx.createGain(); g.gain.value=vol
+      src.connect(bp); bp.connect(g); g.connect(master); src.start(t0)
+    }catch{}
+  }
+
+  function playOpeningCue(){
+    preloadFwAudio()
+    // Whisper-light crystalline winter note + soft launch whoosh leading straight into Act 1 real fireworks
+    chimeNote(587.33, 0, 1.8, .085, 2)
+    chimeNote(880.00, .14, 1.9, .065, 2)
+    whooshSfx(.10, .10)
+  }
+
+  function lakeDropSfx(){
+    if(song.muted||document.hidden)return
+    ensureAudio()
+    if(!audioCtx||!master||audioCtx.state!=='running')return
+    try{
+      const t0=audioCtx.currentTime
+      const osc=audioCtx.createOscillator(), g=audioCtx.createGain()
+      osc.type='sine'
+      osc.frequency.setValueAtTime(520+Math.random()*60, t0)
+      osc.frequency.exponentialRampToValueAtTime(910+Math.random()*80, t0+.14)
+      g.gain.setValueAtTime(.0001, t0)
+      g.gain.linearRampToValueAtTime(.085, t0+.012)
+      g.gain.exponentialRampToValueAtTime(.0004, t0+.38)
+      osc.connect(g); g.connect(master); osc.start(t0); osc.stop(t0+.42)
+    }catch{}
+  }
+
+  function lakeStarStepSfx(step){
+    // Ascending tender celesta chime across the 3 sequential lake stars (C5 -> E5)
+    if(step===0){chimeNote(523.25, 0, 1.6, .12, 2); chimeNote(783.99, .08, 1.5, .055, 2)}
+    else{chimeNote(659.25, 0, 1.7, .13, 2); chimeNote(987.77, .08, 1.6, .065, 2)}
+  }
+
+  function meteorChordSfx(){
+    // Dreamy Makoto Shinkai shooting-star arpeggio + warm starlit pad swell!
+    const notes=[783.99, 987.77, 1174.66, 1567.98, 1975.53]
+    notes.forEach((f,i)=>chimeNote(f, i*.095, 2.5-i*.15, .105-i*.012, 2))
     if(song.muted||document.hidden||!audioCtx||!master||audioCtx.state!=='running')return
+    try{
+      const t0=audioCtx.currentTime
+      ;[261.63, 392.00, 587.33].forEach(f=>{
+        const osc=audioCtx.createOscillator(), g=audioCtx.createGain()
+        osc.type='sine'; osc.frequency.setValueAtTime(f, t0)
+        g.gain.setValueAtTime(.0001, t0)
+        g.gain.linearRampToValueAtTime(.032, t0+.65)
+        g.gain.exponentialRampToValueAtTime(.0004, t0+3.6)
+        osc.connect(g); g.connect(master); osc.start(t0); osc.stop(t0+3.7)
+      })
+    }catch{}
+  }
+
+  function paperSfx(up=true){
+    chimeNote(up?783.99:659.25, 0, .65, .055, 2)
+  }
+
+  function boomSfx(scale=1, crackle=true, delay=0, deep=false){
+    if(song.muted||document.hidden)return
+    ensureAudio()
+    if(!audioCtx||!master||audioCtx.state!=='running')return
+    const clipIdx=deep?0:1
+    const buf=fwBufs[clipIdx]||fwBufs[0]||fwBufs[1]
+    if(buf){
+      try{
+        const nowT=audioCtx.currentTime+delay
+        const src=audioCtx.createBufferSource(); src.buffer=buf
+        src.playbackRate.value=(deep?(.92+Math.random()*.12):(.90+Math.random()*.20))
+        const lp=audioCtx.createBiquadFilter(); lp.type='lowpass'
+        lp.frequency.value=deep?5200:6400
+        const g=audioCtx.createGain()
+        g.gain.setValueAtTime(min(.52, .31*scale), nowT)
+        src.connect(lp); lp.connect(g); g.connect(master); src.start(nowT)
+        return
+      }catch{}
+    }
+    // Graceful fallback if sample still decoding
+    loadFwClip(clipIdx)
     try{
       const nowT=audioCtx.currentTime+delay
       const osc=audioCtx.createOscillator(), og=audioCtx.createGain()
       osc.type='sine'
-      osc.frequency.setValueAtTime(98+Math.random()*18, nowT)
+      osc.frequency.setValueAtTime(92+Math.random()*16, nowT)
       osc.frequency.exponentialRampToValueAtTime(28, nowT+.48)
       og.gain.setValueAtTime(.001, nowT)
-      og.gain.linearRampToValueAtTime(.25*min(1.4,scale), nowT+.022)
+      og.gain.linearRampToValueAtTime(.22*min(1.4,scale), nowT+.022)
       og.gain.exponentialRampToValueAtTime(.0006, nowT+.60)
       osc.connect(og); og.connect(master); osc.start(nowT); osc.stop(nowT+.64)
-
-      const dur=1.35, len=Math.floor(audioCtx.sampleRate*dur)
-      const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), ch=buf.getChannelData(0)
-      for(let i=0;i<len;i++){
-        const p=i/len
-        ch[i]=(Math.random()*2-1)*exp(-p*3.2)*(p<.025?p/.025:1)
-      }
-      const src=audioCtx.createBufferSource(); src.buffer=buf
-      const lp=audioCtx.createBiquadFilter(); lp.type='lowpass'
-      lp.frequency.setValueAtTime(290,nowT); lp.frequency.exponentialRampToValueAtTime(68,nowT+1.25)
-      const g=audioCtx.createGain(); g.gain.value=.23*min(1.35,scale)
-      src.connect(lp); lp.connect(g); g.connect(master); src.start(nowT)
-
-      if(crackle){
-        const cDur=1.1, cLen=Math.floor(audioCtx.sampleRate*cDur)
-        const cBuf=audioCtx.createBuffer(1,cLen,audioCtx.sampleRate), cCh=cBuf.getChannelData(0)
-        for(let i=0;i<cLen;i++){
-          const p=i/cLen
-          cCh[i]=(Math.random()<.026?(Math.random()*2-1):0)*sin(p*PI)*.42
-        }
-        const cSrc=audioCtx.createBufferSource(); cSrc.buffer=cBuf
-        const bp=audioCtx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=3200; bp.Q.value=1.0
-        const cg=audioCtx.createGain(); cg.gain.value=.11*min(1.3,scale)
-        cSrc.connect(bp); bp.connect(cg); cg.connect(master); cSrc.start(nowT+.52)
-      }
     }catch{}
   }
 
@@ -2934,11 +3037,12 @@ const cinemaStage=(()=>{
   function launchTap(tx,ty,palIdx,scale=1.08,onBurst=null){
     const rec=palettes[palIdx!==undefined?palIdx:floor(Math.random()*palettes.length)]
     const sy=438
+    whooshSfx(0, .075*min(1.2, scale))
     shells.push({x:tx+(Math.random()-.5)*24,y:sy,sx:tx+(Math.random()-.5)*24,sy,tx,ty,t:0,dur:.68+Math.random()*.16,rec,scale,sway:(Math.random()-.5)*14,onBurst})
   }
 
   function burstTap(sh){
-    boomSfx(sh.scale*.92, true, 0)
+    boomSfx(sh.scale*.92, true, 0, sh.scale>=1.2)
     skyLight={a:min(.50, skyLight.a+.36*sh.scale), col:sh.rec.main, x:sh.tx, y:sh.ty}
     smokes.push({x:sh.tx, y:sh.ty, r:34*sh.scale, maxR:150*sh.scale, col:sh.rec.smoke, core:sh.rec.hot, age:0, life:1.3})
     const count=Math.round(135*sh.scale)
@@ -2965,7 +3069,7 @@ const cinemaStage=(()=>{
         if(skyLight.a<pulse){skyLight.a=pulse; skyLight.col='#ffc962'; skyLight.x=225; skyLight.y=230}
       }
       while(videoBooms.length&&vt>=videoBooms[0].t){
-        const bm=videoBooms.shift(); boomSfx(bm.s,bm.c,0)
+        const bm=videoBooms.shift(); boomSfx(bm.s,bm.c,0,bm.s>=1.1)
         skyLight={a:max(skyLight.a,bm.a), col:bm.col, x:225, y:230}
       }
     }
@@ -3098,7 +3202,7 @@ const cinemaStage=(()=>{
     stopRealShow(); introShowDone=false; bgVeil.classList.remove('open'); lakeStarAlpha=0; lakeStarTarget=0
     shells.length=0; sparks.length=0; smokes.length=0; meteors.length=0; lakeRipples.length=0; lakeArcs.length=0; skyLight.a=0; fx.clearRect(0,0,FW_W,FW_H)
   }
-  return {playRealShow, launchTap, spawnLakeArc, spawnLakeRipple, spawnMeteorShower, drawMeteorsAndRipples, drawSnow, drawWaterReflection, stepAndDrawTap, reset, get introDone(){return introShowDone}}
+  return {playRealShow, playOpeningCue, preloadFwAudio, launchTap, lakeDropSfx, lakeStarStepSfx, meteorChordSfx, paperSfx, spawnLakeArc, spawnLakeRipple, spawnMeteorShower, drawMeteorsAndRipples, drawSnow, drawWaterReflection, stepAndDrawTap, reset, get introDone(){return introShowDone}}
 })()
 
 const blessingHub=(()=>{
@@ -3149,7 +3253,7 @@ const blessingHub=(()=>{
   }
 
   function triggerLakeMeteorEgg(rx=238, ry=548){
-    keepBgm(); playSfx(1,.42,1.12,920)
+    keepBgm(); cinemaStage.meteorChordSfx()
     cinemaStage.spawnMeteorShower(rx, ry)
     showEggLines('如果可以的话', '2028 的祝福', '我想亲口说给你听', 6200)
   }
@@ -3166,21 +3270,21 @@ const blessingHub=(()=>{
   function handleLakeTap(tx, ty){
     const target=getActiveLakeStar()
     if(!target){
-      keepBgm(); playSfx(1,.16,0.88,620)
+      keepBgm(); cinemaStage.lakeDropSfx()
       cinemaStage.spawnLakeRipple(tx, ty, 1, false)
       return
     }
     // Must tap accurately near the glowing lake starlight point (within 48 world px!)
     const dist=hypot(tx-target.x, ty-target.y)
     if(dist>48){
-      keepBgm(); playSfx(1,.15,0.86,600)
+      keepBgm(); cinemaStage.lakeDropSfx()
       cinemaStage.spawnLakeRipple(tx, ty, 1, false)
       return
     }
     lakeSeqAt=performance.now()
     if(lakeSeqStep<LAKE_STARS.length-1){
       const next=LAKE_STARS[lakeSeqStep+1]
-      keepBgm(); playSfx(1,.28+lakeSeqStep*.06, 1.0+lakeSeqStep*.08, 780+lakeSeqStep*110)
+      keepBgm(); cinemaStage.lakeStarStepSfx(lakeSeqStep)
       cinemaStage.spawnLakeRipple(target.x, target.y, lakeSeqStep+1, lakeSeqStep>0)
       cinemaStage.spawnLakeArc(target.x, target.y, next.x, next.y)
       lakeSeqStep++
@@ -3255,12 +3359,12 @@ const blessingHub=(()=>{
 
   function openSlip(){
     if(letterDlg.open||slipDlg.open)return
-    keepBgm(); playSfx(1,.40,1.04,880)
+    keepBgm(); cinemaStage.paperSfx(true)
     renderSlipGrid(); slipDlg.showModal(); syncBar(false)
   }
   function closeSlip(){
     if(!slipDlg.open)return
-    keepBgm(); slipDlg.close(); syncBar(started&&cinemaStage.introDone&&!letterDlg.open)
+    keepBgm(); cinemaStage.paperSfx(false); slipDlg.close(); syncBar(started&&cinemaStage.introDone&&!letterDlg.open)
   }
 
   function syncBar(show){
@@ -3271,7 +3375,7 @@ const blessingHub=(()=>{
   updateUI()
   slipDock.addEventListener('click', openSlip)
   toggleBtn.addEventListener('click',()=>{
-    keepBgm(); playSfx(1,.32, isAllShown()?0.96:1.06, 820)
+    keepBgm(); cinemaStage.paperSfx(!isAllShown())
     viewMode=isAllShown()?'hidden':'all'
     updateUI()
   })
