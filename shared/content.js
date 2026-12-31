@@ -95,7 +95,7 @@
   ];
 
   const PAGES = [
-    { id: 'christmas', label: '✦ 回看 2026 圣诞树存档版 ↗', href: '../christmas/' }
+    { id: 'christmas', label: '✦ 回看 2026 圣诞树存档版', href: '../christmas/' }
   ];
 
   global.ZZN_SHARED = {

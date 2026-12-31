@@ -267,6 +267,9 @@ canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-acti
 /* Fine-tune mobile long-letter typography so zero single-char orphan wraps appear */
 .lt-body.long{font-size:14.4px!important;line-height:1.9!important;letter-spacing:.01em!important}
 .lt-body.long .lt-confess{font-size:17px!important;line-height:1.7!important;letter-spacing:.03em!important;margin-top:20px!important}
+/* Silky arrival dissolve from midnight (bridges smoothly from Christmas chapter transition!) */
+#enter-veil{position:fixed;inset:0;z-index:9998;background:#040712;opacity:1;pointer-events:none;transition:opacity .78s cubic-bezier(.22,1,.36,1)}
+#enter-veil.gone{opacity:0}
 button{margin:0;border:0;padding:0;cursor:pointer;color:inherit}
 [hidden]{display:none!important}
 button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offset:-3px}
@@ -490,6 +493,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 </head>
 <body>
 <main>
+<div id="enter-veil" aria-hidden="true"></div>
 <div id="bg-stage" aria-hidden="true">
   <div id="bg-lakeside" class="bg-photo"></div>
 </div>
@@ -2766,7 +2770,13 @@ const BLESSINGS=(window.ZZN_SHARED&&window.ZZN_SHARED.BLESSINGS)||[
 ]
 
 const cinemaStage=(()=>{
-  const fwWrap=$('fw-video-wrap'), fwVid=$('fw-vid'), bgVeil=$('bg-veil')
+  const fwWrap=$('fw-video-wrap'), fwVid=$('fw-vid'), bgVeil=$('bg-veil'), enterVeil=$('enter-veil')
+  if(enterVeil){
+    const clearEnter=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>enterVeil.classList.add('gone')))
+    if(document.readyState==='complete')clearEnter()
+    else addEventListener('load', clearEnter, {once:true})
+    setTimeout(()=>enterVeil.classList.add('gone'), 650)
+  }
   let videoPlaying=false, videoHasStarted=false, playClickAt=0, lastVideoTime=0, lastProgressAt=0
   let videoBooms=[], introShowDone=false, introWatchTimer=0
   let skyLight={a:0, col:'#ffd488', x:225, y:235}

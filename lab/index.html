@@ -116,8 +116,30 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 .dir-arch-link{display:inline-block;padding:6px 12px;color:rgba(220,200,162,.78);text-decoration:none;
   font:400 12px/1.4 LtSerif,LtSerifXmas,Georgia,serif;letter-spacing:.22em;padding-left:.22em;transition:color .25s ease}
 .dir-arch-link:hover{color:#fff6e6}
-#page-veil{position:fixed;inset:0;z-index:9999;background:#040712;opacity:0;pointer-events:none;transition:opacity .52s cubic-bezier(.32,0,.22,1)}
-#page-veil.on{opacity:1;pointer-events:auto}
+#chapter-cut{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse 90% 60% at 50% 40%,#101836 0%,#060a18 58%,#040712 100%);
+  opacity:0;pointer-events:none;transition:opacity .52s cubic-bezier(.32,0,.22,1)}
+#chapter-cut.on{opacity:1;pointer-events:auto}
+#cut-snow{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.cut-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;
+  transition:opacity .42s ease,transform .42s ease}
+#chapter-cut.out .cut-copy{opacity:0;transform:translateY(-4px)}
+.cut-rule{width:0;height:1px;background:linear-gradient(90deg,rgba(239,216,172,0),rgba(239,216,172,.45),rgba(239,216,172,0));
+  transition:width .85s cubic-bezier(.22,1,.36,1)}
+#chapter-cut.s2 .cut-rule{width:112px}
+.cut-years{position:relative;height:52px;width:220px;margin:14px 0 8px;display:grid;place-items:center}
+.cut-y{position:absolute;font:400 34px/1 LtCormorant,Georgia,serif;letter-spacing:.34em;padding-left:.34em;
+  transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1),filter .65s ease}
+.cut-y26{color:rgba(214,224,244,.52);opacity:0;transform:translateY(6px);filter:blur(1px)}
+#chapter-cut.s1 .cut-y26{opacity:.78;transform:translateY(0);filter:blur(0)}
+#chapter-cut.s2 .cut-y26{opacity:0;transform:translateY(-14px);filter:blur(4px)}
+.cut-y27{color:#f7e7c4;opacity:0;transform:translateY(14px);filter:blur(3px);
+  text-shadow:0 0 26px rgba(239,216,172,.46),0 2px 14px rgba(4,7,18,.9)}
+#chapter-cut.s2 .cut-y27{opacity:1;transform:translateY(0);filter:blur(0)}
+.cut-sub{font:400 14px/1.5 LtWenKai,LtWenKaiXmas,"Kaiti SC",serif;letter-spacing:.26em;padding-left:.26em;
+  color:rgba(243,236,224,.82);text-shadow:0 2px 12px rgba(4,7,18,.9);
+  margin:4px 0 16px;opacity:0;transform:translateY(8px);transition:opacity .7s ease .14s,transform .7s cubic-bezier(.22,1,.36,1) .14s}
+#chapter-cut.s2 .cut-sub{opacity:1;transform:translateY(0)}
 
 #letter-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;overflow:hidden;
   background:transparent;color:#f3ece0;touch-action:manipulation;isolation:isolate}
@@ -272,7 +294,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 </div>
 <div id="words" role="status" aria-live="polite"></div>
 <div id="bottom-docks"><button type="button" id="letter-dock" aria-label="打开给你的信"><svg viewBox="0 0 24 17" aria-hidden="true"><rect x="1" y="1" width="22" height="15" rx="2" fill="none" stroke="#c4ac80" stroke-width="1.15"/><path d="M1.5 2 12 9.5 22.5 2" fill="none" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path class="env-seal" d="M12 6.5 13 8.8 15.3 9.8 13 10.8 12 13.1 11 10.8 8.7 9.8 11 8.8Z" fill="#efd8ac"/></svg><span class="env-label">给你的信</span></button><a id="ny-dock" href="../2027/" data-fade-go="../2027/" aria-label="前往 2027"><svg viewBox="0 0 24 18" aria-hidden="true"><g class="ny-star"><path d="M12 1.8 13.3 7.6 19.1 9 13.3 10.4 12 16.2 10.7 10.4 4.9 9 10.7 7.6Z" fill="#efd8ac"/><circle cx="12" cy="9" r="6.8" fill="none" stroke="#c4ac80" stroke-width=".7" stroke-dasharray="1.4 3.4" opacity=".55"/></g></svg><span class="env-label">2027</span></a></div>
-<div id="page-veil" aria-hidden="true"></div>
+<div id="chapter-cut" aria-hidden="true"><canvas id="cut-snow"></canvas><div class="cut-copy"><span class="cut-rule"></span><div class="cut-years"><span class="cut-y cut-y26">2026</span><span class="cut-y cut-y27">2027</span></div><div class="cut-sub">雪落下来了</div><span class="cut-rule"></span></div></div>
 <audio id="song" loop preload="none" playsinline webkit-playsinline src="../christmas/assets/bgm.mp3"></audio>
 </main>
 <div id="loading" aria-label="载入中"><span class="ld-dot"></span><span>星河载入中…</span></div>
@@ -1960,22 +1982,68 @@ let armed=false;deck.addEventListener("pointerdown",()=>armed=true,true);deck.ad
 deck.onclick=e=>{if(e.target===deck)foldCard()}
 $('fold').onclick=foldCard
 const letterDock=$('letter-dock'),letterDlg=$('letter-dialog'),letterCard=$('letter-card'),letterStage=$('letter-stage'),sideMark=$('side-mark'),echoMark=$('echo-mark')
-const bottomDocks=$('bottom-docks'),pageVeil=$('page-veil')
-let navigatingOut=false
+const bottomDocks=$('bottom-docks'),chapterCut=$('chapter-cut'),cutSnow=$('cut-snow')
+let navigatingOut=false,cutRaf=0,cutTimers=[]
+function clearChapterCut(){
+  navigatingOut=false
+  cutTimers.forEach(clearTimeout); cutTimers=[]
+  if(cutRaf){cancelAnimationFrame(cutRaf); cutRaf=0}
+  if(chapterCut)chapterCut.classList.remove('on','s1','s2','out')
+}
+function startCutSnow(){
+  if(!cutSnow||reduce)return
+  const dpr=Math.min(devicePixelRatio||1,2)
+  const w=innerWidth, h=innerHeight
+  cutSnow.width=w*dpr; cutSnow.height=h*dpr
+  const g=cutSnow.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0)
+  const fl=Array.from({length:56},(_,i)=>({
+    x:Math.random()*w, y:Math.random()*h,
+    r:i<14?(3.4+Math.random()*3.2):(1.1+Math.random()*2.1),
+    vy:24+Math.random()*34, vx:(Math.random()-.5)*14, ph:Math.random()*6.28,
+    a:i<14?(.22+Math.random()*.22):(.38+Math.random()*.42)
+  }))
+  let prev=performance.now()
+  const tick=now=>{
+    const dt=Math.min(.05,(now-prev)/1000); prev=now
+    g.clearRect(0,0,w,h)
+    for(const f of fl){
+      f.y+=f.vy*dt; f.x+=(f.vx+Math.sin(now*.0014+f.ph)*12)*dt
+      if(f.y>h+12){f.y=-10; f.x=Math.random()*w}
+      if(f.x<-12)f.x=w+10; if(f.x>w+12)f.x=-10
+      const gr=g.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*2.2)
+      gr.addColorStop(0,`rgba(252,248,240,${f.a})`)
+      gr.addColorStop(.5,`rgba(220,234,255,${f.a*.38})`)
+      gr.addColorStop(1,'rgba(220,234,255,0)')
+      g.fillStyle=gr; g.beginPath(); g.arc(f.x,f.y,f.r*2.2,0,6.283); g.fill()
+    }
+    cutRaf=requestAnimationFrame(tick)
+  }
+  cutRaf=requestAnimationFrame(tick)
+}
 function fadeGo(href){
   if(!href||navigatingOut)return
   navigatingOut=true
-  if(pageVeil)pageVeil.classList.add('on')
+  if(letterDlg&&letterDlg.open)try{letterDlg.close()}catch{}
+  // Pre-warm target snowy lake image during the 2s interlude so arrival feels instant
+  try{const im=new Image(); im.src='../2027/assets/scene-lakeside.webp'}catch{}
+  if(chapterCut){
+    chapterCut.classList.add('on')
+    startCutSnow()
+    cutTimers.push(setTimeout(()=>chapterCut.classList.add('s1'), 220))
+    cutTimers.push(setTimeout(()=>chapterCut.classList.add('s2'), 760))
+    cutTimers.push(setTimeout(()=>chapterCut.classList.add('out'), 1820))
+  }
   try{
     if(!song.paused&&!song.muted){
       const startVol=song.volume||.6, t0=performance.now()
-      const stepVol=()=>{const p=Math.min(1,(performance.now()-t0)/440); try{song.volume=startVol*(1-p)}catch{}; if(p<1)requestAnimationFrame(stepVol)}
+      const stepVol=()=>{const p=Math.min(1,(performance.now()-t0)/1650); try{song.volume=startVol*(1-p)}catch{}; if(p<1&&navigatingOut)requestAnimationFrame(stepVol)}
       requestAnimationFrame(stepVol)
     }
   }catch{}
-  setTimeout(()=>{location.href=href}, reduce?60:500)
+  const dest=href+(href.includes('?')?'&':'?')+'from=xmas'
+  cutTimers.push(setTimeout(()=>{location.href=dest}, reduce?120:2180))
 }
-addEventListener('pageshow',()=>{navigatingOut=false; if(pageVeil)pageVeil.classList.remove('on')})
+addEventListener('pageshow', clearChapterCut)
 document.addEventListener('click',e=>{
   const a=e.target&&e.target.closest&&e.target.closest('a[data-fade-go]')
   if(!a)return
