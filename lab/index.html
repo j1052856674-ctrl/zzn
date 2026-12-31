@@ -25,23 +25,15 @@ main{position:fixed;inset:0;isolation:isolate}
 }
 .bg-photo{
   position:absolute;inset:-2%;width:104%;height:104%;
-  background-size:cover;background-position:center 52%;background-repeat:no-repeat;
-  opacity:0;transform:scale(1.01);
-  transition:opacity .95s cubic-bezier(.22,1,.36,1);
-  will-change:opacity,transform;
-}
-.bg-photo.active{
-  opacity:1;
+  background:url(assets/scene-night-rail.webp) center 52%/cover no-repeat;
+  opacity:1;transform:scale(1.01);
   animation:bgBreathe 32s ease-in-out infinite alternate;
+  will-change:transform;
 }
-#bg-bench{background-image:url(assets/scene-night-bench.webp)}
-#bg-shore{background-image:url(assets/scene-night-shore.webp)}
-#bg-rail{background-image:url(assets/scene-night-rail.webp)}
 @keyframes bgBreathe{
   0%{transform:scale(1.005) translate3d(0,0,0)}
   100%{transform:scale(1.04) translate3d(0,-.45%,0)}
 }
-/* Pre-tap atmospheric curtain lifts smoothly on For You — zero jarring brightness jump afterward! */
 #bg-veil{
   position:absolute;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(ellipse 85% 70% at 50% 42%,rgba(6,10,28,.45),rgba(3,6,16,.80));
@@ -75,21 +67,7 @@ main{position:fixed;inset:0;isolation:isolate}
 canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:pointer;z-index:2}
 #open{z-index:4}
 #actions{z-index:7}
-/* /lab/ 3-composition comparison pill (雪坡长椅 | 纯净雪岸 | 护栏星湖) */
-#scene-sw{
-  position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));
-  z-index:7;display:flex;gap:2px;padding:3px;border-radius:999px;
-  background:rgba(8,13,32,.66);border:1px solid rgba(255,246,232,.20);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-}
-#scene-sw button{
-  border:0;background:transparent;color:rgba(242,238,232,.72);
-  font-family:'LtWenKai',-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
-  font-size:11px;letter-spacing:.02em;padding:4px 8px;border-radius:999px;cursor:pointer;
-  transition:background .22s ease,color .22s ease;white-space:nowrap;
-}
-#scene-sw button.on{background:rgba(246,226,192,.24);color:#fff8ec}
-/* Shinkai Cinema Vertical Blessing Overlay (Locked Mode A+C) */
+/* Shinkai Cinema Vertical 4-Char Blessing Overlay (Mode A+C) */
 #blessing-cinema{
   position:fixed;z-index:3;pointer-events:none;
   left:50%;top:27%;transform:translateX(-50%);
@@ -111,8 +89,32 @@ canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-acti
 }
 #blessing-cinema .bc-meta{
   font-family:'LtCormorant','WinterEN',serif;font-size:11px;letter-spacing:.26em;
-  color:rgba(245,236,226,.84);text-shadow:0 1px 8px rgba(6,12,32,.88);
+  color:rgba(245,236,226,.82);text-shadow:0 1px 8px rgba(6,12,32,.88);
 }
+/* Borderless Shinkai Cinema Subtitle Overlay for Easter Eggs (ZERO modal card box!) */
+#egg-cinema{
+  position:fixed;z-index:4;pointer-events:none;
+  left:50%;top:35%;transform:translate(-50%,-50%) translateY(8px);
+  width:min(88vw,360px);text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  opacity:0;transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);
+}
+#egg-cinema.show{opacity:1;transform:translate(-50%,-50%) translateY(0)}
+#egg-cinema.out{opacity:0;transform:translate(-50%,-50%) translateY(-10px)}
+#egg-cinema .ec-line-rule{
+  width:46px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,238,204,.72),transparent);
+}
+#egg-cinema .ec-lines{
+  display:flex;flex-direction:column;gap:8px;align-items:center;
+}
+#egg-cinema .ec-l1, #egg-cinema .ec-l2{
+  font-family:'WinterZH','LtWenKai',serif;
+  font-size:clamp(24px,6.8vw,32px);line-height:1.3;letter-spacing:.14em;
+  color:#fffdf6;
+  text-shadow:0 0 24px rgba(255,216,154,.84),0 2px 16px rgba(6,10,30,.96),0 0 40px rgba(130,174,255,.34);
+}
+#egg-cinema .ec-l2:empty{display:none}
 /* Bottom Dock Bar: Blessing Menu + Letter Envelope */
 #bottom-bar{
   position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));
@@ -151,9 +153,9 @@ canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-acti
   white-space:nowrap;opacity:0;transition:opacity .7s ease;
 }
 #mode-hint.show{opacity:1}
-/* Blessing Menu B Dialog (Blind-box surprise + One-tap Reveal All toggle) */
+/* Count-free 12-Slip Blessing Menu (Reveal All + Hide All) */
 #slip-dlg{
-  margin:auto;padding:0;border:0;background:transparent;max-width:min(92vw,420px);width:100%;
+  margin:auto;padding:0;border:0;background:transparent;max-width:min(92vw,400px);width:100%;
   color:#f8f1e6;overflow:visible;
 }
 #slip-dlg::backdrop{background:rgba(5,9,24,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -164,73 +166,42 @@ canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-acti
   max-height:82vh;display:flex;flex-direction:column;gap:12px;
 }
 .slip-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.slip-head-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .slip-title{font-family:'WinterZH','LtWenKai',serif;font-size:24px;letter-spacing:.1em;color:#fff6e6;line-height:1.2}
 .slip-sub{font-family:'LtWenKai',sans-serif;font-size:12px;color:rgba(232,224,214,.74);margin-top:3px}
-.slip-reveal-btn{
-  border:1px solid rgba(255,224,174,.38);background:rgba(255,224,174,.12);color:#ffefd6;
-  font-family:'LtWenKai',sans-serif;font-size:11.5px;letter-spacing:.04em;
-  padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;
-  transition:background .2s ease,border-color .2s ease;
-}
-.slip-reveal-btn.on{background:rgba(255,224,174,.26);border-color:rgba(255,224,174,.65);color:#fffaf0}
 .slip-close{
   border:1px solid rgba(255,236,206,.24);background:rgba(255,255,255,.06);color:#f4eadc;
-  width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;
+  width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;flex:0 0 auto;
 }
+.slip-toolbar{display:flex;align-items:center;gap:8px}
+.slip-act-btn{
+  border:1px solid rgba(255,224,174,.32);background:rgba(255,224,174,.09);color:#ffefd6;
+  font-family:'LtWenKai',sans-serif;font-size:11.5px;letter-spacing:.05em;
+  padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  transition:background .2s ease,border-color .2s ease;
+}
+.slip-act-btn:hover{background:rgba(255,224,174,.18);border-color:rgba(255,224,174,.52)}
+.slip-act-btn.on{background:rgba(255,224,174,.24);border-color:rgba(255,224,174,.62);color:#fffaf0}
 .slip-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
-  overflow-y:auto;padding:2px 2px 4px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
+  padding:2px 2px 4px;
 }
 .slip-item{
-  border-radius:12px;padding:11px 6px;text-align:center;cursor:pointer;
+  border-radius:12px;padding:13px 6px;text-align:center;cursor:pointer;
   border:1px solid rgba(255,232,196,.15);background:rgba(255,255,255,.035);
   color:rgba(225,220,214,.44);transition:all .22s ease;
 }
 .slip-item.peek{
-  border-color:rgba(196,214,255,.28);background:rgba(176,198,255,.08);
-  color:rgba(232,240,255,.84);
+  border-color:rgba(196,214,255,.30);background:rgba(176,198,255,.09);
+  color:rgba(235,242,255,.88);
 }
 .slip-item.lit{
   border-color:rgba(255,218,158,.48);
   background:linear-gradient(155deg,rgba(255,224,168,.18),rgba(244,180,206,.09));
   color:#fff6e6;box-shadow:0 4px 16px rgba(255,204,132,.12);
 }
-.slip-item .si-txt{font-family:'LtWenKai',serif;font-size:15px;letter-spacing:.14em;display:block;padding:4px 0}
-.slip-item.sealed .si-txt{font-size:13px;opacity:.55;letter-spacing:.18em}
-/* Easter Egg overlays: Lake-Tap / Long-Press Meteor Confession & Cross-Page Greeting */
-#egg-banner{
-  position:fixed;z-index:5;pointer-events:none;
-  left:50%;top:36%;transform:translate(-50%,-50%) scale(.95);
-  width:min(86vw,340px);text-align:center;
-  padding:16px 20px;border-radius:18px;
-  background:linear-gradient(160deg,rgba(14,22,52,.74),rgba(10,15,38,.58));
-  border:1px solid rgba(255,224,172,.38);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  box-shadow:0 12px 40px rgba(6,10,28,.55),0 0 28px rgba(255,214,148,.16);
-  opacity:0;transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1);
-}
-#egg-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#egg-banner .eb-tag{
-  font-family:'LtWenKai',sans-serif;font-size:11px;letter-spacing:.18em;
-  color:rgba(255,224,170,.84);margin-bottom:7px;
-}
-#egg-banner .eb-msg{
-  font-family:'WinterZH','LtWenKai',serif;font-size:clamp(20px,5.5vw,25px);
-  line-height:1.5;letter-spacing:.08em;color:#fff9ee;
-  text-shadow:0 0 18px rgba(255,214,148,.68);
-}
-#from-toast{
-  position:fixed;z-index:5;pointer-events:none;
-  left:50%;top:21%;transform:translateX(-50%) translateY(6px);
-  padding:6px 14px;border-radius:999px;
-  background:rgba(12,18,44,.62);border:1px solid rgba(255,226,178,.32);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  font-family:'LtWenKai',sans-serif;font-size:12px;letter-spacing:.08em;color:#ffefd6;
-  white-space:nowrap;opacity:0;transition:opacity .8s ease,transform .8s ease;
-}
-#from-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.slip-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid rgba(255,236,206,.14)}
+.slip-item .si-txt{font-family:'LtWenKai',serif;font-size:15px;letter-spacing:.14em;display:block}
+.slip-item.sealed .si-txt{font-size:13px;opacity:.52;letter-spacing:.18em}
+.slip-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid rgba(255,236,206,.14)}
 .slip-foot span{font-family:'LtWenKai',sans-serif;font-size:11.5px;color:rgba(232,224,214,.70)}
 .cat-archive{
   margin-top:16px;padding-top:14px;border-top:1px solid rgba(191,165,117,.18);
@@ -466,19 +437,12 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 <body>
 <main>
 <div id="bg-stage" aria-hidden="true">
-  <div id="bg-rail" class="bg-photo active"></div>
-  <div id="bg-bench" class="bg-photo"></div>
-  <div id="bg-shore" class="bg-photo"></div>
+  <div id="bg-rail" class="bg-photo"></div>
 </div>
 <div id="bg-veil" aria-hidden="true"></div>
 <div id="bg-vignette" aria-hidden="true"></div>
 <div id="fw-video-wrap" aria-hidden="true">
   <video id="fw-vid" src="assets/fw-open.mp4" muted playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto"></video>
-</div>
-<div id="scene-sw" aria-label="切换星夜雪湖构图">
-  <button type="button" data-sc="rail" class="on">护栏星湖</button>
-  <button type="button" data-sc="bench">雪坡长椅</button>
-  <button type="button" data-sc="shore">纯净雪岸</button>
 </div>
 <div id="blessing-cinema" aria-live="polite">
   <span class="bc-rule"></span>
@@ -486,13 +450,16 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
   <span class="bc-rule"></span>
   <span class="bc-meta"></span>
 </div>
-<div id="egg-banner" aria-live="polite">
-  <div class="eb-tag"></div>
-  <div class="eb-msg"></div>
+<div id="egg-cinema" aria-live="polite">
+  <span class="ec-line-rule"></span>
+  <div class="ec-lines">
+    <span class="ec-l1"></span>
+    <span class="ec-l2"></span>
+  </div>
+  <span class="ec-line-rule"></span>
 </div>
-<div id="from-toast" aria-live="polite">从 2026 的圣诞树，走到 2027 的雪夜啦</div>
 <div id="mode-hint"></div>
-<canvas id="sky" role="img" aria-label="新海诚星夜雪湖"></canvas>
+<canvas id="sky" role="img" aria-label="新海诚微月光星夜雪湖"></canvas>
 <canvas id="c" tabindex="-1" aria-label="新海诚星夜雪湖烟花"></canvas>
 <button id="open" aria-label="&#28857;&#20142;&#26143;&#26680;"></button>
 <div id="actions" hidden>
@@ -521,10 +488,11 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
         <div class="slip-title">新年祝福菜单</div>
         <div class="slip-sub" id="slip-sub">轻点夜空放烟花，收下给你的新年祝愿</div>
       </div>
-      <div class="slip-head-acts">
-        <button type="button" class="slip-reveal-btn" id="slip-reveal-btn">展开全部</button>
-        <button type="button" class="slip-close" id="slip-close" aria-label="关闭菜单">×</button>
-      </div>
+      <button type="button" class="slip-close" id="slip-close" aria-label="关闭菜单">×</button>
+    </div>
+    <div class="slip-toolbar">
+      <button type="button" class="slip-act-btn" id="slip-reveal-btn">全部翻开</button>
+      <button type="button" class="slip-act-btn" id="slip-hide-btn">全部隐藏</button>
     </div>
     <div class="slip-grid" id="slip-grid"></div>
     <div class="slip-foot">
@@ -2692,8 +2660,8 @@ const choreoFX = (() => {
 
 
 // =========================================================================
-// SHINKAI PURE STARRY NIGHT LAKE + NAGAOKA FIREWORKS + MODE A+C & MENU B
-// Uses window.ZZN_SHARED.BLESSINGS for cross-page single source of truth
+// SHINKAI MOONLIT RAIL STARRY LAKE + NAGAOKA FIREWORKS + MODE A+C
+// 12 Count-free Blessing Menu (Reveal All / Hide All) + Borderless Cinema Eggs
 // =========================================================================
 const BLESSINGS=(window.ZZN_SHARED&&window.ZZN_SHARED.BLESSINGS)||[
   '岁岁平安','万事胜意','喜乐常伴','顺遂无忧'
@@ -2701,26 +2669,9 @@ const BLESSINGS=(window.ZZN_SHARED&&window.ZZN_SHARED.BLESSINGS)||[
 
 const cinemaStage=(()=>{
   const fwWrap=$('fw-video-wrap'), fwVid=$('fw-vid'), bgVeil=$('bg-veil')
-  const swBox=$('scene-sw')
-  const bgMap={bench:$('bg-bench'), shore:$('bg-shore'), rail:$('bg-rail')}
-  let activeScene='rail'
   let videoPlaying=false, videoPlayStart=0, videoBooms=[]
   let skyLight={a:0, col:'#ffd488', x:225, y:235}
   const meteors=[], lakeRipples=[]
-
-  function setScene(sc){
-    activeScene=bgMap[sc]?sc:'rail'
-    Object.keys(bgMap).forEach(k=>bgMap[k].classList.toggle('active', k===activeScene))
-    swBox.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.sc===activeScene))
-    try{writeStore('bg_scene', activeScene)}catch{}
-  }
-  const qSc=URL_PARAMS.get('bg')||URL_PARAMS.get('scene')
-  setScene(qSc||readStore('bg_scene')||'rail')
-  swBox.addEventListener('click',e=>{
-    const b=e.target.closest('button[data-sc]')
-    if(!b)return
-    e.stopPropagation(); setScene(b.dataset.sc)
-  })
 
   function boomSfx(scale=1, crackle=true, delay=0){
     if(song.muted||document.hidden||!audioCtx||!master||audioCtx.state!=='running')return
@@ -2840,10 +2791,22 @@ const cinemaStage=(()=>{
     c.restore()
   }
 
-  // ---- ALPINE STARLIT LAKE MIRROR REFLECTION (calibrated to y=482..582 across all 3 compositions) ----
+  // ---- ALPINE LAKE MIRROR REFLECTION + SUBTLE AMBIENT STAR-RIPPLE CLUE ----
   function drawWaterReflection(fade){
     if(reduce||!started||fade<=.01)return
     const waterTop=482, waterH=98
+    c.save(); c.globalCompositeOperation='lighter'
+    // Subtle wordless poetic clue: a delicate periodic moonlit ripple + star-glint on the calm alpine lake
+    if(t>=4.2){
+      const cyc=(now*.28)%1
+      const clueA=sin(cyc*PI)*sin(cyc*PI)*.26*fade
+      const rx0=222, ry0=534
+      if(clueA>.008){
+        c.beginPath(); c.ellipse(rx0, ry0, 8+cyc*36, 2+cyc*8, 0, 0, T)
+        c.strokeStyle='rgba(232,240,255,.78)'; c.lineWidth=1.0; c.globalAlpha=clueA; c.stroke()
+        aura(c, rx0, ry0, 12, 4, '#fff2d2', clueA*.85)
+      }
+    }
     let glowA=skyLight.a, glowCol=skyLight.col, glowX=skyLight.x
     if(videoPlaying){
       const vt=fwVid.currentTime||(elapsed-videoPlayStart)
@@ -2851,19 +2814,19 @@ const cinemaStage=(()=>{
       else if(vt>=3.9&&vt<7.1){glowA=max(glowA,.32*(.75+.25*sin(now*6))); glowCol='#ffaf58'; glowX=225}
       else if(vt>=7.1&&vt<13.8){glowA=max(glowA,.45*clamp(1-(vt-8.2)/6.2)); glowCol='#ffc45c'; glowX=225}
     }
-    if(glowA<=.015)return
-    c.save(); c.globalCompositeOperation='lighter'
-    const rx=mix(glowX,225,.28)
-    aura(c, rx, waterTop+waterH*.44, 165, 42, glowCol, glowA*.34*fade)
-    for(let i=0;i<14;i++){
-      const f=i/14, ry=waterTop+8+f*(waterH-16)
-      const rw=(124-f*72)*(.75+.25*sin(now*3.1+i*1.9))
-      const sx=rx+sin(now*2.2+i*2.3)*(7+f*12)
-      const ra=glowA*(1-f*.70)*(.16+.10*sin(now*4.5+i*3.1))*fade
-      if(ra>.004){
-        const g=c.createLinearGradient(sx-rw/2,ry,sx+rw/2,ry)
-        g.addColorStop(0,'rgba(255,214,138,0)'); g.addColorStop(.5,glowCol); g.addColorStop(1,'rgba(255,214,138,0)')
-        c.fillStyle=g; c.globalAlpha=ra; c.fillRect(sx-rw/2, ry, rw, 1.9)
+    if(glowA>.015){
+      const rx=mix(glowX,225,.28)
+      aura(c, rx, waterTop+waterH*.44, 165, 42, glowCol, glowA*.34*fade)
+      for(let i=0;i<14;i++){
+        const f=i/14, ry=waterTop+8+f*(waterH-16)
+        const rw=(124-f*72)*(.75+.25*sin(now*3.1+i*1.9))
+        const sx=rx+sin(now*2.2+i*2.3)*(7+f*12)
+        const ra=glowA*(1-f*.70)*(.16+.10*sin(now*4.5+i*3.1))*fade
+        if(ra>.004){
+          const g=c.createLinearGradient(sx-rw/2,ry,sx+rw/2,ry)
+          g.addColorStop(0,'rgba(255,214,138,0)'); g.addColorStop(.5,glowCol); g.addColorStop(1,'rgba(255,214,138,0)')
+          c.fillStyle=g; c.globalAlpha=ra; c.fillRect(sx-rw/2, ry, rw, 1.9)
+        }
       }
     }
     c.restore()
@@ -2975,14 +2938,14 @@ const cinemaStage=(()=>{
     c.restore()
   }
 
-  function spawnMeteorShower(rx=225, ry=520){
-    lakeRipples.push({x:rx, y:clamp(ry,485,575), age:0, life:2.4})
+  function spawnMeteorShower(rx=225, ry=532){
+    lakeRipples.push({x:rx, y:clamp(ry,485,575), age:0, life:2.6})
     const specs=[
       {x:375, y:88, vx:-220, vy:108, col:'#c2e6ff', trail:'#ffd796', sz:2.6, delay:0},
       {x:412, y:125, vx:-245, vy:114, col:'#ffdcf0', trail:'#9cc8ff', sz:2.0, delay:.28},
       {x:340, y:62, vx:-205, vy:102, col:'#fff0c6', trail:'#7eb4ff', sz:1.7, delay:.62},
     ]
-    specs.forEach(sp=>meteors.push({...sp, age:-sp.delay, life:1.45}))
+    specs.forEach(sp=>meteors.push({...sp, age:-sp.delay, life:1.5}))
     skyLight={a:max(skyLight.a,.32), col:'#b8d8ff', x:225, y:190}
   }
 
@@ -3027,12 +2990,13 @@ const cinemaStage=(()=>{
 })()
 
 const blessingHub=(()=>{
-  const cin=$('blessing-cinema'), hint=$('mode-hint')
+  const cin=$('blessing-cinema'), eggCin=$('egg-cinema'), hint=$('mode-hint')
   const bottomBar=$('bottom-bar'), slipDock=$('slip-dock')
-  const slipDlg=$('slip-dlg'), slipGrid=$('slip-grid'), slipSub=$('slip-sub'), revealBtn=$('slip-reveal-btn')
-  const eggBox=$('egg-banner'), fromToast=$('from-toast')
-  let unlocked=new Set(), cursor=0, hideTimer=0, eggTimer=0, introGifted=false, revealAll=false
-  let silentCount=0, seventhFired=false, fromShown=false
+  const slipDlg=$('slip-dlg'), slipGrid=$('slip-grid'), slipSub=$('slip-sub')
+  const revealBtn=$('slip-reveal-btn'), hideBtn=$('slip-hide-btn')
+  let unlocked=new Set(), cursor=0, hideTimer=0, eggTimer=0, introGifted=false
+  // viewMode: 'normal' (show unlocked + sealed) | 'all' (all revealed) | 'hidden' (all sealed)
+  let viewMode='normal', silentCount=0, seventhFired=false
 
   try{
     const saved=JSON.parse(readStore('blessings')||'[]')
@@ -3044,33 +3008,35 @@ const blessingHub=(()=>{
   function updateUI(){
     slipDock.textContent='✦ 祝福菜单'
     hint.textContent='轻点夜空放烟花，收下四字祝福'
-    revealBtn.textContent=revealAll?'仅看已拆':'展开全部'
-    revealBtn.classList.toggle('on', revealAll)
+    revealBtn.classList.toggle('on', viewMode==='all')
+    hideBtn.classList.toggle('on', viewMode==='hidden')
     if(slipDlg.open)renderSlipGrid()
   }
 
   function clearOverlay(){
     clearTimeout(hideTimer); clearTimeout(eggTimer)
     cin.classList.remove('show','out')
-    eggBox.classList.remove('show')
+    eggCin.classList.remove('show','out')
   }
 
-  function showEgg(tag, msg, ms=5200){
+  function showEggLines(l1, l2='', ms=5600){
     clearOverlay()
-    eggBox.querySelector('.eb-tag').textContent=tag
-    eggBox.querySelector('.eb-msg').textContent=msg
-    requestAnimationFrame(()=>eggBox.classList.add('show'))
-    eggTimer=setTimeout(()=>eggBox.classList.remove('show'), ms)
+    eggCin.querySelector('.ec-l1').textContent=l1
+    eggCin.querySelector('.ec-l2').textContent=l2
+    requestAnimationFrame(()=>eggCin.classList.add('show'))
+    eggTimer=setTimeout(()=>{eggCin.classList.remove('show'); eggCin.classList.add('out')}, ms)
   }
 
-  function triggerLakeMeteorEgg(rx=225, ry=520){
+  function triggerLakeMeteorEgg(rx=225, ry=532){
     keepBgm(); playSfx(1,.42,1.12,920)
     cinemaStage.spawnMeteorShower(rx, ry)
-    showEgg('✦ 星湖流星彩蛋', '新的一年，还是最喜欢你。', 5400)
+    showEggLines('2028 的祝福', '我想亲口说给你听', 5800)
   }
 
   function showBlessing(idx, autoHideMs=3800){
-    unlocked.add(idx); saveUnlocked(); updateUI()
+    unlocked.add(idx); saveUnlocked()
+    if(viewMode==='hidden')viewMode='normal'
+    updateUI()
     clearOverlay()
     cin.querySelector('.bc-chars').textContent=BLESSINGS[idx]
     cin.querySelector('.bc-meta').textContent='2027 · NEW YEAR'
@@ -3087,18 +3053,16 @@ const blessingHub=(()=>{
   }
 
   function onSkyTap(tx,ty){
-    // Easter Egg 1: tapping the calm alpine lake surface triggers a Shinkai meteor shower + secret note!
     if(ty>=462&&ty<=615){
       triggerLakeMeteorEgg(tx, ty)
       return
     }
     silentCount++
-    // Easter Egg 2: silently on the 7th firework (zero visible counter!), launch a twin golden finale + hidden whisper
     if(silentCount===7&&!seventhFired){
       seventhFired=true
       cinemaStage.launchTap(168, 205, 0, 1.20)
       setTimeout(()=>cinemaStage.launchTap(285, 195, 3, 1.22, ()=>{
-        showEgg('✦ 藏在烟花里的悄悄话', '愿往后岁岁年年，都有烟花落进你眼里。', 5600)
+        showEggLines('2027，也要一直开开心心', '', 5400)
       }), 320)
       return
     }
@@ -3107,13 +3071,19 @@ const blessingHub=(()=>{
   }
 
   function renderSlipGrid(){
-    slipSub.textContent=revealAll
-      ?'点击任意一句祝福，立刻在雪夜放一朵专属烟花'
-      :'轻点夜空放烟花，收下给你的新年祝愿'
+    slipSub.textContent=viewMode==='all'
+      ?'点击任意一句，立刻在雪夜放一朵专属烟花'
+      :(viewMode==='hidden'?'已全部收起，点击任意签封重新点亮':'轻点夜空放烟花，收下给你的新年祝愿')
     slipGrid.innerHTML=BLESSINGS.map((txt,i)=>{
       const lit=unlocked.has(i)
-      const cls=lit?'slip-item lit':(revealAll?'slip-item peek':'slip-item sealed')
-      const label=(lit||revealAll)?txt:'✦'
+      let cls='slip-item sealed', label='✦'
+      if(viewMode==='all'){
+        cls=lit?'slip-item lit':'slip-item peek'
+        label=txt
+      }else if(viewMode==='normal'&&lit){
+        cls='slip-item lit'
+        label=txt
+      }
       return `<button type="button" class="${cls}" data-bi="${i}"><span class="si-txt">${label}</span></button>`
     }).join('')
   }
@@ -3136,8 +3106,14 @@ const blessingHub=(()=>{
   updateUI()
   slipDock.addEventListener('click', openSlip)
   revealBtn.addEventListener('click',()=>{
-    keepBgm(); playSfx(1,.32,1.05,820)
-    revealAll=!revealAll; updateUI()
+    keepBgm(); playSfx(1,.32,1.06,840)
+    viewMode=(viewMode==='all')?'normal':'all'
+    updateUI()
+  })
+  hideBtn.addEventListener('click',()=>{
+    keepBgm(); playSfx(1,.30,0.96,760)
+    viewMode='hidden'
+    updateUI()
   })
   $('slip-close').addEventListener('click', closeSlip)
   $('slip-fw-btn').addEventListener('click',()=>{closeSlip(); setTimeout(()=>cinemaStage.playRealShow(),220)})
@@ -3155,17 +3131,12 @@ const blessingHub=(()=>{
   })
 
   function onTick(){
-    if(started&&!fromShown&&t>=.8&&URL_PARAMS.get('from')==='christmas'){
-      fromShown=true
-      fromToast.classList.add('show')
-      setTimeout(()=>fromToast.classList.remove('show'), 5200)
-    }
     if(started&&!introGifted&&t>=3.6&&!letterDlg.open&&!slipDlg.open){
       introGifted=true
       if(unlocked.size===0)showBlessing(0, 4200)
     }
   }
-  function reset(){introGifted=false; fromShown=false; silentCount=0; seventhFired=false; fromToast.classList.remove('show'); clearOverlay(); syncBar(false)}
+  function reset(){introGifted=false; silentCount=0; seventhFired=false; clearOverlay(); syncBar(false)}
   return {onSkyTap, triggerLakeMeteorEgg, openSlip, closeSlip, syncBar, onTick, reset, get isOpen(){return slipDlg.open}}
 })()
 
