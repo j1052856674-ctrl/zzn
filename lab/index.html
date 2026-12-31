@@ -2730,9 +2730,14 @@ const cinemaStage=(()=>{
   const meteors=[], lakeRipples=[], lakeArcs=[]
   let lakeStarPos={x:152, y:526}, lakeStarAlpha=0, lakeStarTarget=0
 
-  // ---- STUDIO ZERO-VOICE FIREWORK SAMPLE BANK (BANG + CRISP 噼里啪啦 CRACKLE) ----
-  const fwClips=['assets/fw-boom.mp3?v=studio2','assets/fw-burst.mp3?v=studio2']
-  const fwBufs=[null,null], fwLoads=[null,null]
+  // ---- EAR-VERIFIED MIXKIT CINEMA FIREWORK SAMPLE BANK (100% REAL STUDIO, ZERO HUMAN VOICE) ----
+  const fwClips=[
+    'assets/fw-boom.mp3?v=mk1',
+    'assets/fw-burst.mp3?v=mk1',
+    'assets/fw-deep.mp3?v=mk1',
+    'assets/fw-launch.mp3?v=mk1'
+  ]
+  const fwBufs=[null,null,null,null], fwLoads=[null,null,null,null]
   function loadFwClip(idx){
     if(fwBufs[idx])return Promise.resolve(fwBufs[idx])
     if(!audioCtx)return Promise.resolve(null)
@@ -2744,7 +2749,7 @@ const cinemaStage=(()=>{
     }
     return fwLoads[idx]
   }
-  function preloadFwAudio(){ensureAudio(); loadFwClip(0); loadFwClip(1)}
+  function preloadFwAudio(){ensureAudio(); loadFwClip(0); loadFwClip(1); loadFwClip(2); loadFwClip(3)}
 
   function finishIntroShow(){
     if(introShowDone)return
@@ -2773,40 +2778,27 @@ const cinemaStage=(()=>{
     }catch{}
   }
 
-  function whooshSfx(delay=0, vol=.11){
+  function whooshSfx(delay=0, vol=.34){
     if(song.muted||document.hidden)return
     ensureAudio()
     if(!audioCtx||!master||audioCtx.state!=='running')return
-    try{
-      // Realistic soft mortar launch thump + delicate high-frequency fuse fizz (zero eerie wind whistle!)
-      const t0=audioCtx.currentTime+delay
-      const osc=audioCtx.createOscillator(), og=audioCtx.createGain()
-      osc.type='sine'
-      osc.frequency.setValueAtTime(125, t0)
-      osc.frequency.exponentialRampToValueAtTime(48, t0+.14)
-      og.gain.setValueAtTime(.0001, t0)
-      og.gain.linearRampToValueAtTime(vol*1.35, t0+.012)
-      og.gain.exponentialRampToValueAtTime(.0005, t0+.16)
-      osc.connect(og); og.connect(master); osc.start(t0); osc.stop(t0+.18)
-
-      const dur=.42, len=Math.floor(audioCtx.sampleRate*dur)
-      const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), ch=buf.getChannelData(0)
-      for(let i=0;i<len;i++){
-        const p=i/len
-        ch[i]=(Math.random()*2-1)*exp(-p*3.8)*(p<.06?p/.06:1)
-      }
-      const src=audioCtx.createBufferSource(); src.buffer=buf
-      const hp=audioCtx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=2600
-      const lp=audioCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=7200
-      const g=audioCtx.createGain(); g.gain.value=vol*.65
-      src.connect(hp); hp.connect(lp); lp.connect(g); g.connect(master); src.start(t0)
-    }catch{}
+    const buf=fwBufs[3]
+    if(buf){
+      try{
+        const t0=audioCtx.currentTime+delay
+        const src=audioCtx.createBufferSource(); src.buffer=buf
+        src.playbackRate.value=.94+Math.random()*.14
+        const g=audioCtx.createGain(); g.gain.setValueAtTime(vol, t0)
+        src.connect(g); g.connect(master); src.start(t0)
+      }catch{}
+    }else{
+      loadFwClip(3)
+    }
   }
 
   function playOpeningCue(){
     preloadFwAudio()
-    // Clean, realistic mortar launch fizz right into the opening Nagaoka fireworks show!
-    whooshSfx(0, .14)
+    whooshSfx(0, .38)
   }
 
   function lakeDropSfx(){
@@ -2856,32 +2848,21 @@ const cinemaStage=(()=>{
     if(song.muted||document.hidden)return
     ensureAudio()
     if(!audioCtx||!master||audioCtx.state!=='running')return
-    duckBgmBriefly(deep?1700:1050)
-    const clipIdx=deep?0:1
-    const buf=fwBufs[clipIdx]||fwBufs[0]||fwBufs[1]
+    duckBgmBriefly(deep?1800:1150)
+    const clipIdx=deep?0:(Math.random()<.68?1:2)
+    const buf=fwBufs[clipIdx]||fwBufs[1]||fwBufs[0]||fwBufs[2]
     if(buf){
       try{
         const nowT=audioCtx.currentTime+delay
         const src=audioCtx.createBufferSource(); src.buffer=buf
-        src.playbackRate.value=(deep?(.93+Math.random()*.11):(.92+Math.random()*.16))
+        src.playbackRate.value=(deep?(.94+Math.random()*.10):(.92+Math.random()*.16))
         const g=audioCtx.createGain()
-        g.gain.setValueAtTime(min(1.15, (deep?.96:.84)*scale), nowT)
+        g.gain.setValueAtTime(min(1.0, (deep?.86:.74)*scale), nowT)
         src.connect(g); g.connect(master); src.start(nowT)
         return
       }catch{}
     }
     loadFwClip(clipIdx)
-    try{
-      const nowT=audioCtx.currentTime+delay
-      const osc=audioCtx.createOscillator(), og=audioCtx.createGain()
-      osc.type='sine'
-      osc.frequency.setValueAtTime(98+Math.random()*16, nowT)
-      osc.frequency.exponentialRampToValueAtTime(30, nowT+.45)
-      og.gain.setValueAtTime(.001, nowT)
-      og.gain.linearRampToValueAtTime(.42*min(1.4,scale), nowT+.018)
-      og.gain.exponentialRampToValueAtTime(.0006, nowT+.55)
-      osc.connect(og); og.connect(master); osc.start(nowT); osc.stop(nowT+.58)
-    }catch{}
   }
 
   function playRealShow(isOpening=false){
@@ -3040,7 +3021,7 @@ const cinemaStage=(()=>{
   function launchTap(tx,ty,palIdx,scale=1.08,onBurst=null){
     const rec=palettes[palIdx!==undefined?palIdx:floor(Math.random()*palettes.length)]
     const sy=438
-    whooshSfx(0, .075*min(1.2, scale))
+    whooshSfx(0, .26*min(1.2, scale))
     shells.push({x:tx+(Math.random()-.5)*24,y:sy,sx:tx+(Math.random()-.5)*24,sy,tx,ty,t:0,dur:.68+Math.random()*.16,rec,scale,sway:(Math.random()-.5)*14,onBurst})
   }
 
