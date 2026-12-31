@@ -90,31 +90,34 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#030c18;color:rgba(246,228,196,.62);font:13px/1.4 WinterZH,system-ui,sans-serif;letter-spacing:.18em;z-index:20}#loading .ld-dot{width:8px;height:8px;border-radius:50%;background:#ffe6b8;box-shadow:0 0 18px 4px rgba(255,222,164,.55);animation:ldp 1.6s ease-in-out infinite}@keyframes ldp{0%,100%{opacity:.32;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
 
 #bottom-docks{position:fixed;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));transform:translateX(-50%) translateY(8px);z-index:6;
-  display:flex;align-items:center;justify-content:center;gap:18px;
+  display:flex;align-items:center;justify-content:center;gap:42px;
   opacity:0;pointer-events:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 #bottom-docks.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
-.dock-sep{width:1px;height:22px;flex:none;background:linear-gradient(180deg,rgba(216,196,158,0),rgba(216,196,158,.30),rgba(216,196,158,0))}
-#letter-dock,#ny-dock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:96px;min-height:48px;padding:6px 10px;
-  background:none;border:0;color:#d8c49e;text-decoration:none;cursor:pointer;transition:transform .25s ease}
-#letter-dock:active,#ny-dock:active{transform:scale(.95)}
-#letter-dock svg,#ny-dock svg{width:25px;height:18px;flex:none;overflow:visible;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55));transition:transform .3s ease}
-#letter-dock:hover svg,#ny-dock:hover svg{transform:translateY(-1px)}
-#letter-dock .env-label,#ny-dock .env-label{font:400 11.5px/1 LtSerif,LtSerifXmas,"Songti SC","STSong",serif;letter-spacing:.2em;padding-left:.2em;color:rgba(243,236,224,.80);
+#letter-dock,#ny-dock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:84px;min-height:48px;padding:6px 10px;
+  background:none;border:0;color:#d8c49e;text-decoration:none;cursor:pointer;transition:transform .28s ease}
+#letter-dock:active,#ny-dock:active{transform:scale(.94)}
+#letter-dock svg,#ny-dock svg{width:24px;height:18px;flex:none;overflow:visible;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55));transition:transform .32s ease}
+#letter-dock:hover svg,#ny-dock:hover svg{transform:translateY(-1.5px)}
+#letter-dock .env-label{font:400 11.5px/1 LtSerif,LtSerifXmas,"Songti SC","STSong",serif;letter-spacing:.22em;padding-left:.22em;color:rgba(243,236,224,.78);
   text-shadow:0 2px 10px rgba(3,8,20,.88);white-space:nowrap;transition:color .25s ease}
+#ny-dock .env-label{font:400 12px/1 LtSerif,LtSerifXmas,Georgia,serif;letter-spacing:.28em;padding-left:.28em;color:rgba(243,236,224,.82);
+  text-shadow:0 2px 12px rgba(3,8,20,.90),0 0 12px rgba(239,216,172,.18);white-space:nowrap;transition:color .25s ease}
 #letter-dock:hover .env-label,#ny-dock:hover .env-label{color:#fff6e6}
 #letter-dock.read .env-seal{opacity:.68}
-#ny-dock .ny-arrow{font-size:10px;opacity:.72;margin-left:1px;color:#e5cda0}
-@keyframes nyTwinkle{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
-#ny-dock .ny-core{transform-origin:12px 9px;animation:nyTwinkle 3.4s ease-in-out infinite}
+@keyframes nyGlow{0%,100%{opacity:.74;transform:scale(.96)}50%{opacity:1;transform:scale(1.07)}}
+#ny-dock .ny-star{transform-origin:12px 9px;animation:nyGlow 3.6s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(239,216,172,.45))}
 .lt-fw-row{margin-top:16px;text-align:center}
-.lt-fw-link{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:999px;text-decoration:none;
-  background:rgba(196,172,128,.08);border:1px solid rgba(196,172,128,.28);color:#ead8b4;
-  font:400 12px/1 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.14em;transition:background .25s ease,border-color .25s ease,color .25s ease}
-.lt-fw-link:hover{background:rgba(196,172,128,.16);border-color:rgba(239,216,172,.52);color:#fff6e6}
-.dir-archive{margin-top:16px;padding-top:12px;border-top:1px solid rgba(196,172,128,.14);text-align:center}
-.dir-arch-link{display:inline-block;padding:6px 10px;color:rgba(216,196,158,.76);text-decoration:none;
-  font:400 12px/1.4 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.16em;transition:color .25s ease}
+.lt-fw-link{display:inline-block;padding:4px 2px 5px;text-decoration:none;color:rgba(235,216,178,.86);
+  border-bottom:1px solid rgba(196,172,128,.34);
+  font:400 12.5px/1.3 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.18em;padding-left:.18em;
+  transition:color .25s ease,border-color .25s ease}
+.lt-fw-link:hover{color:#fff6e6;border-color:rgba(239,216,172,.68)}
+.dir-archive{margin-top:16px;padding-top:12px;border-top:1px solid rgba(196,172,128,.12);text-align:center}
+.dir-arch-link{display:inline-block;padding:6px 12px;color:rgba(220,200,162,.78);text-decoration:none;
+  font:400 12px/1.4 LtSerif,LtSerifXmas,Georgia,serif;letter-spacing:.22em;padding-left:.22em;transition:color .25s ease}
 .dir-arch-link:hover{color:#fff6e6}
+#page-veil{position:fixed;inset:0;z-index:9999;background:#040712;opacity:0;pointer-events:none;transition:opacity .52s cubic-bezier(.32,0,.22,1)}
+#page-veil.on{opacity:1;pointer-events:auto}
 
 #letter-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;overflow:hidden;
   background:transparent;color:#f3ece0;touch-action:manipulation;isolation:isolate}
@@ -268,7 +271,8 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 <button id="mute" aria-label="音乐和音效开关" title="音乐和音效开关" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
 </div>
 <div id="words" role="status" aria-live="polite"></div>
-<div id="bottom-docks"><button type="button" id="letter-dock" aria-label="打开给你的信"><svg viewBox="0 0 24 17" aria-hidden="true"><rect x="1" y="1" width="22" height="15" rx="2" fill="none" stroke="#c4ac80" stroke-width="1.15"/><path d="M1.5 2 12 9.5 22.5 2" fill="none" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path class="env-seal" d="M12 6.5 13 8.8 15.3 9.8 13 10.8 12 13.1 11 10.8 8.7 9.8 11 8.8Z" fill="#efd8ac"/></svg><span class="env-label">给你的信</span></button><span class="dock-sep" aria-hidden="true"></span><a id="ny-dock" href="../2027/" aria-label="前往 2027 雪夜看烟花"><svg viewBox="0 0 24 18" aria-hidden="true"><g class="ny-core"><path d="M12 2.2 13.2 7.2 18.2 8.4 13.2 9.6 12 14.6 10.8 9.6 5.8 8.4 10.8 7.2Z" fill="#efd8ac"/><path d="M12 0.8v2.2M12 13.8v2.2M4.4 8.4h2.2M17.4 8.4h2.2M6.7 3.5l1.5 1.5M15.8 11.8l1.5 1.5M17.3 3.5l-1.5 1.5M8.2 11.8l-1.5 1.5" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" opacity=".82"/></g></svg><span class="env-label">2027 烟花<span class="ny-arrow" aria-hidden="true">↗</span></span></a></div>
+<div id="bottom-docks"><button type="button" id="letter-dock" aria-label="打开给你的信"><svg viewBox="0 0 24 17" aria-hidden="true"><rect x="1" y="1" width="22" height="15" rx="2" fill="none" stroke="#c4ac80" stroke-width="1.15"/><path d="M1.5 2 12 9.5 22.5 2" fill="none" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path class="env-seal" d="M12 6.5 13 8.8 15.3 9.8 13 10.8 12 13.1 11 10.8 8.7 9.8 11 8.8Z" fill="#efd8ac"/></svg><span class="env-label">给你的信</span></button><a id="ny-dock" href="../2027/" data-fade-go="../2027/" aria-label="前往 2027"><svg viewBox="0 0 24 18" aria-hidden="true"><g class="ny-star"><path d="M12 1.8 13.3 7.6 19.1 9 13.3 10.4 12 16.2 10.7 10.4 4.9 9 10.7 7.6Z" fill="#efd8ac"/><circle cx="12" cy="9" r="6.8" fill="none" stroke="#c4ac80" stroke-width=".7" stroke-dasharray="1.4 3.4" opacity=".55"/></g></svg><span class="env-label">2027</span></a></div>
+<div id="page-veil" aria-hidden="true"></div>
 <audio id="song" loop preload="none" playsinline webkit-playsinline src="../christmas/assets/bgm.mp3"></audio>
 </main>
 <div id="loading" aria-label="载入中"><span class="ld-dot"></span><span>星河载入中…</span></div>
@@ -1956,7 +1960,27 @@ let armed=false;deck.addEventListener("pointerdown",()=>armed=true,true);deck.ad
 deck.onclick=e=>{if(e.target===deck)foldCard()}
 $('fold').onclick=foldCard
 const letterDock=$('letter-dock'),letterDlg=$('letter-dialog'),letterCard=$('letter-card'),letterStage=$('letter-stage'),sideMark=$('side-mark'),echoMark=$('echo-mark')
-const bottomDocks=$('bottom-docks')
+const bottomDocks=$('bottom-docks'),pageVeil=$('page-veil')
+let navigatingOut=false
+function fadeGo(href){
+  if(!href||navigatingOut)return
+  navigatingOut=true
+  if(pageVeil)pageVeil.classList.add('on')
+  try{
+    if(!song.paused&&!song.muted){
+      const startVol=song.volume||.6, t0=performance.now()
+      const stepVol=()=>{const p=Math.min(1,(performance.now()-t0)/440); try{song.volume=startVol*(1-p)}catch{}; if(p<1)requestAnimationFrame(stepVol)}
+      requestAnimationFrame(stepVol)
+    }
+  }catch{}
+  setTimeout(()=>{location.href=href}, reduce?60:500)
+}
+addEventListener('pageshow',()=>{navigatingOut=false; if(pageVeil)pageVeil.classList.remove('on')})
+document.addEventListener('click',e=>{
+  const a=e.target&&e.target.closest&&e.target.closest('a[data-fade-go]')
+  if(!a)return
+  e.preventDefault(); fadeGo(a.getAttribute('data-fade-go'))
+})
 const S_DATA=window.ZZN_SHARED||{}
 const LETTERS=S_DATA.LETTERS||[]
 const PROMISES=S_DATA.PROMISES||[]
@@ -2158,7 +2182,7 @@ function renderLetterCard(dirAnim){
       letterStage.innerHTML=
         `<div class="pbook-head"><span class="pbook-title">来信目录</span>`+
         `<button type="button" class="pbook-back" data-act="to-letter">‹ 返回</button></div>`+
-        `<div class="dir-list">${rows}<div class="dir-archive"><a href="../2027/" class="dir-arch-link">✦ 去 2027 雪夜看烟花 ↗</a></div></div>`
+        `<div class="dir-list">${rows}<div class="dir-archive"><a href="../2027/" data-fade-go="../2027/" class="dir-arch-link">✦ 2027</a></div></div>`
       return
     }
     const cur=LETTERS[activeLetterIdx]||LETTERS[0]
@@ -2173,7 +2197,7 @@ function renderLetterCard(dirAnim){
       bodyInner=`<p>${cur.lines.map(escHtml).join('<br>')}</p>`
     }
     if(confessText)bodyInner+=`<p class="lt-confess" id="letter-confess">${escHtml(confessText)}</p>`
-    const fwPortal=cur.hasFireworkBtn?`<div class="lt-fw-row"><a class="lt-fw-link" href="../2027/">去 2027 雪夜看烟花 ✦ ↗</a></div>`:''
+    const fwPortal=cur.hasFireworkBtn?`<div class="lt-fw-row"><a class="lt-fw-link" href="../2027/" data-fade-go="../2027/">✦ 去 2027 看烟花</a></div>`:''
     const bodyHtml=`<div class="lt-body${isLong?' long':''}">${bodyInner}</div>${fwPortal}`
     const cnt=scopeNotes(cur.id).length
     const echoBtnTxt=cnt>0?`${cnt} 条回音 · 写一句 ›`:'写句回音 ›'
