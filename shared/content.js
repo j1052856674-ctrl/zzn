@@ -1,14 +1,27 @@
 /* Shared content store for all memorial pages (Christmas archive, 2027 New Year, and future chapters).
  * Single source of truth for LETTERS, PROMISES, BLESSINGS, PAGES, and Supabase Echo endpoint.
- * Note: Never hardcode plain-text recipient name here; pages decode recipient name dynamically at runtime.
+ * Note: Recipient names are decoded at runtime from UTF-8 Base64 so no plain-text Chinese names live in source.
  */
 (function (global) {
+  function b64u(str) {
+    try {
+      var bin = atob(str), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    } catch (_) {
+      return '';
+    }
+  }
+
+  var N_FULL = b64u('6YOR55+l5oGp');
+  var N_NICK = b64u('6YOR5oGp5aau');
+
   function resolveName(n) {
     if (n) return n;
     try {
       if (typeof global.zznRecipientName === 'string' && global.zznRecipientName) return global.zznRecipientName;
     } catch (_) {}
-    return '你';
+    return N_FULL || '你';
   }
 
   const LETTERS = [
@@ -18,9 +31,17 @@
       en: 'Happy New Year',
       date: '2027.01.01',
       shortDate: '1 月 1 日',
-      preview: '新的一年，一起看场烟花',
-      lines: ['新的一年零点到了，', '愿你自在安稳，', '愿每一个普通的日子都有光。'],
-      confess: function (n) { return '2027，新年快乐，' + resolveName(n) + '。'; },
+      preview: '新的一年，希望你依旧开心',
+      paragraphs: [
+        ['新年快乐，' + resolveName() + '。'],
+        [
+          '新的一年，希望你依旧开心，依旧快乐。',
+          '希望你的生活里永远有期待，希望你拥有自己想要的生活，希望你找到属于自己的价值，也希望你心里那些大大小小的愿望，都能一一实现。'
+        ],
+        ['这样的话，我应该也会很开心吧。']
+      ],
+      closing: '2026，再见咯。',
+      confess: function () { return '2027，' + (N_NICK || resolveName()) + '，很高兴认识你。'; },
       hasFireworkBtn: true
     },
     {
