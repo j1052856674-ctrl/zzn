@@ -1982,11 +1982,13 @@ deck.onclick=e=>{if(e.target===deck)foldCard()}
 $('fold').onclick=foldCard
 const letterDock=$('letter-dock'),letterDlg=$('letter-dialog'),letterCard=$('letter-card'),letterStage=$('letter-stage'),sideMark=$('side-mark'),echoMark=$('echo-mark')
 const bottomDocks=$('bottom-docks'),chapterCut=$('chapter-cut'),cutSnow=$('cut-snow')
-let navigatingOut=false,cutRaf=0,cutTimers=[]
+let navigatingOut=false,cutRaf=0,volRaf=0,savedSongVol=null,cutTimers=[]
 function clearChapterCut(){
   navigatingOut=false
   cutTimers.forEach(clearTimeout); cutTimers=[]
   if(cutRaf){cancelAnimationFrame(cutRaf); cutRaf=0}
+  if(volRaf){cancelAnimationFrame(volRaf); volRaf=0}
+  if(savedSongVol!==null){try{if(!song.muted)song.volume=savedSongVol}catch{}; savedSongVol=null}
   if(chapterCut)chapterCut.classList.remove('on','s1','s2','out')
 }
 function startCutSnow(){
@@ -2034,9 +2036,11 @@ function fadeGo(href){
   }
   try{
     if(!song.paused&&!song.muted){
+      if(volRaf){cancelAnimationFrame(volRaf); volRaf=0}
       const startVol=song.volume||.6, t0=performance.now()
-      const stepVol=()=>{const p=Math.min(1,(performance.now()-t0)/1650); try{song.volume=startVol*(1-p)}catch{}; if(p<1&&navigatingOut)requestAnimationFrame(stepVol)}
-      requestAnimationFrame(stepVol)
+      savedSongVol=startVol
+      const stepVol=()=>{if(!navigatingOut){volRaf=0; return}; const p=Math.min(1,(performance.now()-t0)/1650); try{song.volume=startVol*(1-p)}catch{}; if(p<1)volRaf=requestAnimationFrame(stepVol); else volRaf=0}
+      volRaf=requestAnimationFrame(stepVol)
     }
   }catch{}
   const dest=href+(href.includes('?')?'&':'?')+'from=xmas'
@@ -2064,6 +2068,7 @@ const pad2=n=>String(n).padStart(2,'0')
 let letterShown=false,letterArmed=false,bookView='letter',activeLetterIdx=0,activePromiseIdx=0,swipeX=null
 let echoScope='board',postAs=readStore('role')||(IS_ADMIN?'me':'her')
 let allNotes=[],notesLoaded=false,notesLoading=false,notesError='',notesSending=false,notesSeq=0,clearDraftOnce=false
+const echoDrafts={}
 
 function syncLetterDock(show){
   if(show===letterShown)return
@@ -2107,7 +2112,8 @@ async function fetchNotes(silent){
     if(letterDlg.open&&mySeq===notesSeq)renderLetterCard()
   }
 }
-async function submitNote(text){
+async function submitNote(text,targetScope){
+  const sc=targetScope||echoScope
   const body=(text||'').trim()
   if(!body||notesSending)return
   ++notesSeq
@@ -2118,12 +2124,12 @@ async function submitNote(text){
     const r=await fetch(SB_URL,{
       method:'POST',
       headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=representation'},
-      body:JSON.stringify({scope:echoScope,author:postAs,body:body.slice(0,500)})
+      body:JSON.stringify({scope:sc,author:postAs,body:body.slice(0,500)})
     })
     if(!r.ok)throw new Error('HTTP '+r.status)
     const rows=await r.json()
     if(Array.isArray(rows)&&rows[0]){allNotes.push(rows[0]);addMyNoteId(rows[0].id)}
-    notesLoaded=true;clearDraftOnce=true
+    notesLoaded=true;clearDraftOnce=true;delete echoDrafts[sc]
     playSfx(1,.42,1.08,800)
   }catch(e){
     notesError='寄出失败，请检查网络后重试'
@@ -2203,8 +2209,8 @@ function renderEchoHtml(){
     `<div class="echo-head-actions"><button type="button" class="echo-refresh${notesLoading?' spin':''}" data-act="refresh-notes" aria-label="刷新回音">↻</button>`+
     `<button type="button" class="pbook-back" data-act="to-letter">${backLabel}</button></div></div>`+
     `<div class="echo-list">${itemsHtml}</div>`+
-    `<form class="echo-form" id="echo-form">`+
-      `<textarea class="echo-input" id="echo-input" maxlength="500" placeholder="写一句想说的话…"></textarea>`+
+    `<form class="echo-form" id="echo-form" data-scope="${escHtml(echoScope)}">`+
+      `<textarea class="echo-input" id="echo-input" data-scope="${escHtml(echoScope)}" maxlength="500" placeholder="写一句想说的话…"></textarea>`+
       `<div class="echo-bar"><div class="echo-who">${roleCtrl}</div><button type="submit" class="echo-send"${notesSending?' disabled':''}>寄出</button></div>`+
       `<div class="echo-status">${escHtml(notesError)}</div>`+
     `</form>`
@@ -2213,11 +2219,12 @@ function renderLetterCard(dirAnim){
   const paint=()=>{
     syncSideMark()
     if(bookView==='echo'){
-      const prevInp=$('echo-input'),savedDraft=(!clearDraftOnce&&prevInp)?prevInp.value:'',wasFocused=prevInp&&document.activeElement===prevInp
+      const prevInp=$('echo-input'),prevSc=prevInp&&prevInp.dataset.scope,wasFocused=prevInp&&document.activeElement===prevInp&&prevSc===echoScope
+      if(prevInp&&prevSc&&!clearDraftOnce)echoDrafts[prevSc]=prevInp.value
       clearDraftOnce=false
       letterStage.innerHTML=renderEchoHtml()
       const nextInp=$('echo-input')
-      if(nextInp&&savedDraft)nextInp.value=savedDraft
+      if(nextInp&&echoDrafts[echoScope])nextInp.value=echoDrafts[echoScope]
       if(nextInp&&wasFocused)nextInp.focus()
       const list=letterCard.querySelector('.echo-list')
       if(list)list.scrollTop=list.scrollHeight
@@ -2256,9 +2263,10 @@ function renderLetterCard(dirAnim){
     const confessText=typeof cur.confess==='function'?cur.confess(name):(cur.confess||'')
     const headHtml=`<div class="lt-en">${escHtml(cur.en)}</div>`
     let bodyInner=''
-    const isLong=!!cur.paragraphs
-    if(cur.paragraphs){
-      bodyInner=cur.paragraphs.map(par=>`<p>${par.map(escHtml).join('<br>')}</p>`).join('')
+    const pars=typeof cur.paragraphs==='function'?cur.paragraphs(name):cur.paragraphs
+    const isLong=!!pars
+    if(pars){
+      bodyInner=pars.map(par=>`<p>${par.map(escHtml).join('<br>')}</p>`).join('')
       if(cur.closing)bodyInner+=`<p class="lt-closing">${escHtml(cur.closing)}</p>`
     }else{
       bodyInner=`<p>${cur.lines.map(escHtml).join('<br>')}</p>`
@@ -2294,11 +2302,14 @@ echoMark.addEventListener('click',()=>{
   renderLetterCard(1)
   fetchNotes(true)
 })
+letterCard.addEventListener('input',e=>{
+  if(e.target&&e.target.id==='echo-input')echoDrafts[e.target.dataset.scope||echoScope]=e.target.value
+})
 letterCard.addEventListener('submit',e=>{
   if(e.target&&e.target.id==='echo-form'){
     e.preventDefault();keepBgm()
-    const inp=$('echo-input')
-    if(inp&&inp.value.trim())submitNote(inp.value)
+    const inp=$('echo-input'),sc=e.target.dataset.scope||echoScope
+    if(inp&&inp.value.trim())submitNote(inp.value,sc)
   }
 })
 letterCard.addEventListener('click',e=>{
