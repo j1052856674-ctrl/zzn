@@ -183,56 +183,77 @@ canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-acti
   white-space:nowrap;opacity:0;transition:opacity .7s ease;
 }
 #mode-hint.show{opacity:1}
-/* Count-free 12-Slip Blessing Menu (Reveal All + Hide All) */
+/* Luxury Midnight Stationery Blessing Menu (aligned 100% with #letter-card aesthetic!) */
 #slip-dlg{
-  margin:auto;padding:0;border:0;background:transparent;max-width:min(92vw,400px);width:100%;
-  color:#f8f1e6;overflow:visible;
+  margin:auto;padding:0;border:0;background:transparent;
+  width:min(88vw,356px);max-width:none;color:#f3ece0;overflow:visible;
 }
-#slip-dlg::backdrop{background:rgba(5,9,24,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#slip-dlg::backdrop{background:rgba(5,9,24,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.slip-wrap{position:relative;width:100%}
 .slip-card{
-  background:linear-gradient(165deg,rgba(16,24,52,.94),rgba(9,14,34,.96));
-  border:1px solid rgba(255,226,178,.28);border-radius:20px;
-  padding:18px 16px 16px;box-shadow:0 20px 60px rgba(0,0,0,.55);
-  max-height:82vh;display:flex;flex-direction:column;gap:12px;
+  position:relative;display:flex;flex-direction:column;
+  padding:26px 24px 20px;border-radius:14px;
+  border:1px solid rgba(196,172,128,.28);
+  background:radial-gradient(ellipse 80% 44% at 85% 0%,#222340 0%,transparent 65%),#11172b;
+  box-shadow:0 24px 62px rgba(0,0,0,.62);
 }
-.slip-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.slip-title{font-family:'WinterZH','LtWenKai',serif;font-size:24px;letter-spacing:.1em;color:#fff6e6;line-height:1.2}
-.slip-sub{font-family:'LtWenKai',sans-serif;font-size:12px;color:rgba(232,224,214,.74);margin-top:3px}
-.slip-close{
-  border:1px solid rgba(255,236,206,.24);background:rgba(255,255,255,.06);color:#f4eadc;
-  width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;flex:0 0 auto;
+.slip-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+  padding-bottom:16px;border-bottom:1px solid rgba(196,172,128,.16);
 }
-.slip-toolbar{display:flex;align-items:center;gap:8px}
-.slip-act-btn{
-  border:1px solid rgba(255,224,174,.32);background:rgba(255,224,174,.09);color:#ffefd6;
-  font-family:'LtWenKai',sans-serif;font-size:11.5px;letter-spacing:.05em;
-  padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;
-  transition:background .2s ease,border-color .2s ease;
+.slip-en{font:italic 21px/1 LtCormorant,Georgia,serif;color:#d9c6a4;letter-spacing:.03em}
+.slip-sub{font:400 11.5px/1.2 LtWenKai,sans-serif;letter-spacing:.12em;color:rgba(243,236,224,.50);margin-top:8px}
+.slip-toggle{
+  background:none;border:0;padding:4px 0;cursor:pointer;flex:0 0 auto;
+  color:rgba(217,198,164,.82);font:400 12px/1.2 LtWenKai,sans-serif;letter-spacing:.12em;
+  border-bottom:1px solid rgba(196,172,128,.28);transition:color .22s,border-color .22s;
 }
-.slip-act-btn:hover{background:rgba(255,224,174,.18);border-color:rgba(255,224,174,.52)}
-.slip-act-btn.on{background:rgba(255,224,174,.24);border-color:rgba(255,224,174,.62);color:#fffaf0}
+.slip-toggle:hover{color:#fff6e6;border-color:rgba(235,210,164,.68)}
 .slip-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
-  padding:2px 2px 4px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  padding:10px 0 8px;
 }
 .slip-item{
-  border-radius:12px;padding:13px 6px;text-align:center;cursor:pointer;
-  border:1px solid rgba(255,232,196,.15);background:rgba(255,255,255,.035);
-  color:rgba(225,220,214,.44);transition:all .22s ease;
+  position:relative;border:0;background:none;padding:16px 4px 15px;
+  text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;
+  border-bottom:1px solid rgba(196,172,128,.09);
+  transition:opacity .22s ease,transform .18s ease;
 }
-.slip-item.peek{
-  border-color:rgba(196,214,255,.30);background:rgba(176,198,255,.09);
-  color:rgba(235,242,255,.88);
+.slip-item:nth-last-child(-n+3){border-bottom:0}
+.slip-item:active{transform:scale(.96)}
+.slip-item .si-txt{
+  font:400 15.5px/1.2 LtWenKai,"Kaiti SC","STKaiti",serif;
+  letter-spacing:.16em;padding-left:.16em;white-space:nowrap;
+  transition:color .25s ease,text-shadow .25s ease;
 }
-.slip-item.lit{
-  border-color:rgba(255,218,158,.48);
-  background:linear-gradient(155deg,rgba(255,224,168,.18),rgba(244,180,206,.09));
-  color:#fff6e6;box-shadow:0 4px 16px rgba(255,204,132,.12);
+.slip-item .si-bar{
+  width:18px;height:1px;border-radius:1px;
+  background:rgba(196,172,128,.18);transition:width .25s ease,background .25s ease;
 }
-.slip-item .si-txt{font-family:'LtWenKai',serif;font-size:15px;letter-spacing:.14em;display:block}
-.slip-item.sealed .si-txt{font-size:13px;opacity:.52;letter-spacing:.18em}
-.slip-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid rgba(255,236,206,.14)}
-.slip-foot span{font-family:'LtWenKai',sans-serif;font-size:11.5px;color:rgba(232,224,214,.70)}
+.slip-item.sealed .si-txt{color:rgba(217,198,164,.36);font-size:15px;letter-spacing:0;padding-left:0}
+.slip-item.sealed:hover .si-txt{color:rgba(235,216,182,.68)}
+.slip-item.peek .si-txt{color:rgba(234,238,248,.76)}
+.slip-item.peek .si-bar{background:rgba(196,210,242,.26)}
+.slip-item.lit .si-txt{color:#fbf2e2;text-shadow:0 0 14px rgba(255,222,166,.36)}
+.slip-item.lit .si-bar{width:24px;background:rgba(232,202,148,.62)}
+.slip-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:14px;border-top:1px solid rgba(196,172,128,.16);
+}
+.slip-foot span{font:400 11.5px/1.3 LtWenKai,sans-serif;letter-spacing:.08em;color:rgba(243,236,224,.50)}
+.slip-fw-link{
+  background:none;border:0;padding:4px 0;cursor:pointer;
+  color:rgba(217,198,164,.82);font:400 12px/1.2 LtWenKai,sans-serif;letter-spacing:.12em;
+  border-bottom:1px solid rgba(196,172,128,.26);transition:color .22s,border-color .22s;
+}
+.slip-fw-link:hover{color:#fff6e6;border-color:rgba(235,210,164,.66)}
+#slip-close{
+  position:absolute;display:grid;place-items:center;
+  left:calc(50% - 23px);top:calc(100% + 14px);width:46px;height:46px;
+  background:none;border:0;border-radius:50%;cursor:pointer;
+}
+#slip-close svg{stroke:#e8dcca;stroke-width:1.1;fill:none;width:32px;height:32px}
+#slip-close:hover svg{stroke:#fff}
 .cat-archive{
   margin-top:16px;padding-top:14px;border-top:1px solid rgba(191,165,117,.18);
   display:flex;justify-content:center;gap:8px;flex-wrap:wrap;
@@ -502,7 +523,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 <button id="mute" aria-label="音乐和音效开关" title="音乐和音效开关" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
 </div>
 <div id="words" role="status" aria-live="polite"></div>
-<div id="bottom-bar"><button type="button" id="slip-dock" class="dock-pill">✦ 祝福菜单</button><button type="button" id="letter-dock" aria-label="打开给你的信"><svg viewBox="0 0 24 17" aria-hidden="true"><rect x="1" y="1" width="22" height="15" rx="2" fill="none" stroke="#c4ac80" stroke-width="1.15"/><path d="M1.5 2 12 9.5 22.5 2" fill="none" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path class="env-seal" d="M12 6.5 13 8.8 15.3 9.8 13 10.8 12 13.1 11 10.8 8.7 9.8 11 8.8Z" fill="#efd8ac"/></svg><span class="env-label">给你的信</span></button></div>
+<div id="bottom-bar"><button type="button" id="slip-dock" class="dock-pill">✦ 祝福</button><button type="button" id="letter-dock" aria-label="打开给你的信"><svg viewBox="0 0 24 17" aria-hidden="true"><rect x="1" y="1" width="22" height="15" rx="2" fill="none" stroke="#c4ac80" stroke-width="1.15"/><path d="M1.5 2 12 9.5 22.5 2" fill="none" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path class="env-seal" d="M12 6.5 13 8.8 15.3 9.8 13 10.8 12 13.1 11 10.8 8.7 9.8 11 8.8Z" fill="#efd8ac"/></svg><span class="env-label">给你的信</span></button></div>
 <audio id="song" loop preload="none" playsinline webkit-playsinline src="../christmas/assets/bgm.mp3"></audio>
 </main>
 <div id="loading" aria-label="载入中"><span class="ld-dot"></span><span>星河载入中…</span></div>
@@ -515,24 +536,25 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
     <button type="button" id="fold" aria-label="收起卡片"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" stroke-opacity=".45"/><path d="M11 11l10 10m0-10L11 21"/></svg></button>
   </div>
 </dialog>
-<dialog id="slip-dlg" aria-label="新年祝福菜单">
-  <div class="slip-card">
-    <div class="slip-head">
-      <div>
-        <div class="slip-title">新年祝福菜单</div>
-        <div class="slip-sub" id="slip-sub">轻点夜空放烟花，收下给你的新年祝愿</div>
+<dialog id="slip-dlg" aria-label="新年祝福">
+  <div class="slip-wrap">
+    <div class="slip-card">
+      <div class="slip-head">
+        <div>
+          <div class="slip-en">Twelve Wishes</div>
+          <div class="slip-sub" id="slip-sub">新年祝福 · 轻点放一朵烟花</div>
+        </div>
+        <button type="button" class="slip-toggle" id="slip-toggle-btn">全部翻开</button>
       </div>
-      <button type="button" class="slip-close" id="slip-close" aria-label="关闭菜单">×</button>
+      <div class="slip-grid" id="slip-grid"></div>
+      <div class="slip-foot">
+        <span>愿星夜微光，岁岁陪你</span>
+        <button type="button" class="slip-fw-link" id="slip-fw-btn">重温烟花 ✦</button>
+      </div>
     </div>
-    <div class="slip-toolbar">
-      <button type="button" class="slip-act-btn" id="slip-reveal-btn">全部翻开</button>
-      <button type="button" class="slip-act-btn" id="slip-hide-btn">全部隐藏</button>
-    </div>
-    <div class="slip-grid" id="slip-grid"></div>
-    <div class="slip-foot">
-      <span>新的一年，愿星夜微光岁岁陪你</span>
-      <button type="button" class="dock-pill" id="slip-fw-btn" style="padding:5px 11px;font-size:11.5px">重温烟花 ✦</button>
-    </div>
+    <button type="button" id="slip-close" aria-label="收起祝福">
+      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" stroke-opacity=".45"/><path d="M11 11l10 10m0-10L11 21"/></svg>
+    </button>
   </div>
 </dialog>
 <dialog id="letter-dialog" aria-label="给你的信">
@@ -1970,7 +1992,7 @@ function begin(){
   finalAt=Infinity;hit=null;fire=-30;angle=spin=0;extraTurn=0;tapTime=-12
   startButton.hidden=true;$('actions').hidden=false
   for(const g of gems)g.age=-50;cv.tabIndex=0;cv.setAttribute('aria-label',title)
-  $('open').classList.add('gone');song.preload='auto';song.volume=BGM_BASE;play();wakeTone();cinemaStage.playRealShow();syncPreview();size()
+  $('open').classList.add('gone');song.preload='auto';song.volume=BGM_BASE;play();wakeTone();cinemaStage.playRealShow(true);syncPreview();size()
 }
 startButton.addEventListener('click',begin)
 $('mute').onclick=()=>{
@@ -1981,7 +2003,7 @@ $('replay').onclick=()=>{
   hush();song.pause();song.currentTime=0;started=false;free=false;elapsed=0;t=-1;pressed=null
   cv.tabIndex=-1;$('actions').hidden=true;document.title='星河';cv.setAttribute('aria-label','圣诞树');startButton.hidden=false;introClock=0;speak('');angle=extraTurn=spin=0;last=0;$('open').classList.remove('gone');cinemaStage.reset();blessingHub.reset();syncLetterDock(false);syncPreview();size()
 }
-$('fw-show').onclick=()=>{if(!started||deck.open||letterDlg.open||blessingHub.isOpen)return;keepBgm();cinemaStage.playRealShow()}
+$('fw-show').onclick=()=>{if(!started||!cinemaStage.introDone||deck.open||letterDlg.open||blessingHub.isOpen)return;keepBgm();cinemaStage.playRealShow(false)}
 const tracks=[
  ['一起去火星吧','','','','#d968523e'],
  ['爱能克服远距离','多远都要在一起','邓紫棋','异地不算问题','#9862bd4d'],
@@ -2134,7 +2156,7 @@ const SB_URL=window.ZZN_SHARED.SB_URL
 const SB_KEY=window.ZZN_SHARED.SB_KEY
 const URL_PARAMS=new URLSearchParams(location.search)
 const IS_ADMIN=URL_PARAMS.get('me')==='1'
-const STORE_PREFIX='zzn_lab_v3_'
+const STORE_PREFIX='zzn_lab_v4_'
 const readStore=k=>{try{return localStorage.getItem(STORE_PREFIX+k)}catch{return null}}
 const writeStore=(k,v)=>{try{localStorage.setItem(STORE_PREFIX+k,v)}catch{}}
 const getMyNoteIds=()=>{try{return new Set(JSON.parse(readStore('my_ids')||'[]').map(String))}catch{return new Set()}}
@@ -2410,7 +2432,7 @@ function openLetter(){
 function closeLetter(){
   if(!letterDlg.open||letterDlg.classList.contains('leaving'))return
   keepBgm();letterDlg.classList.add('leaving')
-  setTimeout(()=>{letterDlg.close();letterDlg.classList.remove('leaving');syncLetterDock(started&&t>=3.4&&!deck.open&&!blessingHub.isOpen&&!(isFinite(finalAt)&&elapsed-finalAt<6.5))},reduce?0:240)
+  setTimeout(()=>{letterDlg.close();letterDlg.classList.remove('leaving');syncLetterDock(started&&cinemaStage.introDone&&!deck.open&&!blessingHub.isOpen&&!(isFinite(finalAt)&&elapsed-finalAt<6.5))},reduce?0:240)
 }
 letterDock.addEventListener('click',openLetter)
 letterDlg.addEventListener('pointerdown',()=>letterArmed=true,true)
@@ -2445,7 +2467,7 @@ cv.addEventListener('pointermove',e=>{
 cv.addEventListener('pointerup',e=>{
   if(!pressed||pressed.id!==e.pointerId)return
   const pressedX=pressed.x,pressedY=pressed.y,[x,y]=local(e),drift=max(pressed.dist,hypot(x-pressed.x,y-pressed.y));pressed=null
-  if(!free||drift>11)return
+  if((!free&&!cinemaStage.introDone)||drift>11)return
   fire=elapsed;blessingHub.onSkyTap(clamp(pressedX,52,398),pressedY)
 })
 cv.onpointercancel=()=>pressed=null
@@ -2703,9 +2725,18 @@ const BLESSINGS=(window.ZZN_SHARED&&window.ZZN_SHARED.BLESSINGS)||[
 
 const cinemaStage=(()=>{
   const fwWrap=$('fw-video-wrap'), fwVid=$('fw-vid'), bgVeil=$('bg-veil')
-  let videoPlaying=false, videoPlayStart=0, videoBooms=[], lakeStarAlpha=0
+  let videoPlaying=false, videoPlayStart=0, videoBooms=[], introShowDone=false, introGuardTimer=0
   let skyLight={a:0, col:'#ffd488', x:225, y:235}
-  const meteors=[], lakeRipples=[]
+  const meteors=[], lakeRipples=[], lakeArcs=[]
+  let lakeStarPos={x:152, y:526}, lakeStarAlpha=0, lakeStarTarget=0
+
+  function finishIntroShow(){
+    if(introShowDone)return
+    introShowDone=true
+    clearTimeout(introGuardTimer)
+    fwWrap.classList.remove('on')
+    videoPlaying=false
+  }
 
   function boomSfx(scale=1, crackle=true, delay=0){
     if(song.muted||document.hidden||!audioCtx||!master||audioCtx.state!=='running')return
@@ -2747,9 +2778,15 @@ const cinemaStage=(()=>{
     }catch{}
   }
 
-  function playRealShow(){
+  function playRealShow(isOpening=false){
     bgVeil.classList.add('open')
     videoPlaying=true; videoPlayStart=elapsed
+    if(isOpening){
+      introShowDone=false
+      clearTimeout(introGuardTimer)
+      // Fallback safety unlock (15.6s) in case an environment blocks video ended event
+      introGuardTimer=setTimeout(()=>finishIntroShow(), 15600)
+    }
     videoBooms=[
       {t:0.55, s:1.15, c:true, col:'#fff0d2', a:.36},
       {t:4.15, s:0.82, c:true, col:'#ffbe6b', a:.28},
@@ -2764,17 +2801,22 @@ const cinemaStage=(()=>{
       if(pr&&pr.catch)pr.catch(()=>{
         fwWrap.classList.remove('on'); videoPlaying=false
         launchTap(225,215,0,1.22); setTimeout(()=>launchTap(140,250,1,1.04),620); setTimeout(()=>launchTap(312,240,2,1.06),1120)
+        if(isOpening)setTimeout(()=>finishIntroShow(), 3800)
       })
-    }catch{fwWrap.classList.remove('on'); videoPlaying=false}
+    }catch{
+      fwWrap.classList.remove('on'); videoPlaying=false
+      if(isOpening)setTimeout(()=>finishIntroShow(), 2200)
+    }
   }
 
   fwVid.addEventListener('ended',()=>{
     fwWrap.classList.remove('on')
     videoPlaying=false
+    if(!introShowDone)finishIntroShow()
   })
 
   function stopRealShow(){
-    videoPlaying=false; videoBooms.length=0
+    videoPlaying=false; videoBooms.length=0; clearTimeout(introGuardTimer)
     fwWrap.classList.remove('on')
     try{fwVid.pause(); fwVid.currentTime=0}catch{}
   }
@@ -2825,27 +2867,32 @@ const cinemaStage=(()=>{
     c.restore()
   }
 
-  // ---- ALPINE LAKE MIRROR REFLECTION + PLAN A FALLEN REFLECTION-STAR CLUE ----
-  function drawWaterReflection(fade, dt=.016, showLakeStar=false){
+  // ---- ALPINE LAKE MIRROR REFLECTION + SEQUENTIAL 3-STAR LAKE CHASE CLUE ----
+  function drawWaterReflection(fade, dt=.016, activeStar=null){
     if(reduce||!started||fade<=.01)return
     const waterTop=448, waterH=152
-    const targetA=showLakeStar?1:0
-    lakeStarAlpha+=(targetA-lakeStarAlpha)*min(1, dt*2.2)
+    if(activeStar){
+      lakeStarTarget=1
+      lakeStarPos={x:activeStar.x, y:activeStar.y, step:activeStar.step||0}
+    }else{
+      lakeStarTarget=0
+    }
+    lakeStarAlpha+=(lakeStarTarget-lakeStarAlpha)*min(1, dt*3.0)
     c.save(); c.globalCompositeOperation='lighter'
-    // After 4 fireworks, a serene fallen star + gentle breathing ripple appears on the lake surface
+    // Draw the active sequential lake starlight point (step 0 -> 1 -> 2 across the lake!)
     if(lakeStarAlpha>.015){
-      const rx0=238, ry0=548
-      const pulse=.55+.45*sin(now*2.1)
-      const cyc=(now*.30)%1
-      const ringA=sin(cyc*PI)*sin(cyc*PI)*.36*lakeStarAlpha*fade
+      const rx0=lakeStarPos.x, ry0=lakeStarPos.y, st=lakeStarPos.step||0
+      const pulse=.55+.45*sin(now*(2.1+st*.45))
+      const cyc=(now*(.30+st*.06))%1
+      const ringA=sin(cyc*PI)*sin(cyc*PI)*(.34+st*.06)*lakeStarAlpha*fade
+      const ringCol=st===0?'rgba(226,238,255,.86)':(st===1?'rgba(255,232,188,.90)':'rgba(255,220,152,.95)')
       if(ringA>.006){
-        c.beginPath(); c.ellipse(rx0, ry0, 9+cyc*42, 2.5+cyc*9.5, 0, 0, T)
-        c.strokeStyle='rgba(255,232,188,.86)'; c.lineWidth=1.1; c.globalAlpha=ringA; c.stroke()
+        c.beginPath(); c.ellipse(rx0, ry0, 9+cyc*40, 2.4+cyc*9, 0, 0, T)
+        c.strokeStyle=ringCol; c.lineWidth=1.15; c.globalAlpha=ringA; c.stroke()
       }
-      // Delicate 4-point reflected star shimmer floating right on the calm water
-      const sa=(.42+.36*pulse)*lakeStarAlpha*fade
-      aura(c, rx0, ry0, 22+5*pulse, 9+2*pulse, '#ffe4b4', sa*.38)
-      star(rx0, ry0, 6.4+1.4*pulse, sa, 1)
+      const sa=(.46+.38*pulse)*lakeStarAlpha*fade
+      aura(c, rx0, ry0, 22+5*pulse+st*3, 9+2*pulse+st*1.5, st===0?'#d6e6ff':'#ffe4b0', sa*.42)
+      star(rx0, ry0, 6.8+1.5*pulse+st*1.1, sa, 1)
     }
     let glowA=skyLight.a, glowCol=skyLight.col, glowX=skyLight.x
     if(videoPlaying){
@@ -2978,6 +3025,10 @@ const cinemaStage=(()=>{
     c.restore()
   }
 
+  function spawnLakeArc(x0, y0, x1, y1){
+    lakeArcs.push({x0, y0, x1, y1, age:0, life:.75})
+  }
+
   function spawnLakeRipple(rx=238, ry=548, rings=1, warm=false){
     lakeRipples.push({x:rx, y:clamp(ry,456,645), age:0, life:1.7+rings*.35, rings, warm})
   }
@@ -3011,6 +3062,21 @@ const cinemaStage=(()=>{
         c.lineWidth=1.35*(1-kp*.5); c.globalAlpha=a; c.stroke()
       }
     }
+    for(let i=lakeArcs.length-1;i>=0;i--){
+      const ar=lakeArcs[i]; ar.age+=stepDt
+      const p=ar.age/ar.life
+      if(p>=1){lakeArcs.splice(i,1); continue}
+      const ease=1-pow(1-p,2.2)
+      const cx=mix(ar.x0,ar.x1,ease), cy=mix(ar.y0,ar.y1,ease)-sin(ease*PI)*24
+      const pt=max(0,ease-.22)
+      const tx=mix(ar.x0,ar.x1,pt), ty=mix(ar.y0,ar.y1,pt)-sin(pt*PI)*24
+      const a=sin(p*PI)*fade
+      const g=c.createLinearGradient(cx,cy,tx,ty)
+      g.addColorStop(0,'#fff8e0'); g.addColorStop(.5,'rgba(255,216,148,.65)'); g.addColorStop(1,'rgba(255,216,148,0)')
+      c.beginPath(); c.moveTo(cx,cy); c.lineTo(tx,ty)
+      c.strokeStyle=g; c.lineWidth=2.0; c.lineCap='round'; c.globalAlpha=a; c.stroke()
+      aura(c,cx,cy,14,14,'#ffe4b0',a*.6)
+    }
     for(let i=meteors.length-1;i>=0;i--){
       const m=meteors[i]; m.age+=stepDt
       if(m.age<0)continue
@@ -3029,21 +3095,27 @@ const cinemaStage=(()=>{
   }
 
   function reset(){
-    stopRealShow(); bgVeil.classList.remove('open'); lakeStarAlpha=0
-    shells.length=0; sparks.length=0; smokes.length=0; meteors.length=0; lakeRipples.length=0; skyLight.a=0; fx.clearRect(0,0,FW_W,FW_H)
+    stopRealShow(); introShowDone=false; bgVeil.classList.remove('open'); lakeStarAlpha=0; lakeStarTarget=0
+    shells.length=0; sparks.length=0; smokes.length=0; meteors.length=0; lakeRipples.length=0; lakeArcs.length=0; skyLight.a=0; fx.clearRect(0,0,FW_W,FW_H)
   }
-  return {playRealShow, launchTap, spawnLakeRipple, spawnMeteorShower, drawMeteorsAndRipples, drawSnow, drawWaterReflection, stepAndDrawTap, reset}
+  return {playRealShow, launchTap, spawnLakeArc, spawnLakeRipple, spawnMeteorShower, drawMeteorsAndRipples, drawSnow, drawWaterReflection, stepAndDrawTap, reset, get introDone(){return introShowDone}}
 })()
 
 const blessingHub=(()=>{
   const cin=$('blessing-cinema'), eggCin=$('egg-cinema'), hint=$('mode-hint')
   const bottomBar=$('bottom-bar'), slipDock=$('slip-dock')
   const slipDlg=$('slip-dlg'), slipGrid=$('slip-grid'), slipSub=$('slip-sub')
-  const revealBtn=$('slip-reveal-btn'), hideBtn=$('slip-hide-btn')
-  let unlocked=new Set(), cursor=0, hideTimer=0, eggTimer=0, introGifted=false
-  // viewMode: 'normal' (show unlocked + sealed) | 'all' (all revealed) | 'hidden' (all sealed)
+  const toggleBtn=$('slip-toggle-btn')
+  let unlocked=new Set(), cursor=0, hideTimer=0, eggTimer=0
+  // viewMode: 'normal' (show unlocked + sealed) | 'all' (all revealed) | 'hidden' (all tucked back to sealed)
   let viewMode='normal', silentCount=0, seventhFired=false, finaleLockUntil=0
-  let lakeTapStreak=0, lakeLastTapAt=0
+  // Sequential 3-star lake chase points across the alpine lake (left -> right -> heart!)
+  const LAKE_STARS=[
+    {x:148, y:530, step:0},
+    {x:304, y:568, step:1},
+    {x:226, y:506, step:2},
+  ]
+  let lakeSeqStep=0, lakeSeqAt=0, lakeCooldownUntil=0
 
   try{
     const saved=JSON.parse(readStore('blessings')||'[]')
@@ -3052,11 +3124,12 @@ const blessingHub=(()=>{
 
   function saveUnlocked(){writeStore('blessings', JSON.stringify([...unlocked]))}
 
+  function isAllShown(){return viewMode==='all'||(viewMode==='normal'&&unlocked.size>=BLESSINGS.length)}
+
   function updateUI(){
-    slipDock.textContent='✦ 祝福菜单'
+    slipDock.textContent='✦ 祝福'
     hint.textContent='轻点夜空放烟花，收下四字祝福'
-    revealBtn.classList.toggle('on', viewMode==='all')
-    hideBtn.classList.toggle('on', viewMode==='hidden')
+    toggleBtn.textContent=isAllShown()?'全部收起':'全部翻开'
     if(slipDlg.open)renderSlipGrid()
   }
 
@@ -3081,25 +3154,40 @@ const blessingHub=(()=>{
     showEggLines('如果可以的话', '2028 的祝福', '我想亲口说给你听', 6200)
   }
 
-  function isLakeClueReady(){return silentCount>=4||unlocked.size>=4}
+  function getActiveLakeStar(){
+    if(!cinemaStage.introDone)return null
+    if(silentCount<4&&unlocked.size<4)return null
+    const nowMs=performance.now()
+    if(nowMs<lakeCooldownUntil)return null
+    if(lakeSeqStep>0&&nowMs-lakeSeqAt>12000)lakeSeqStep=0
+    return LAKE_STARS[lakeSeqStep]||null
+  }
 
   function handleLakeTap(tx, ty){
-    // Before 4 fireworks, lake stays serene (1 quiet silver ripple only — zero accidental triggers!)
-    if(!isLakeClueReady()){
+    const target=getActiveLakeStar()
+    if(!target){
       keepBgm(); playSfx(1,.16,0.88,620)
       cinemaStage.spawnLakeRipple(tx, ty, 1, false)
       return
     }
-    const nowMs=performance.now()
-    if(nowMs-lakeLastTapAt>4600)lakeTapStreak=0
-    lakeLastTapAt=nowMs
-    lakeTapStreak++
-    if(lakeTapStreak===1){
-      keepBgm(); playSfx(1,.28,1.02,800)
-      cinemaStage.spawnLakeRipple(tx, ty, 2, true)
+    // Must tap accurately near the glowing lake starlight point (within 48 world px!)
+    const dist=hypot(tx-target.x, ty-target.y)
+    if(dist>48){
+      keepBgm(); playSfx(1,.15,0.86,600)
+      cinemaStage.spawnLakeRipple(tx, ty, 1, false)
+      return
+    }
+    lakeSeqAt=performance.now()
+    if(lakeSeqStep<LAKE_STARS.length-1){
+      const next=LAKE_STARS[lakeSeqStep+1]
+      keepBgm(); playSfx(1,.28+lakeSeqStep*.06, 1.0+lakeSeqStep*.08, 780+lakeSeqStep*110)
+      cinemaStage.spawnLakeRipple(target.x, target.y, lakeSeqStep+1, lakeSeqStep>0)
+      cinemaStage.spawnLakeArc(target.x, target.y, next.x, next.y)
+      lakeSeqStep++
     }else{
-      lakeTapStreak=0
-      triggerLakeMeteorEgg(tx, ty)
+      lakeSeqStep=0
+      lakeCooldownUntil=performance.now()+8500
+      triggerLakeMeteorEgg(target.x, target.y)
     }
   }
 
@@ -3124,6 +3212,8 @@ const blessingHub=(()=>{
   }
 
   function onSkyTap(tx,ty){
+    // Gate ALL tap interactions until the full opening fireworks animation finishes!
+    if(!cinemaStage.introDone)return
     if(ty>=445&&ty<=665){
       handleLakeTap(tx, ty)
       return
@@ -3146,12 +3236,12 @@ const blessingHub=(()=>{
   }
 
   function renderSlipGrid(){
-    slipSub.textContent=viewMode==='all'
-      ?'点击任意一句，立刻在雪夜放一朵专属烟花'
-      :(viewMode==='hidden'?'已全部收起，点击任意签封重新点亮':'轻点夜空放烟花，收下给你的新年祝愿')
+    slipSub.textContent=isAllShown()
+      ?'新年祝福 · 点任意一句放烟花'
+      :'新年祝福 · 轻点夜空或星点拆启'
     slipGrid.innerHTML=BLESSINGS.map((txt,i)=>{
       const lit=unlocked.has(i)
-      let cls='slip-item sealed', label='✦'
+      let cls='slip-item sealed', label='·'
       if(viewMode==='all'){
         cls=lit?'slip-item lit':'slip-item peek'
         label=txt
@@ -3159,7 +3249,7 @@ const blessingHub=(()=>{
         cls='slip-item lit'
         label=txt
       }
-      return `<button type="button" class="${cls}" data-bi="${i}"><span class="si-txt">${label}</span></button>`
+      return `<button type="button" class="${cls}" data-bi="${i}"><span class="si-txt">${label}</span><span class="si-bar"></span></button>`
     }).join('')
   }
 
@@ -3170,7 +3260,7 @@ const blessingHub=(()=>{
   }
   function closeSlip(){
     if(!slipDlg.open)return
-    keepBgm(); slipDlg.close(); syncBar(started&&t>=3.4&&!letterDlg.open)
+    keepBgm(); slipDlg.close(); syncBar(started&&cinemaStage.introDone&&!letterDlg.open)
   }
 
   function syncBar(show){
@@ -3180,18 +3270,13 @@ const blessingHub=(()=>{
 
   updateUI()
   slipDock.addEventListener('click', openSlip)
-  revealBtn.addEventListener('click',()=>{
-    keepBgm(); playSfx(1,.32,1.06,840)
-    viewMode=(viewMode==='all')?'normal':'all'
-    updateUI()
-  })
-  hideBtn.addEventListener('click',()=>{
-    keepBgm(); playSfx(1,.30,0.96,760)
-    viewMode='hidden'
+  toggleBtn.addEventListener('click',()=>{
+    keepBgm(); playSfx(1,.32, isAllShown()?0.96:1.06, 820)
+    viewMode=isAllShown()?'hidden':'all'
     updateUI()
   })
   $('slip-close').addEventListener('click', closeSlip)
-  $('slip-fw-btn').addEventListener('click',()=>{closeSlip(); setTimeout(()=>cinemaStage.playRealShow(),220)})
+  $('slip-fw-btn').addEventListener('click',()=>{closeSlip(); setTimeout(()=>cinemaStage.playRealShow(false),220)})
   slipDlg.addEventListener('click',e=>{if(e.target===slipDlg)closeSlip()})
   slipDlg.oncancel=e=>{e.preventDefault(); closeSlip()}
   slipGrid.addEventListener('click',e=>{
@@ -3206,13 +3291,10 @@ const blessingHub=(()=>{
   })
 
   function onTick(){
-    if(started&&!introGifted&&t>=3.6&&!letterDlg.open&&!slipDlg.open){
-      introGifted=true
-      if(unlocked.size===0)showBlessing(0, 4200)
-    }
+    // No premature gift during opening fireworks; user initiates blessings freely once opening ends
   }
-  function reset(){introGifted=false; silentCount=0; seventhFired=false; lakeTapStreak=0; lakeLastTapAt=0; clearOverlay(); syncBar(false)}
-  return {onSkyTap, triggerLakeMeteorEgg, openSlip, closeSlip, syncBar, onTick, reset, isLakeClueReady, get isOpen(){return slipDlg.open}}
+  function reset(){silentCount=0; seventhFired=false; finaleLockUntil=0; lakeSeqStep=0; lakeSeqAt=0; lakeCooldownUntil=0; clearOverlay(); syncBar(false)}
+  return {onSkyTap, triggerLakeMeteorEgg, openSlip, closeSlip, syncBar, onTick, reset, getActiveLakeStar, get isOpen(){return slipDlg.open}}
 })()
 
 function draw(stamp){
@@ -3241,7 +3323,7 @@ function draw(stamp){
     if(reduce){t=8;free=true}
     scaleP=1.5+.12*smooth(0,.48,t)*(1-smooth(.48,.74,t))-.78*smooth(.48,.96,t)*(1-smooth(2.35,5.88,t))
     originY=411-360/scaleP
-    cinemaStage.drawWaterReflection(fade*(1-closing), dt, blessingHub.isLakeClueReady())
+    cinemaStage.drawWaterReflection(fade*(1-closing), dt, blessingHub.getActiveLakeStar())
     cinemaStage.drawMeteorsAndRipples(dt, fade*(1-closing))
     cinemaStage.stepAndDrawTap(dt, fade*(1-closing))
     cinemaStage.drawSnow(dt, fade*(1-closing))
@@ -3259,7 +3341,7 @@ function draw(stamp){
     lines()
   }
   c.restore()
-  syncLetterDock(started&&t>=3.4&&closing<.04&&!deck.open&&!letterDlg.open&&!blessingHub.isOpen)
+  syncLetterDock(started&&cinemaStage.introDone&&closing<.04&&!deck.open&&!letterDlg.open&&!blessingHub.isOpen)
 }
 let frameId
 function step(stamp){
