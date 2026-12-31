@@ -1877,7 +1877,7 @@ function lines(){
 let audioCtx=null,master=null,lim=null,wasPlaying=false,tapTime=-12,sfxNode=null,sfxGain=null,duckTimer=0
 const sfxUrls=['../christmas/assets/wake.mp3','../christmas/assets/star.mp3','../christmas/assets/mars.mp3'],sfxBuf=[null,null,null],sfxFetch=[null,null,null]
 const starRates=[1,1.06,1.03,1,.97,.95,.93]
-const BGM_BASE=.76,BGM_DUCK=.64
+const BGM_BASE=.46,BGM_DUCK=.34
 let sfxSeq=0,bgmRetries=0,bgmRetryTimer=0
 function ensureAudio(){
   if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)()
@@ -2773,33 +2773,40 @@ const cinemaStage=(()=>{
     }catch{}
   }
 
-  function whooshSfx(delay=0, vol=.085){
+  function whooshSfx(delay=0, vol=.11){
     if(song.muted||document.hidden)return
     ensureAudio()
     if(!audioCtx||!master||audioCtx.state!=='running')return
     try{
-      const t0=audioCtx.currentTime+delay, dur=.56, len=Math.floor(audioCtx.sampleRate*dur)
+      // Realistic soft mortar launch thump + delicate high-frequency fuse fizz (zero eerie wind whistle!)
+      const t0=audioCtx.currentTime+delay
+      const osc=audioCtx.createOscillator(), og=audioCtx.createGain()
+      osc.type='sine'
+      osc.frequency.setValueAtTime(125, t0)
+      osc.frequency.exponentialRampToValueAtTime(48, t0+.14)
+      og.gain.setValueAtTime(.0001, t0)
+      og.gain.linearRampToValueAtTime(vol*1.35, t0+.012)
+      og.gain.exponentialRampToValueAtTime(.0005, t0+.16)
+      osc.connect(og); og.connect(master); osc.start(t0); osc.stop(t0+.18)
+
+      const dur=.42, len=Math.floor(audioCtx.sampleRate*dur)
       const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate), ch=buf.getChannelData(0)
       for(let i=0;i<len;i++){
         const p=i/len
-        ch[i]=(Math.random()*2-1)*sin(p*PI)*pow(1-p,.45)
+        ch[i]=(Math.random()*2-1)*exp(-p*3.8)*(p<.06?p/.06:1)
       }
       const src=audioCtx.createBufferSource(); src.buffer=buf
-      const bp=audioCtx.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=2.4
-      bp.frequency.setValueAtTime(420, t0)
-      bp.frequency.exponentialRampToValueAtTime(1180, t0+.34)
-      bp.frequency.exponentialRampToValueAtTime(560, t0+dur)
-      const g=audioCtx.createGain(); g.gain.value=vol
-      src.connect(bp); bp.connect(g); g.connect(master); src.start(t0)
+      const hp=audioCtx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=2600
+      const lp=audioCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=7200
+      const g=audioCtx.createGain(); g.gain.value=vol*.65
+      src.connect(hp); hp.connect(lp); lp.connect(g); g.connect(master); src.start(t0)
     }catch{}
   }
 
   function playOpeningCue(){
     preloadFwAudio()
-    // Whisper-light crystalline winter note + soft launch whoosh leading straight into Act 1 real fireworks
-    chimeNote(587.33, 0, 1.8, .085, 2)
-    chimeNote(880.00, .14, 1.9, .065, 2)
-    whooshSfx(.10, .10)
+    // Clean, realistic mortar launch fizz right into the opening Nagaoka fireworks show!
+    whooshSfx(0, .14)
   }
 
   function lakeDropSfx(){
@@ -2810,74 +2817,70 @@ const cinemaStage=(()=>{
       const t0=audioCtx.currentTime
       const osc=audioCtx.createOscillator(), g=audioCtx.createGain()
       osc.type='sine'
-      osc.frequency.setValueAtTime(520+Math.random()*60, t0)
-      osc.frequency.exponentialRampToValueAtTime(910+Math.random()*80, t0+.14)
+      osc.frequency.setValueAtTime(540+Math.random()*40, t0)
+      osc.frequency.exponentialRampToValueAtTime(860+Math.random()*60, t0+.11)
       g.gain.setValueAtTime(.0001, t0)
-      g.gain.linearRampToValueAtTime(.085, t0+.012)
-      g.gain.exponentialRampToValueAtTime(.0004, t0+.38)
-      osc.connect(g); g.connect(master); osc.start(t0); osc.stop(t0+.42)
+      g.gain.linearRampToValueAtTime(.11, t0+.010)
+      g.gain.exponentialRampToValueAtTime(.0004, t0+.28)
+      osc.connect(g); g.connect(master); osc.start(t0); osc.stop(t0+.32)
     }catch{}
   }
 
   function lakeStarStepSfx(step){
-    // Ascending tender celesta chime across the 3 sequential lake stars (C5 -> E5)
-    if(step===0){chimeNote(523.25, 0, 1.6, .12, 2); chimeNote(783.99, .08, 1.5, .055, 2)}
-    else{chimeNote(659.25, 0, 1.7, .13, 2); chimeNote(987.77, .08, 1.6, .065, 2)}
+    // Clean bright celesta note (no clashing drone): step 0 -> G5, step 1 -> B5
+    if(step===0){chimeNote(783.99, 0, 1.15, .14, 2)}
+    else{chimeNote(987.77, 0, 1.25, .15, 2)}
   }
 
   function meteorChordSfx(){
-    // Dreamy Makoto Shinkai shooting-star arpeggio + warm starlit pad swell!
-    const notes=[783.99, 987.77, 1174.66, 1567.98, 1975.53]
-    notes.forEach((f,i)=>chimeNote(f, i*.095, 2.5-i*.15, .105-i*.012, 2))
-    if(song.muted||document.hidden||!audioCtx||!master||audioCtx.state!=='running')return
-    try{
-      const t0=audioCtx.currentTime
-      ;[261.63, 392.00, 587.33].forEach(f=>{
-        const osc=audioCtx.createOscillator(), g=audioCtx.createGain()
-        osc.type='sine'; osc.frequency.setValueAtTime(f, t0)
-        g.gain.setValueAtTime(.0001, t0)
-        g.gain.linearRampToValueAtTime(.032, t0+.65)
-        g.gain.exponentialRampToValueAtTime(.0004, t0+3.6)
-        osc.connect(g); g.connect(master); osc.start(t0); osc.stop(t0+3.7)
-      })
-    }catch{}
+    // Light, crisp sparkling meteor wind-chime shimmer (no low clashing pad against BGM!)
+    const notes=[1046.5, 1318.5, 1567.98, 2093.0]
+    notes.forEach((f,i)=>chimeNote(f, i*.085, 1.35-i*.12, .11-i*.012, 2))
   }
 
   function paperSfx(up=true){
-    chimeNote(up?783.99:659.25, 0, .65, .055, 2)
+    chimeNote(up?880:740, 0, .42, .055, 2)
+  }
+
+  function duckBgmBriefly(ms=1100){
+    try{
+      if(!song.muted&&!song.paused){
+        song.volume=BGM_DUCK
+        clearTimeout(duckTimer)
+        duckTimer=setTimeout(()=>{try{song.volume=BGM_BASE}catch{}}, ms)
+      }
+    }catch{}
   }
 
   function boomSfx(scale=1, crackle=true, delay=0, deep=false){
     if(song.muted||document.hidden)return
     ensureAudio()
     if(!audioCtx||!master||audioCtx.state!=='running')return
+    duckBgmBriefly(deep?1700:1050)
     const clipIdx=deep?0:1
     const buf=fwBufs[clipIdx]||fwBufs[0]||fwBufs[1]
     if(buf){
       try{
         const nowT=audioCtx.currentTime+delay
         const src=audioCtx.createBufferSource(); src.buffer=buf
-        src.playbackRate.value=(deep?(.92+Math.random()*.12):(.90+Math.random()*.20))
-        const lp=audioCtx.createBiquadFilter(); lp.type='lowpass'
-        lp.frequency.value=deep?5200:6400
+        src.playbackRate.value=(deep?(.93+Math.random()*.11):(.92+Math.random()*.16))
         const g=audioCtx.createGain()
-        g.gain.setValueAtTime(min(.52, .31*scale), nowT)
-        src.connect(lp); lp.connect(g); g.connect(master); src.start(nowT)
+        g.gain.setValueAtTime(min(1.15, (deep?.96:.84)*scale), nowT)
+        src.connect(g); g.connect(master); src.start(nowT)
         return
       }catch{}
     }
-    // Graceful fallback if sample still decoding
     loadFwClip(clipIdx)
     try{
       const nowT=audioCtx.currentTime+delay
       const osc=audioCtx.createOscillator(), og=audioCtx.createGain()
       osc.type='sine'
-      osc.frequency.setValueAtTime(92+Math.random()*16, nowT)
-      osc.frequency.exponentialRampToValueAtTime(28, nowT+.48)
+      osc.frequency.setValueAtTime(98+Math.random()*16, nowT)
+      osc.frequency.exponentialRampToValueAtTime(30, nowT+.45)
       og.gain.setValueAtTime(.001, nowT)
-      og.gain.linearRampToValueAtTime(.22*min(1.4,scale), nowT+.022)
-      og.gain.exponentialRampToValueAtTime(.0006, nowT+.60)
-      osc.connect(og); og.connect(master); osc.start(nowT); osc.stop(nowT+.64)
+      og.gain.linearRampToValueAtTime(.42*min(1.4,scale), nowT+.018)
+      og.gain.exponentialRampToValueAtTime(.0006, nowT+.55)
+      osc.connect(og); og.connect(master); osc.start(nowT); osc.stop(nowT+.58)
     }catch{}
   }
 
