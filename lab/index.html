@@ -25,19 +25,25 @@ main{position:fixed;inset:0;isolation:isolate}
 }
 .bg-photo{
   position:absolute;inset:-2%;width:104%;height:104%;
-  background:url(assets/scene-night-rail.webp) center 52%/cover no-repeat;
-  opacity:1;transform:scale(1.01);
-  animation:bgBreathe 32s ease-in-out infinite alternate;
-  will-change:transform;
+  background-size:cover;background-position:center 50%;background-repeat:no-repeat;
+  opacity:0;transform:scale(1.01);
+  transition:opacity .9s cubic-bezier(.22,1,.36,1);
+  will-change:opacity,transform;
 }
+.bg-photo.active{
+  opacity:1;
+  animation:bgBreathe 32s ease-in-out infinite alternate;
+}
+#bg-lakeside{background-image:url(assets/scene-lakeside.webp);background-position:center 50%}
+#bg-rail{background-image:url(assets/scene-night-rail.webp);background-position:center 52%}
 @keyframes bgBreathe{
   0%{transform:scale(1.005) translate3d(0,0,0)}
   100%{transform:scale(1.04) translate3d(0,-.45%,0)}
 }
 #bg-veil{
   position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(ellipse 85% 70% at 50% 42%,rgba(6,10,28,.45),rgba(3,6,16,.80));
-  opacity:.72;
+  background:radial-gradient(ellipse 88% 72% at 50% 42%,rgba(8,14,36,.34),rgba(4,8,22,.72));
+  opacity:.82;
   transition:opacity 1.5s cubic-bezier(.22,1,.36,1);
 }
 #bg-veil.open{opacity:0}
@@ -65,8 +71,52 @@ main{position:fixed;inset:0;isolation:isolate}
   filter:contrast(1.06) brightness(.96);
 }
 canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:pointer;z-index:2}
-#open{z-index:4}
+#open{
+  z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-bottom:14vh;border:0;cursor:pointer;
+  transition:opacity 1.05s cubic-bezier(.22,1,.36,1),transform 1.05s cubic-bezier(.22,1,.36,1);
+}
+#open.gone{opacity:0;transform:translateY(-12px);pointer-events:none}
+.op-cover{
+  display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;
+  animation:opFadeIn 1.4s cubic-bezier(.22,1,.36,1) both;
+}
+.op-rule{
+  width:1px;height:32px;
+  background:linear-gradient(180deg,transparent,rgba(246,236,222,.74),transparent);
+}
+.op-eyebrow{
+  font-family:'LtCormorant','WinterEN',serif;font-size:12px;letter-spacing:.34em;padding-left:.34em;
+  color:rgba(236,232,248,.82);text-shadow:0 1px 10px rgba(6,10,28,.85);
+}
+.op-title{
+  font-family:'WinterEN',Georgia,serif;font-size:clamp(46px,13vw,60px);line-height:1.05;
+  color:#fffaf0;font-weight:400;letter-spacing:.03em;
+  text-shadow:0 0 28px rgba(255,222,166,.65),0 2px 18px rgba(6,10,30,.85);
+  animation:opBreath 4.2s ease-in-out infinite alternate;
+}
+.op-sub{
+  font-family:'LtWenKai',sans-serif;font-size:12.5px;letter-spacing:.18em;padding-left:.18em;
+  color:rgba(246,238,228,.86);text-shadow:0 1px 12px rgba(6,10,30,.92);
+  animation:opPulse 3.4s ease-in-out infinite;
+}
+@keyframes opFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes opBreath{0%{text-shadow:0 0 22px rgba(255,222,166,.46),0 2px 18px rgba(6,10,30,.85)}100%{text-shadow:0 0 36px rgba(255,228,176,.82),0 0 54px rgba(170,196,255,.32),0 2px 18px rgba(6,10,30,.85)}}
+@keyframes opPulse{0%,100%{opacity:.62}50%{opacity:.96}}
 #actions{z-index:7}
+#scene-sw{
+  position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));
+  z-index:7;display:flex;gap:2px;padding:3px;border-radius:999px;
+  background:rgba(8,13,32,.64);border:1px solid rgba(255,246,232,.20);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+#scene-sw button{
+  border:0;background:transparent;color:rgba(242,238,232,.74);
+  font-family:'LtWenKai',-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  font-size:11.5px;letter-spacing:.03em;padding:4px 10px;border-radius:999px;cursor:pointer;
+  transition:background .22s ease,color .22s ease;white-space:nowrap;
+}
+#scene-sw button.on{background:rgba(246,226,192,.24);color:#fff8ec}
 /* Shinkai Cinema Vertical 4-Char Blessing Overlay (Mode A+C) */
 #blessing-cinema{
   position:fixed;z-index:3;pointer-events:none;
@@ -108,9 +158,17 @@ canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-acti
 #egg-cinema .ec-lines{
   display:flex;flex-direction:column;gap:8px;align-items:center;
 }
+#egg-cinema .ec-l0{
+  font-family:'LtWenKai','WinterZH',serif;
+  font-size:clamp(16px,4.5vw,20px);line-height:1.4;letter-spacing:.22em;padding-left:.22em;
+  color:rgba(246,238,228,.90);
+  text-shadow:0 0 16px rgba(180,208,255,.55),0 2px 12px rgba(6,10,30,.94);
+  margin-bottom:2px;
+}
+#egg-cinema .ec-l0:empty{display:none}
 #egg-cinema .ec-l1, #egg-cinema .ec-l2{
   font-family:'WinterZH','LtWenKai',serif;
-  font-size:clamp(24px,6.8vw,32px);line-height:1.3;letter-spacing:.14em;
+  font-size:clamp(25px,7vw,33px);line-height:1.3;letter-spacing:.14em;
   color:#fffdf6;
   text-shadow:0 0 24px rgba(255,216,154,.84),0 2px 16px rgba(6,10,30,.96),0 0 40px rgba(130,174,255,.34);
 }
@@ -437,12 +495,17 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 <body>
 <main>
 <div id="bg-stage" aria-hidden="true">
+  <div id="bg-lakeside" class="bg-photo active"></div>
   <div id="bg-rail" class="bg-photo"></div>
 </div>
 <div id="bg-veil" aria-hidden="true"></div>
 <div id="bg-vignette" aria-hidden="true"></div>
 <div id="fw-video-wrap" aria-hidden="true">
   <video id="fw-vid" src="assets/fw-open.mp4" muted playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto"></video>
+</div>
+<div id="scene-sw" aria-label="对比两版星夜底图">
+  <button type="button" data-sc="lakeside" class="on">雪岸湖畔</button>
+  <button type="button" data-sc="rail">护栏星湖</button>
 </div>
 <div id="blessing-cinema" aria-live="polite">
   <span class="bc-rule"></span>
@@ -453,6 +516,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 <div id="egg-cinema" aria-live="polite">
   <span class="ec-line-rule"></span>
   <div class="ec-lines">
+    <span class="ec-l0"></span>
     <span class="ec-l1"></span>
     <span class="ec-l2"></span>
   </div>
@@ -460,8 +524,8 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 </div>
 <div id="mode-hint"></div>
 <canvas id="sky" role="img" aria-label="新海诚微月光星夜雪湖"></canvas>
-<canvas id="c" tabindex="-1" aria-label="新海诚星夜雪湖烟花"></canvas>
-<button id="open" aria-label="&#28857;&#20142;&#26143;&#26680;"></button>
+<canvas id="c" tabindex="-1" aria-label="圣诞树"></canvas>
+<button id="open" aria-label="轻触雪夜开启新年烟花"><div class="op-cover"><span class="op-rule"></span><span class="op-eyebrow">NEW YEAR · 2027</span><span class="op-title">For You</span><span class="op-rule"></span><span class="op-sub">轻触雪夜，为你放一场烟花</span></div></button>
 <div id="actions" hidden>
 <button type="button" id="fw-show" aria-label="放一场真实新年烟花" title="放一场真实新年烟花"><svg viewBox="0 0 24 24"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button>
 <button id="replay" aria-label="重新播放" title="重新播放"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.3 9.5A8.4 8.4 0 1 1 4 15"/></svg></button>
@@ -1936,7 +2000,7 @@ function begin(){
   finalAt=Infinity;hit=null;fire=-30;angle=spin=0;extraTurn=0;tapTime=-12
   startButton.hidden=true;$('actions').hidden=false
   for(const g of gems)g.age=-50;cv.tabIndex=0;cv.setAttribute('aria-label',title)
-  song.preload='auto';song.volume=BGM_BASE;play();wakeTone();cinemaStage.playRealShow();syncPreview();size()
+  $('open').classList.add('gone');song.preload='auto';song.volume=BGM_BASE;play();wakeTone();cinemaStage.playRealShow();syncPreview();size()
 }
 startButton.addEventListener('click',begin)
 $('mute').onclick=()=>{
@@ -1945,7 +2009,7 @@ $('mute').onclick=()=>{
 }
 $('replay').onclick=()=>{
   hush();song.pause();song.currentTime=0;started=false;free=false;elapsed=0;t=-1;pressed=null
-  cv.tabIndex=-1;$('actions').hidden=true;document.title='星河';cv.setAttribute('aria-label','圣诞树');startButton.hidden=false;introClock=0;speak('');angle=extraTurn=spin=0;last=0;cinemaStage.reset();blessingHub.reset();syncLetterDock(false);syncPreview();size()
+  cv.tabIndex=-1;$('actions').hidden=true;document.title='星河';cv.setAttribute('aria-label','圣诞树');startButton.hidden=false;introClock=0;speak('');angle=extraTurn=spin=0;last=0;$('open').classList.remove('gone');cinemaStage.reset();blessingHub.reset();syncLetterDock(false);syncPreview();size()
 }
 $('fw-show').onclick=()=>{if(!started||deck.open||letterDlg.open||blessingHub.isOpen)return;keepBgm();cinemaStage.playRealShow()}
 const tracks=[
@@ -2669,9 +2733,25 @@ const BLESSINGS=(window.ZZN_SHARED&&window.ZZN_SHARED.BLESSINGS)||[
 
 const cinemaStage=(()=>{
   const fwWrap=$('fw-video-wrap'), fwVid=$('fw-vid'), bgVeil=$('bg-veil')
+  const swBox=$('scene-sw'), bgMap={lakeside:$('bg-lakeside'), rail:$('bg-rail')}
+  let activeScene='lakeside'
   let videoPlaying=false, videoPlayStart=0, videoBooms=[]
   let skyLight={a:0, col:'#ffd488', x:225, y:235}
   const meteors=[], lakeRipples=[]
+
+  function setScene(sc){
+    activeScene=bgMap[sc]?sc:'lakeside'
+    Object.keys(bgMap).forEach(k=>bgMap[k].classList.toggle('active', k===activeScene))
+    swBox.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.sc===activeScene))
+    try{writeStore('bg_cmp', activeScene)}catch{}
+  }
+  const qSc=URL_PARAMS.get('bg')||URL_PARAMS.get('scene')
+  setScene(qSc||readStore('bg_cmp')||'lakeside')
+  swBox.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-sc]')
+    if(!b)return
+    e.stopPropagation(); setScene(b.dataset.sc)
+  })
 
   function boomSfx(scale=1, crackle=true, delay=0){
     if(song.muted||document.hidden||!audioCtx||!master||audioCtx.state!=='running')return
@@ -2791,20 +2871,21 @@ const cinemaStage=(()=>{
     c.restore()
   }
 
-  // ---- ALPINE LAKE MIRROR REFLECTION + SUBTLE AMBIENT STAR-RIPPLE CLUE ----
+  // ---- ALPINE LAKE MIRROR REFLECTION + SUBTLE AMBIENT STAR-RIPPLE CLUE (calibrated to GPT lakeside) ----
   function drawWaterReflection(fade){
     if(reduce||!started||fade<=.01)return
-    const waterTop=482, waterH=98
+    const isLake=activeScene==='lakeside'
+    const waterTop=isLake?448:482, waterH=isLake?152:98
     c.save(); c.globalCompositeOperation='lighter'
     // Subtle wordless poetic clue: a delicate periodic moonlit ripple + star-glint on the calm alpine lake
     if(t>=4.2){
       const cyc=(now*.28)%1
-      const clueA=sin(cyc*PI)*sin(cyc*PI)*.26*fade
-      const rx0=222, ry0=534
+      const clueA=sin(cyc*PI)*sin(cyc*PI)*.28*fade
+      const rx0=isLake?238:222, ry0=isLake?548:534
       if(clueA>.008){
-        c.beginPath(); c.ellipse(rx0, ry0, 8+cyc*36, 2+cyc*8, 0, 0, T)
-        c.strokeStyle='rgba(232,240,255,.78)'; c.lineWidth=1.0; c.globalAlpha=clueA; c.stroke()
-        aura(c, rx0, ry0, 12, 4, '#fff2d2', clueA*.85)
+        c.beginPath(); c.ellipse(rx0, ry0, 8+cyc*38, 2.2+cyc*8.5, 0, 0, T)
+        c.strokeStyle='rgba(232,240,255,.80)'; c.lineWidth=1.05; c.globalAlpha=clueA; c.stroke()
+        aura(c, rx0, ry0, 13, 4.5, '#fff2d2', clueA*.85)
       }
     }
     let glowA=skyLight.a, glowCol=skyLight.col, glowX=skyLight.x
@@ -2846,7 +2927,7 @@ const cinemaStage=(()=>{
 
   function launchTap(tx,ty,palIdx,scale=1.08,onBurst=null){
     const rec=palettes[palIdx!==undefined?palIdx:floor(Math.random()*palettes.length)]
-    const sy=482
+    const sy=438
     shells.push({x:tx+(Math.random()-.5)*24,y:sy,sx:tx+(Math.random()-.5)*24,sy,tx,ty,t:0,dur:.68+Math.random()*.16,rec,scale,sway:(Math.random()-.5)*14,onBurst})
   }
 
@@ -2938,8 +3019,12 @@ const cinemaStage=(()=>{
     c.restore()
   }
 
-  function spawnMeteorShower(rx=225, ry=532){
-    lakeRipples.push({x:rx, y:clamp(ry,485,575), age:0, life:2.6})
+  function spawnLakeRipple(rx=238, ry=548, rings=1, warm=false){
+    lakeRipples.push({x:rx, y:clamp(ry,456,645), age:0, life:1.7+rings*.35, rings, warm})
+  }
+
+  function spawnMeteorShower(rx=238, ry=548){
+    spawnLakeRipple(rx, ry, 3, true)
     const specs=[
       {x:375, y:88, vx:-220, vy:108, col:'#c2e6ff', trail:'#ffd796', sz:2.6, delay:0},
       {x:412, y:125, vx:-245, vy:114, col:'#ffdcf0', trail:'#9cc8ff', sz:2.0, delay:.28},
@@ -2957,12 +3042,14 @@ const cinemaStage=(()=>{
       const rp=lakeRipples[i]; rp.age+=stepDt
       const p=rp.age/rp.life
       if(p>=1){lakeRipples.splice(i,1); continue}
-      for(let k=0;k<3;k++){
+      const nRings=rp.rings||3
+      for(let k=0;k<nRings;k++){
         const kp=clamp((p-k*.16)/.84)
         if(kp<=0)continue
-        const rx=12+kp*118, ry=3.5+kp*22, a=(1-kp)*(1-kp)*.48*fade
+        const rx=10+kp*(64+nRings*18), ry=3+kp*(11+nRings*3.5), a=(1-kp)*(1-kp)*(rp.warm?.48:.34)*fade
         c.beginPath(); c.ellipse(rp.x, rp.y, rx, ry, 0, 0, T)
-        c.strokeStyle='rgba(255,224,162,.9)'; c.lineWidth=1.4*(1-kp*.5); c.globalAlpha=a; c.stroke()
+        c.strokeStyle=rp.warm?'rgba(255,224,162,.92)':'rgba(218,234,255,.85)'
+        c.lineWidth=1.35*(1-kp*.5); c.globalAlpha=a; c.stroke()
       }
     }
     for(let i=meteors.length-1;i>=0;i--){
@@ -2986,7 +3073,7 @@ const cinemaStage=(()=>{
     stopRealShow(); bgVeil.classList.remove('open')
     shells.length=0; sparks.length=0; smokes.length=0; meteors.length=0; lakeRipples.length=0; skyLight.a=0; fx.clearRect(0,0,FW_W,FW_H)
   }
-  return {playRealShow, launchTap, spawnMeteorShower, drawMeteorsAndRipples, drawSnow, drawWaterReflection, stepAndDrawTap, reset}
+  return {playRealShow, launchTap, spawnLakeRipple, spawnMeteorShower, drawMeteorsAndRipples, drawSnow, drawWaterReflection, stepAndDrawTap, reset}
 })()
 
 const blessingHub=(()=>{
@@ -2996,7 +3083,8 @@ const blessingHub=(()=>{
   const revealBtn=$('slip-reveal-btn'), hideBtn=$('slip-hide-btn')
   let unlocked=new Set(), cursor=0, hideTimer=0, eggTimer=0, introGifted=false
   // viewMode: 'normal' (show unlocked + sealed) | 'all' (all revealed) | 'hidden' (all sealed)
-  let viewMode='normal', silentCount=0, seventhFired=false
+  let viewMode='normal', silentCount=0, seventhFired=false, finaleLockUntil=0
+  let lakeTapStreak=0, lakeLastTapAt=0
 
   try{
     const saved=JSON.parse(readStore('blessings')||'[]')
@@ -3019,21 +3107,40 @@ const blessingHub=(()=>{
     eggCin.classList.remove('show','out')
   }
 
-  function showEggLines(l1, l2='', ms=5600){
+  function showEggLines(l0, l1, l2='', ms=6000){
     clearOverlay()
+    eggCin.querySelector('.ec-l0').textContent=l0
     eggCin.querySelector('.ec-l1').textContent=l1
     eggCin.querySelector('.ec-l2').textContent=l2
     requestAnimationFrame(()=>eggCin.classList.add('show'))
     eggTimer=setTimeout(()=>{eggCin.classList.remove('show'); eggCin.classList.add('out')}, ms)
   }
 
-  function triggerLakeMeteorEgg(rx=225, ry=532){
+  function triggerLakeMeteorEgg(rx=238, ry=548){
     keepBgm(); playSfx(1,.42,1.12,920)
     cinemaStage.spawnMeteorShower(rx, ry)
-    showEggLines('2028 的祝福', '我想亲口说给你听', 5800)
+    showEggLines('如果可以的话', '2028 的祝福', '我想亲口说给你听', 6200)
+  }
+
+  function handleLakeTap(tx, ty){
+    const nowMs=performance.now()
+    if(nowMs-lakeLastTapAt>4200)lakeTapStreak=0
+    lakeLastTapAt=nowMs
+    lakeTapStreak++
+    if(lakeTapStreak===1){
+      keepBgm(); playSfx(1,.20,0.92,680)
+      cinemaStage.spawnLakeRipple(tx, ty, 1, false)
+    }else if(lakeTapStreak===2){
+      keepBgm(); playSfx(1,.28,1.02,800)
+      cinemaStage.spawnLakeRipple(tx, ty, 2, true)
+    }else{
+      lakeTapStreak=0
+      triggerLakeMeteorEgg(tx, ty)
+    }
   }
 
   function showBlessing(idx, autoHideMs=3800){
+    if(performance.now()<finaleLockUntil)return
     unlocked.add(idx); saveUnlocked()
     if(viewMode==='hidden')viewMode='normal'
     updateUI()
@@ -3053,17 +3160,21 @@ const blessingHub=(()=>{
   }
 
   function onSkyTap(tx,ty){
-    if(ty>=462&&ty<=615){
-      triggerLakeMeteorEgg(tx, ty)
+    if(ty>=445&&ty<=665){
+      handleLakeTap(tx, ty)
       return
     }
     silentCount++
     if(silentCount===7&&!seventhFired){
       seventhFired=true
-      cinemaStage.launchTap(168, 205, 0, 1.20)
-      setTimeout(()=>cinemaStage.launchTap(285, 195, 3, 1.22, ()=>{
-        showEggLines('2027，也要一直开开心心', '', 5400)
-      }), 320)
+      finaleLockUntil=performance.now()+3600
+      clearOverlay()
+      // Pure wordless grand 3-volley golden & rose firework finale — keeps the spotlight on the 2028 lake egg!
+      cinemaStage.launchTap(135, 225, 0, 1.24)
+      setTimeout(()=>cinemaStage.launchTap(315, 215, 1, 1.22), 260)
+      setTimeout(()=>cinemaStage.launchTap(225, 178, 3, 1.38), 580)
+      setTimeout(()=>cinemaStage.launchTap(168, 250, 2, 1.15), 1020)
+      setTimeout(()=>cinemaStage.launchTap(286, 245, 0, 1.18), 1180)
       return
     }
     const idx=nextIndex()
@@ -3136,7 +3247,7 @@ const blessingHub=(()=>{
       if(unlocked.size===0)showBlessing(0, 4200)
     }
   }
-  function reset(){introGifted=false; silentCount=0; seventhFired=false; clearOverlay(); syncBar(false)}
+  function reset(){introGifted=false; silentCount=0; seventhFired=false; lakeTapStreak=0; lakeLastTapAt=0; clearOverlay(); syncBar(false)}
   return {onSkyTap, triggerLakeMeteorEgg, openSlip, closeSlip, syncBar, onTick, reset, get isOpen(){return slipDlg.open}}
 })()
 
@@ -3160,14 +3271,12 @@ function draw(stamp){
   if(browsing){c.restore();return}
   if(!started){
     cinemaStage.drawSnow(dt, 1)
-    drawForYouStars(flow,dt)
   }
   else{
     const time=t
     if(reduce){t=8;free=true}
     scaleP=1.5+.12*smooth(0,.48,t)*(1-smooth(.48,.74,t))-.78*smooth(.48,.96,t)*(1-smooth(2.35,5.88,t))
     originY=411-360/scaleP
-    if(!reduce)drawForYouStars(flow,dt)
     cinemaStage.drawWaterReflection(fade*(1-closing))
     cinemaStage.drawMeteorsAndRipples(dt, fade*(1-closing))
     cinemaStage.stepAndDrawTap(dt, fade*(1-closing))
