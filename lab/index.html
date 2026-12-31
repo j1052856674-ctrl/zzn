@@ -1877,7 +1877,7 @@ function lines(){
 let audioCtx=null,master=null,lim=null,wasPlaying=false,tapTime=-12,sfxNode=null,sfxGain=null,duckTimer=0
 const sfxUrls=['../christmas/assets/wake.mp3','../christmas/assets/star.mp3','../christmas/assets/mars.mp3'],sfxBuf=[null,null,null],sfxFetch=[null,null,null]
 const starRates=[1,1.06,1.03,1,.97,.95,.93]
-const BGM_BASE=.46,BGM_DUCK=.34
+const BGM_BASE=.28,BGM_DUCK=.20
 let sfxSeq=0,bgmRetries=0,bgmRetryTimer=0
 function ensureAudio(){
   if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)()
@@ -2730,8 +2730,8 @@ const cinemaStage=(()=>{
   const meteors=[], lakeRipples=[], lakeArcs=[]
   let lakeStarPos={x:152, y:526}, lakeStarAlpha=0, lakeStarTarget=0
 
-  // ---- REAL NAGAOKA FIREWORK SAMPLE BANK + BESPOKE WINTER LAKE AUDIO SUITE ----
-  const fwClips=['assets/fw-boom.mp3','assets/fw-burst.mp3']
+  // ---- STUDIO ZERO-VOICE FIREWORK SAMPLE BANK (BANG + CRISP 噼里啪啦 CRACKLE) ----
+  const fwClips=['assets/fw-boom.mp3?v=studio2','assets/fw-burst.mp3?v=studio2']
   const fwBufs=[null,null], fwLoads=[null,null]
   function loadFwClip(idx){
     if(fwBufs[idx])return Promise.resolve(fwBufs[idx])
