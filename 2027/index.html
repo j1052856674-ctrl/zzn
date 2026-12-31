@@ -1,0 +1,3762 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030c18">
+<meta name="robots" content="noindex,nofollow">
+<title>新年快乐 · 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd593' d='M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:WinterZH;src:url(assets/zh.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Hand;src:url(../christmas/assets/hand.woff2) format('woff2');font-display:swap}
+@font-face{font-family:WinterEN;src:url(../fonts/great-vibes.woff2) format('woff2');font-display:swap}
+@font-face{font-family:LtWenKai;src:url(assets/lt-wenkai.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:LtSerif;src:url(assets/lt-serif4.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:LtSerif;src:url(../christmas/assets/lt-serif6.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:LtCormorant;src:url(../christmas/assets/lt-cormorant.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body,html{background:#030c18;margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;color:#ffedc6}
+main{position:fixed;inset:0;isolation:isolate}
+#sky,#projector{display:none!important}
+#bg-stage{
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:#070c1e;
+}
+.bg-photo{
+  position:absolute;inset:-2%;width:104%;height:104%;
+  background:url(assets/scene-lakeside.webp) center 50%/cover no-repeat;
+  opacity:1;transform:scale(1.01);
+  animation:bgBreathe 32s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes bgBreathe{
+  0%{transform:scale(1.005) translate3d(0,0,0)}
+  100%{transform:scale(1.04) translate3d(0,-.45%,0)}
+}
+#bg-veil{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 88% 72% at 50% 42%,rgba(8,14,36,.34),rgba(4,8,22,.72));
+  opacity:.82;
+  transition:opacity 1.5s cubic-bezier(.22,1,.36,1);
+}
+#bg-veil.open{opacity:0}
+#bg-vignette{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(6,10,28,.36) 0%,rgba(6,10,28,.08) 16%,rgba(6,10,28,0) 34%,rgba(6,10,28,0) 76%,rgba(5,8,22,.48) 92%,rgba(4,7,18,.74) 100%);
+}
+/* Real Nagaoka 3-Act Fireworks Video (z-index:1, Screen blend, radial feather + black crush) */
+#fw-video-wrap{
+  position:absolute;z-index:1;pointer-events:none;
+  left:50%;top:9%;
+  width:min(98vw, 56vh);
+  aspect-ratio:1/1;
+  transform:translateX(-50%);
+  mix-blend-mode:screen;
+  opacity:0;
+  transition:opacity .7s ease;
+  -webkit-mask-image:radial-gradient(ellipse 49% 48% at 50% 48%, #000 56%, rgba(0,0,0,.62) 76%, transparent 100%);
+  mask-image:radial-gradient(ellipse 49% 48% at 50% 48%, #000 56%, rgba(0,0,0,.62) 76%, transparent 100%);
+}
+#fw-video-wrap.on{opacity:1}
+#fw-vid{
+  width:100%;height:100%;object-fit:contain;display:block;background:#000;
+  filter:contrast(1.06) brightness(.96);
+}
+canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:pointer;z-index:2}
+#open{
+  z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-bottom:14vh;border:0;cursor:pointer;
+  transition:opacity 1.05s cubic-bezier(.22,1,.36,1),transform 1.05s cubic-bezier(.22,1,.36,1);
+}
+#open.gone{opacity:0;transform:translateY(-12px);pointer-events:none}
+.op-cover{
+  display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none;
+  animation:opFadeIn 1.4s cubic-bezier(.22,1,.36,1) both;
+}
+.op-rule{
+  width:1px;height:30px;
+  background:linear-gradient(180deg,transparent,rgba(246,236,222,.72),transparent);
+}
+.op-line{
+  font-family:'WinterZH','LtWenKai',serif;font-size:clamp(26px,7.4vw,34px);line-height:1.35;
+  color:#fffbf2;font-weight:400;letter-spacing:.12em;padding-left:.12em;
+  text-shadow:0 0 26px rgba(255,222,166,.68),0 2px 18px rgba(6,10,30,.90);
+  animation:opBreath 4.2s ease-in-out infinite alternate;
+  white-space:nowrap;
+}
+@keyframes opFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes opBreath{0%{opacity:.84;text-shadow:0 0 20px rgba(255,222,166,.46),0 2px 18px rgba(6,10,30,.90)}100%{opacity:1;text-shadow:0 0 34px rgba(255,228,176,.82),0 0 52px rgba(170,196,255,.32),0 2px 18px rgba(6,10,30,.90)}}
+#actions{z-index:7}
+/* Shinkai Cinema Vertical 4-Char Blessing Overlay (Mode A+C) */
+#blessing-cinema{
+  position:fixed;z-index:3;pointer-events:none;
+  left:50%;top:27%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+}
+#blessing-cinema.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#blessing-cinema.out{opacity:0;transform:translateX(-50%) translateY(-10px)}
+#blessing-cinema .bc-rule{
+  width:1px;height:30px;
+  background:linear-gradient(180deg,transparent,rgba(255,248,236,.84),transparent);
+}
+#blessing-cinema .bc-chars{
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-family:'WinterZH','LtWenKai',serif;
+  font-size:clamp(34px,9.2vw,44px);line-height:1.05;letter-spacing:.30em;padding-top:.30em;
+  color:#fffdf7;
+  text-shadow:0 0 22px rgba(255,222,158,.80),0 2px 18px rgba(8,14,38,.94);
+}
+#blessing-cinema .bc-meta{
+  font-family:'LtCormorant','WinterEN',serif;font-size:11px;letter-spacing:.26em;
+  color:rgba(245,236,226,.82);text-shadow:0 1px 8px rgba(6,12,32,.88);
+}
+/* Borderless Shinkai Cinema Subtitle Overlay for Easter Eggs (ZERO modal card box!) */
+#egg-cinema{
+  position:fixed;z-index:4;pointer-events:none;
+  left:50%;top:35%;transform:translate(-50%,-50%) translateY(8px);
+  width:min(88vw,360px);text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  opacity:0;transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);
+}
+#egg-cinema.show{opacity:1;transform:translate(-50%,-50%) translateY(0)}
+#egg-cinema.out{opacity:0;transform:translate(-50%,-50%) translateY(-10px)}
+#egg-cinema .ec-line-rule{
+  width:46px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,238,204,.72),transparent);
+}
+#egg-cinema .ec-lines{
+  display:flex;flex-direction:column;gap:8px;align-items:center;
+}
+#egg-cinema .ec-l0{
+  font-family:'LtWenKai','WinterZH',serif;
+  font-size:clamp(16px,4.5vw,20px);line-height:1.4;letter-spacing:.22em;padding-left:.22em;
+  color:rgba(246,238,228,.90);
+  text-shadow:0 0 16px rgba(180,208,255,.55),0 2px 12px rgba(6,10,30,.94);
+  margin-bottom:2px;
+}
+#egg-cinema .ec-l0:empty{display:none}
+#egg-cinema .ec-l1, #egg-cinema .ec-l2{
+  font-family:'WinterZH','LtWenKai',serif;
+  font-size:clamp(25px,7vw,33px);line-height:1.3;letter-spacing:.14em;
+  color:#fffdf6;
+  text-shadow:0 0 24px rgba(255,216,154,.84),0 2px 16px rgba(6,10,30,.96),0 0 40px rgba(130,174,255,.34);
+}
+#egg-cinema .ec-l2:empty{display:none}
+/* Bottom Dock Bar: Blessing Menu + Letter Envelope */
+#bottom-bar{
+  position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(14px);z-index:6;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  opacity:0;pointer-events:none;
+  transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1);
+  max-width:94vw;flex-wrap:nowrap;
+}
+#bottom-bar.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.dock-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:8px 14px;border-radius:999px;cursor:pointer;
+  background:rgba(10,16,38,.66);border:1px solid rgba(255,236,206,.28);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:#fff6e8;font-family:'LtWenKai',sans-serif;font-size:12.5px;letter-spacing:.05em;
+  white-space:nowrap;transition:background .22s ease,border-color .22s ease,transform .18s ease;
+}
+.dock-pill:hover{background:rgba(20,28,58,.84);border-color:rgba(255,224,174,.52)}
+.dock-pill:active{transform:scale(.96)}
+#letter-dock{
+  position:static!important;transform:none!important;opacity:1!important;pointer-events:auto!important;
+  flex-direction:row!important;width:auto!important;height:auto!important;margin:0!important;
+  padding:8px 14px!important;border-radius:999px!important;white-space:nowrap!important;flex:0 0 auto!important;
+  background:rgba(10,16,38,.66)!important;border:1px solid rgba(255,236,206,.26)!important;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+}
+#letter-dock svg{width:14px!important;height:10px!important;flex:0 0 auto!important;margin:0!important}
+#letter-dock .env-label{font-family:'LtWenKai',sans-serif!important;font-size:12.5px!important;letter-spacing:.05em!important;line-height:1!important;margin:0!important;white-space:nowrap!important}
+#mode-hint{
+  position:fixed;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 52px);
+  transform:translateX(-50%);z-index:5;pointer-events:none;
+  font-family:'LtWenKai',sans-serif;font-size:11.5px;letter-spacing:.1em;
+  color:rgba(244,238,232,.78);text-shadow:0 1px 10px rgba(6,10,28,.92);
+  white-space:nowrap;opacity:0;transition:opacity .7s ease;
+}
+#mode-hint.show{opacity:1}
+/* Luxury Midnight Stationery Blessing Menu (aligned 100% with #letter-card aesthetic!) */
+#slip-dlg{
+  margin:auto;padding:0;border:0;background:transparent;
+  width:min(88vw,356px);max-width:none;color:#f3ece0;overflow:visible;
+}
+#slip-dlg::backdrop{background:rgba(5,9,24,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.slip-wrap{position:relative;width:100%}
+.slip-card{
+  position:relative;display:flex;flex-direction:column;
+  padding:26px 24px 20px;border-radius:14px;
+  border:1px solid rgba(196,172,128,.28);
+  background:radial-gradient(ellipse 80% 44% at 85% 0%,#222340 0%,transparent 65%),#11172b;
+  box-shadow:0 24px 62px rgba(0,0,0,.62);
+}
+.slip-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+  padding-bottom:16px;border-bottom:1px solid rgba(196,172,128,.16);
+}
+.slip-en{font:italic 21px/1 LtCormorant,Georgia,serif;color:#d9c6a4;letter-spacing:.03em}
+.slip-sub{font:400 11.5px/1.2 LtWenKai,sans-serif;letter-spacing:.12em;color:rgba(243,236,224,.50);margin-top:8px}
+.slip-toggle{
+  background:none;border:0;padding:4px 0;cursor:pointer;flex:0 0 auto;
+  color:rgba(217,198,164,.82);font:400 12px/1.2 LtWenKai,sans-serif;letter-spacing:.12em;
+  border-bottom:1px solid rgba(196,172,128,.28);transition:color .22s,border-color .22s;
+}
+.slip-toggle:hover{color:#fff6e6;border-color:rgba(235,210,164,.68)}
+.slip-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  padding:10px 0 8px;
+}
+.slip-item{
+  position:relative;border:0;background:none;padding:16px 4px 15px;
+  text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;
+  border-bottom:1px solid rgba(196,172,128,.09);
+  transition:opacity .22s ease,transform .18s ease;
+}
+.slip-item:nth-last-child(-n+3){border-bottom:0}
+.slip-item:active{transform:scale(.96)}
+.slip-item .si-txt{
+  font:400 15.5px/1.2 LtWenKai,"Kaiti SC","STKaiti",serif;
+  letter-spacing:.16em;padding-left:.16em;white-space:nowrap;
+  transition:color .25s ease,text-shadow .25s ease;
+}
+.slip-item .si-bar{
+  width:18px;height:1px;border-radius:1px;
+  background:rgba(196,172,128,.18);transition:width .25s ease,background .25s ease;
+}
+.slip-item.sealed .si-txt{color:rgba(217,198,164,.36);font-size:15px;letter-spacing:0;padding-left:0}
+.slip-item.sealed:hover .si-txt{color:rgba(235,216,182,.68)}
+.slip-item.peek .si-txt{color:rgba(234,238,248,.76)}
+.slip-item.peek .si-bar{background:rgba(196,210,242,.26)}
+.slip-item.lit .si-txt{color:#fbf2e2;text-shadow:0 0 14px rgba(255,222,166,.36)}
+.slip-item.lit .si-bar{width:24px;background:rgba(232,202,148,.62)}
+.slip-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:14px;border-top:1px solid rgba(196,172,128,.16);
+}
+.slip-foot span{font:400 11.5px/1.3 LtWenKai,sans-serif;letter-spacing:.08em;color:rgba(243,236,224,.50)}
+.slip-fw-link{
+  background:none;border:0;padding:4px 0;cursor:pointer;
+  color:rgba(217,198,164,.82);font:400 12px/1.2 LtWenKai,sans-serif;letter-spacing:.12em;
+  border-bottom:1px solid rgba(196,172,128,.26);transition:color .22s,border-color .22s;
+}
+.slip-fw-link:hover{color:#fff6e6;border-color:rgba(235,210,164,.66)}
+#slip-close{
+  position:absolute;display:grid;place-items:center;
+  left:calc(50% - 23px);top:calc(100% + 14px);width:46px;height:46px;
+  background:none;border:0;border-radius:50%;cursor:pointer;
+}
+#slip-close svg{stroke:#e8dcca;stroke-width:1.1;fill:none;width:32px;height:32px}
+#slip-close:hover svg{stroke:#fff}
+.cat-archive{
+  margin-top:16px;padding-top:14px;border-top:1px solid rgba(191,165,117,.18);
+  display:flex;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.cat-archive a{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'LtWenKai',sans-serif;font-size:12.5px;color:rgba(220,204,174,.80);
+  text-decoration:none;padding:6px 13px;border-radius:999px;
+  border:1px solid rgba(191,165,117,.26);background:rgba(191,165,117,.08);
+}
+/* Fine-tune mobile long-letter typography so zero single-char orphan wraps appear */
+.lt-body.long{font-size:14.4px!important;line-height:1.9!important;letter-spacing:.01em!important}
+.lt-body.long .lt-confess{font-size:17px!important;line-height:1.7!important;letter-spacing:.03em!important;margin-top:20px!important}
+button{margin:0;border:0;padding:0;cursor:pointer;color:inherit}
+[hidden]{display:none!important}
+button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offset:-3px}
+#open{position:absolute;inset:0;background:none;touch-action:manipulation}
+#actions{display:flex;position:absolute;top:max(15px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));gap:9px;animation:appear 1s both}
+#actions button{background:#0a162350;border:1px solid #ffedd830;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;opacity:.72}
+#actions button:hover{opacity:1}
+#actions svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}
+#mute .off,#mute[aria-pressed=true] .on{display:none}
+#mute[aria-pressed=true] .off{display:block}
+#words{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@keyframes appear{from{opacity:0}}
+#open{touch-action:none;cursor:grab}
+#open:active{cursor:grabbing}
+
+/* A keepsake appears from the touched star. Both faces share a single 3D transform. */
+#deck{position:fixed;inset:0;width:100%;height:100%;max-height:none;max-width:none;margin:0;border:0;padding:0;overflow:hidden;background:transparent;color:#f7e2c5;touch-action:manipulation;isolation:isolate}
+#deck::backdrop{background:#010513a8;animation:dusk .38s both}
+#deck[open]{display:grid;place-items:center}
+#deck.leaving::backdrop{animation:dimout .25s both}
+#deck.leaving{animation:dimout .26s both}
+#sheet{width:min(76vw,320px,61vh);width:min(76vw,320px,61dvh);aspect-ratio:4/5;position:relative;perspective:1200px;container-type:inline-size;transform:translateY(-12px)}
+#deck[open] #sheet{animation:arrive .64s cubic-bezier(.18,.82,.2,1) both}
+#deck.leaving #sheet{animation:depart .27s ease-in both}
+#turn{display:block;position:absolute;inset:0;width:100%;height:100%;outline-offset:6px;background:none;border-radius:19px;transform-style:preserve-3d;transition:transform .76s cubic-bezier(.24,.73,.27,1);touch-action:manipulation}
+#turn.turned{transform:rotateY(-180deg)}
+#turn>span{overflow:hidden;display:block;position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transform:rotateY(0deg) translateZ(.55px);border:1px solid #f5d4a780;
+  box-shadow:0 18px 62px #0007,inset 0 0 33px #c79bea0c,inset 0 0 2px #ffedc886;
+  background:radial-gradient(ellipse 90% 65% at 51% 35%,var(--haze),transparent 80%),radial-gradient(at 5% 90%,#37283f88,transparent 54%),linear-gradient(153deg,#121b32 5%,#10132a 45%,#080f22 95%)}
+#turn>span.back{transform:rotateY(180deg) translateZ(.55px);background:radial-gradient(at 65% 36%,var(--haze),transparent 76%),linear-gradient(141deg,#192640,#11152e 60%,#1b1628)}
+#turn>span::before{content:"";position:absolute;inset:7px;border:1px solid #eac78a33;border-radius:12px}
+#turn>span::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(122deg,transparent 19%,#fae1bf11 36%,transparent 50%) 100% center/330% 100%;transition:background-position .91s}
+#turn.turned>span::after{background-position:0% center}
+#deck svg{display:block;pointer-events:none}
+#turn .frame{position:absolute;inset:0;width:100%;height:100%}
+#turn .art{display:block;position:absolute;top:10%;left:6%;width:88%;aspect-ratio:264/200}
+#turn .art svg{width:100%}
+#turn .count{font:italic 15px Georgia,serif;font-size:5.1cqw;letter-spacing:.11em;color:#e9ce9e;position:absolute;top:6%;left:0;width:100%;line-height:1}
+#turn .verse{font:normal 26px/1.3 Hand,WinterZH,serif;font-size:9.65cqw;letter-spacing:.038em;color:#f3e2c9;position:absolute;top:69.6%;transform:translateY(-50%);width:100%;left:0;padding:0 6%;white-space:pre-line;text-shadow:0 2px 9px #0c1028}
+#turn .verse.long{font-size:8.35cqw;line-height:1.33;top:70.2%}
+#turn .back .art{top:8.8%;left:17%;width:66%}
+#turn .songmeta{position:absolute;left:0;top:52.2%;width:100%;padding:0 8%;font:normal 15px/1.3 Hand,WinterZH,serif;font-size:5.4cqw;letter-spacing:.09em;color:#e3caa3cc}
+#turn .note{font:normal 24px/1.38 Hand,WinterZH,serif;font-size:8.4cqw;letter-spacing:.04em;color:#f7e8d0;position:absolute;top:68.6%;transform:translateY(-50%);width:100%;left:0;padding:0 9%;white-space:pre-line;text-shadow:0 2px 10px #0c1028}
+#turn .note.long{font-size:7.45cqw;line-height:1.34;top:68.4%}
+#turn .tip{display:flex;align-items:center;justify-content:center;gap:.62em;position:absolute;bottom:8%;width:100%;left:0;color:#dfc9accc;font:normal 12px/1.15 "Microsoft YaHei",sans-serif;font-size:clamp(11px,4cqw,13px);letter-spacing:.17em}
+#turn .tip svg{width:1.32em;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+#deck .mars .tip,#deck .mars .count{display:none}
+#deck .mars .art{top:12%;width:93%;left:3.5%}
+#deck .mars .verse{top:76%;font-size:10.25cqw}
+#fold{position:absolute;display:grid;place-items:center;left:calc(50% - 23px);top:calc(100% + 10px);width:46px;height:46px;background:none;border-radius:50%}
+#fold svg{stroke:#e8dcca;stroke-width:1.1;fill:none;width:32px;height:32px}
+#fold:hover svg,#fold:focus-visible svg{stroke:#fff}
+#turn .beacon{animation:pulseStar 3.6s ease-in-out infinite alternate}
+#turn .spindle{transform-origin:132px 103px;animation:playDisc 21s linear infinite;animation-play-state:paused}
+#turn.turned .spindle{animation-play-state:running}
+@keyframes pulseStar{0%{opacity:.48}100%{opacity:1}}
+@keyframes playDisc{to{transform:rotate(360deg)}}
+@keyframes arrive{from{transform:translate(var(--dx),var(--dy)) scale(.095) rotate(-9deg);opacity:0}to{transform:translateY(-12px);opacity:1}}
+@keyframes depart{from{transform:translateY(-12px)}to{transform:translate(var(--dx),var(--dy)) scale(.12) rotate(4deg);opacity:.08}}
+@keyframes dusk{from{opacity:0}to{opacity:1}}
+@keyframes dimout{to{opacity:0}}
+@media(max-height:420px){#sheet{width:min(74vw,54vh)}#fold{top:calc(100% + 1px)}}
+@media(prefers-reduced-motion:reduce){#deck *,#deck[open] #sheet,#deck[open]::backdrop{animation:none!important;transition:none!important}}
+#turn{text-align:center;overflow:visible}#turn:focus:not(:focus-visible){outline:none}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#030c18;color:rgba(246,228,196,.62);font:13px/1.4 WinterZH,system-ui,sans-serif;letter-spacing:.18em;z-index:20}#loading .ld-dot{width:8px;height:8px;border-radius:50%;background:#ffe6b8;box-shadow:0 0 18px 4px rgba(255,222,164,.55);animation:ldp 1.6s ease-in-out infinite}@keyframes ldp{0%,100%{opacity:.32;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
+
+#letter-dock{position:fixed;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));transform:translateX(-50%) translateY(8px);z-index:6;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:104px;min-height:48px;padding:6px 16px;
+  background:none;border:0;color:#d8c49e;
+  opacity:0;pointer-events:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+#letter-dock.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#letter-dock:active{transform:translateX(-50%) scale(.95)}
+#letter-dock svg{width:25px;height:18px;flex:none;overflow:visible;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55));transition:transform .3s ease}
+#letter-dock:hover svg{transform:translateY(-1px)}
+#letter-dock .env-label{font:400 11.5px/1 LtSerif,"Songti SC","STSong",serif;letter-spacing:.24em;padding-left:.24em;color:rgba(243,236,224,.78);
+  text-shadow:0 2px 10px rgba(3,8,20,.88);transition:color .25s ease}
+#letter-dock:hover .env-label{color:#fff6e6}
+#letter-dock.read .env-seal{opacity:.68}
+
+#letter-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;overflow:hidden;
+  background:transparent;color:#f3ece0;touch-action:manipulation;isolation:isolate}
+#letter-dialog::backdrop{background:rgba(2,5,15,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:dusk .34s both}
+#letter-dialog[open]{display:grid;place-items:center}
+#letter-dialog.leaving::backdrop{animation:dimout .24s both}
+#letter-dialog.leaving{animation:dimout .24s both}
+#letter-wrap{width:min(82vw,336px);position:relative;transform:translate(-10px,-10px)}
+#letter-dialog[open] #letter-wrap{animation:letterIn .46s cubic-bezier(.18,.82,.2,1) both}
+#letter-dialog.leaving #letter-wrap{animation:letterOut .22s ease-in both}
+@keyframes letterIn{from{opacity:0;transform:translate(-10px,22px) scale(.96)}to{opacity:1;transform:translate(-10px,-10px) scale(1)}}
+@keyframes letterOut{from{opacity:1;transform:translate(-10px,-10px) scale(1)}to{opacity:0;transform:translate(-10px,14px) scale(.97)}}
+
+#side-mark{position:absolute;right:-26px;top:66px;width:27px;padding:12px 0;border-radius:0 7px 7px 0;z-index:2;
+  background:#19223a;border:1px solid rgba(196,172,128,.44);border-left:0;color:#dfd0b2;
+  box-shadow:6px 6px 18px rgba(0,0,0,.44);
+  writing-mode:vertical-rl;text-orientation:upright;font:400 11px/1 LtSerif,"Songti SC",serif;letter-spacing:.24em;
+  display:flex;align-items:center;justify-content:center;gap:5px;transition:transform .24s ease,background .24s ease,color .24s ease,border-color .24s ease}
+#side-mark .mark-dot{font-size:9px;color:#f3d59c;text-shadow:0 0 8px rgba(243,213,156,.65);transition:opacity .3s ease}
+#side-mark.all-acc .mark-dot{opacity:.35;text-shadow:none}
+#side-mark:hover{transform:translateX(2px);color:#fff4dc}
+#side-mark.active{background:#243050;color:#fff6e6;border-color:rgba(226,200,150,.72)}
+
+#letter-card{position:relative;max-height:min(80dvh,620px);display:flex;flex-direction:column;overflow:hidden;padding:24px 23px 18px;border-radius:14px;
+  border:1px solid rgba(196,172,128,.28);
+  background:radial-gradient(ellipse 80% 44% at 85% 0%,#222340 0%,transparent 65%),#11172b;
+  box-shadow:0 24px 62px rgba(0,0,0,.64);text-align:left;touch-action:pan-y}
+#letter-stage{display:flex;flex-direction:column;min-height:0;flex:1;transition:opacity .24s ease,transform .24s ease}
+.lt-scroll{overflow-y:auto;scrollbar-width:none;min-height:0;flex:1}
+.lt-scroll::-webkit-scrollbar{display:none}
+#letter-stage.turn-out{opacity:0;transform:translateX(-10px)}
+#letter-stage.turn-out-r{opacity:0;transform:translateX(10px)}
+
+.lt-en{font:italic 21px/1 LtCormorant,Georgia,serif;color:#d9c6a4;letter-spacing:.03em}
+.lt-date{font:400 12px/1 LtWenKai,LtSerif,serif;letter-spacing:.14em;color:rgba(243,236,224,.5);margin-top:8px}
+.lt-body{margin-top:30px;min-height:186px;font:400 18.5px/1.92 LtWenKai,"Kaiti SC","STKaiti",serif;letter-spacing:.04em;color:#f3ece0}
+.lt-body.long{margin-top:18px;min-height:0;font-size:15.2px;line-height:1.86;letter-spacing:.02em}
+.lt-body p{margin:0}
+.lt-body p+p{margin-top:14px}
+.lt-confess{margin-top:26px!important;font:400 20px/1.76 LtWenKai,"Kaiti SC","STKaiti",serif;letter-spacing:.06em;color:#faf3e6}
+.lt-closing{margin-top:16px!important;color:#faf3e6}
+
+.lt-attach{margin-top:26px;position:relative;display:block;width:100%;text-align:left;padding:18px 18px 16px;border-radius:8px;
+  background:#1b233a;border:0;border-left:2px solid rgba(196,172,128,.62);color:#f3ece0;
+  box-shadow:0 10px 24px rgba(0,0,0,.38);overflow:hidden;transition:background .28s ease,border-color .28s ease,transform .2s ease}
+.lt-attach:active{transform:scale(.99)}
+.lt-attach.acc,.lt-attach.done{background:#222c47;border-left-color:#e5cda0}
+.p-kicker{font:400 11px/1 LtSerif,"Songti SC",serif;letter-spacing:.2em;color:rgba(205,180,136,.84)}
+.p-title{margin-top:8px;font:600 21px/1.35 LtSerif,"Songti SC",serif;letter-spacing:.08em;color:#f8f2e6}
+.p-sub{margin-top:7px;font:400 13.8px/1.6 LtWenKai,"Kaiti SC",serif;letter-spacing:.01em;color:rgba(243,236,224,.78)}
+.p-foot{margin-top:12px;display:flex;align-items:center;justify-content:space-between;font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.16em;color:rgba(205,180,136,.85)}
+.corner-star{font-size:13px;opacity:.34;color:#f2d8a8;transition:opacity .3s ease,text-shadow .3s ease}
+.lt-attach.acc .corner-star,.lt-attach.done .corner-star{opacity:1;text-shadow:0 0 10px rgba(242,216,168,.55)}
+
+.vc-postmark{position:absolute;top:12px;right:14px;width:52px;height:52px;border-radius:50%;transform:rotate(13deg);pointer-events:none;
+  border:1px solid rgba(229,205,160,.62);color:rgba(245,226,188,.86);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.vc-postmark b{font:400 10px/1 LtSerif,serif;letter-spacing:.1em}
+.vc-postmark i{font:400 8.5px/1 Georgia,serif;letter-spacing:.05em;opacity:.85}
+
+.book-nav{flex:none;margin-top:18px;padding-top:13px;border-top:1px solid rgba(196,172,128,.16);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.12em}
+.nav-btn{background:none;color:rgba(243,236,224,.72);padding:4px 2px;font:inherit;letter-spacing:.12em;transition:color .2s}
+.nav-btn:hover{color:#fff}
+.nav-btn.off{visibility:hidden;pointer-events:none}
+.nav-date{background:none;color:rgba(243,236,224,.64);padding:4px 6px;font:inherit;letter-spacing:.14em;transition:color .2s}
+.nav-date:hover{color:#fff6e6}
+
+.pbook-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.pbook-title{font:400 13px/1 LtSerif,"Songti SC",serif;letter-spacing:.2em;color:rgba(243,236,224,.68)}
+.pbook-back{background:none;color:rgba(205,180,136,.84);font:400 12px/1 LtSerif,"Songti SC",serif;letter-spacing:.12em;padding:4px 0}
+.pbook-back:hover{color:#fff6e6}
+.pbook-stage{min-height:220px;display:flex;flex-direction:column;justify-content:center}
+.pbook-stage .lt-attach{margin-top:0;padding:22px 22px 18px}
+.pbook-stage .p-title{font-size:23px}
+.pbook-note{margin-top:18px;text-align:center;font:400 12px/1.6 LtWenKai,serif;letter-spacing:.12em;color:rgba(243,236,224,.42)}
+
+.dir-list{display:flex;flex-direction:column;gap:4px;margin-top:6px;min-height:210px}
+.dir-year{font:400 11px/1 Georgia,serif;letter-spacing:.2em;color:rgba(205,180,136,.62);margin:10px 0 4px}
+.dir-item{background:none;text-align:left;color:#f3ece0;padding:10px 0;border-bottom:1px solid rgba(196,172,128,.14);
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dir-item span{font:400 15px/1.4 LtWenKai,serif;letter-spacing:.04em;opacity:.92}
+.dir-item small{font:400 11.5px/1 LtSerif,serif;letter-spacing:.1em;opacity:.54;flex:none}
+.dir-item.cur span{color:#fff4dc}
+
+#echo-mark{position:absolute;right:-26px;top:164px;width:27px;padding:12px 0;border-radius:0 7px 7px 0;z-index:2;
+  background:#19223a;border:1px solid rgba(196,172,128,.44);border-left:0;color:#dfd0b2;
+  box-shadow:6px 6px 18px rgba(0,0,0,.44);
+  writing-mode:vertical-rl;text-orientation:upright;font:400 11px/1 LtSerif,"Songti SC",serif;letter-spacing:.24em;
+  display:flex;align-items:center;justify-content:center;gap:5px;transition:transform .24s ease,background .24s ease,color .24s ease,border-color .24s ease}
+#echo-mark:hover{transform:translateX(2px);color:#fff4dc}
+#echo-mark.active{background:#243050;color:#fff6e6;border-color:rgba(226,200,150,.72)}
+#echo-mark .echo-dot{width:5px;height:5px;border-radius:50%;background:#f3d59c;box-shadow:0 0 8px rgba(243,213,156,.75);display:none}
+#echo-mark.has-notes .echo-dot{display:block}
+
+.echo-entry-row{flex:none;margin-top:14px;display:flex;justify-content:flex-end}
+.echo-entry-btn{background:none;padding:4px 0;color:rgba(217,198,164,.78);font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.14em;
+  border-bottom:1px solid rgba(196,172,128,.24);transition:color .22s,border-color .22s}
+.echo-entry-btn:hover{color:#fff6e6;border-color:rgba(235,210,164,.62)}
+
+.echo-head-actions{display:flex;align-items:center;gap:12px}
+.echo-refresh{background:none;color:rgba(205,180,136,.72);font-size:13px;padding:3px 4px;transition:color .2s,transform .3s}
+.echo-refresh:hover{color:#fff6e6}
+.echo-refresh.spin{animation:echoSpin .7s linear infinite}
+@keyframes echoSpin{to{transform:rotate(360deg)}}
+
+.echo-list{flex:1;min-height:175px;max-height:310px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:12px;padding:4px 0 8px}
+.echo-list::-webkit-scrollbar{display:none}
+.echo-empty{margin:auto;text-align:center;font:300 13px/1.8 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;letter-spacing:.1em;color:rgba(243,236,224,.44);padding:34px 8px}
+.echo-item{padding:11px 13px 10px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid rgba(196,172,128,.16)}
+.echo-item.is-me{background:rgba(217,188,136,.075);border-color:rgba(217,188,136,.26)}
+.echo-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font:300 11px/1 "PingFang SC","Microsoft YaHei",sans-serif;color:rgba(235,222,200,.52)}
+.echo-author{color:#e6cfa5;letter-spacing:.12em}
+.echo-item.is-her .echo-author{color:#c9d6f4}
+.echo-del{background:none;color:rgba(243,190,175,.65);font-size:11px;padding:1px 4px;letter-spacing:.06em}
+.echo-del:hover{color:#ffd2c4}
+.echo-text{font:300 14px/1.68 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#f3ece0;white-space:pre-wrap;word-break:break-word;user-select:text;-webkit-user-select:text}
+
+.echo-form{flex:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(196,172,128,.16);display:flex;flex-direction:column;gap:8px}
+.echo-input{width:100%;min-height:60px;max-height:110px;resize:none;padding:10px 12px;border-radius:10px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(196,172,128,.24);color:#f3ece0;
+  font:300 14px/1.55 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;outline:none;user-select:text;-webkit-user-select:text}
+.echo-input:focus{border-color:rgba(226,200,150,.56);background:rgba(255,255,255,.055)}
+.echo-input::placeholder{color:rgba(243,236,224,.36)}
+.echo-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.echo-who{display:flex;align-items:center;gap:6px;font:300 11.5px/1 "PingFang SC","Microsoft YaHei",sans-serif;color:rgba(243,236,224,.56)}
+.echo-role-group{display:inline-flex;align-items:center;padding:2px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(196,172,128,.22)}
+.echo-role-opt{background:none;border:0;border-radius:999px;padding:4px 11px;color:rgba(243,236,224,.56);font:400 11.5px/1.1 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.08em;transition:all .22s ease}
+.echo-role-opt.active{background:rgba(217,188,136,.2);color:#fff4dc;box-shadow:inset 0 0 0 1px rgba(226,200,150,.36)}
+.echo-role-opt.opt-her.active{background:rgba(162,188,238,.2);color:#eef4ff;box-shadow:inset 0 0 0 1px rgba(186,206,246,.38)}
+.echo-send{padding:6px 16px;border-radius:999px;background:rgba(217,188,136,.16);border:1px solid rgba(226,200,150,.48);color:#fff4dc;
+  font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.18em;transition:all .22s}
+.echo-send:hover{background:rgba(217,188,136,.26);border-color:rgba(240,216,170,.76)}
+.echo-send:disabled{opacity:.42;cursor:default}
+.echo-status{font:300 11px/1.3 "PingFang SC","Microsoft YaHei",sans-serif;color:rgba(235,204,160,.72);min-height:14px}
+
+#letter-close{position:absolute;display:grid;place-items:center;left:calc(50% - 23px);top:calc(100% + 12px);width:46px;height:46px;background:none;border-radius:50%}
+#letter-close svg{stroke:#e8dcca;stroke-width:1.1;fill:none;width:32px;height:32px}
+#letter-close:hover svg,#letter-close:focus-visible svg{stroke:#fff}
+@media(max-height:680px){#letter-card{padding:22px 22px 20px}.lt-body{margin-top:22px;font-size:17px;line-height:1.78}.lt-confess{font-size:18.5px;margin-top:16px!important}.lt-attach{margin-top:20px;padding:15px 18px 14px}}
+</style>
+</head>
+<body>
+<main>
+<div id="bg-stage" aria-hidden="true">
+  <div id="bg-lakeside" class="bg-photo"></div>
+</div>
+<div id="bg-veil" aria-hidden="true"></div>
+<div id="bg-vignette" aria-hidden="true"></div>
+<div id="fw-video-wrap" aria-hidden="true">
+  <video id="fw-vid" src="assets/fw-open.mp4" muted playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto"></video>
+</div>
+<div id="blessing-cinema" aria-live="polite">
+  <span class="bc-rule"></span>
+  <span class="bc-chars"></span>
+  <span class="bc-rule"></span>
+  <span class="bc-meta"></span>
+</div>
+<div id="egg-cinema" aria-live="polite">
+  <span class="ec-line-rule"></span>
+  <div class="ec-lines">
+    <span class="ec-l0"></span>
+    <span class="ec-l1"></span>
+    <span class="ec-l2"></span>
+  </div>
+  <span class="ec-line-rule"></span>
+</div>
+<div id="mode-hint"></div>
+<canvas id="sky" role="img" aria-label="新海诚微月光星夜雪湖"></canvas>
+<canvas id="c" tabindex="-1" aria-label="2027 新年雪夜烟花"></canvas>
+<button id="open" aria-label="zzn，下次一起看烟花吧"><div class="op-cover"><span class="op-rule"></span><span class="op-line">zzn，下次一起看烟花吧</span><span class="op-rule"></span></div></button>
+<div id="actions" hidden>
+<button type="button" id="fw-show" aria-label="放一场真实新年烟花" title="放一场真实新年烟花"><svg viewBox="0 0 24 24"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button>
+<button id="replay" aria-label="重新播放" title="重新播放"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.3 9.5A8.4 8.4 0 1 1 4 15"/></svg></button>
+<button id="mute" aria-label="音乐和音效开关" title="音乐和音效开关" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+</div>
+<div id="words" role="status" aria-live="polite"></div>
+<div id="bottom-bar"><button type="button" id="slip-dock" class="dock-pill">✦ 祝福</button><button type="button" id="letter-dock" aria-label="打开给你的信"><svg viewBox="0 0 24 17" aria-hidden="true"><rect x="1" y="1" width="22" height="15" rx="2" fill="none" stroke="#c4ac80" stroke-width="1.15"/><path d="M1.5 2 12 9.5 22.5 2" fill="none" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path class="env-seal" d="M12 6.5 13 8.8 15.3 9.8 13 10.8 12 13.1 11 10.8 8.7 9.8 11 8.8Z" fill="#efd8ac"/></svg><span class="env-label">给你的信</span></button></div>
+<audio id="song" loop preload="none" playsinline webkit-playsinline src="../christmas/assets/bgm.mp3"></audio>
+</main>
+<div id="loading" aria-label="载入中"><span class="ld-dot"></span><span>星河载入中…</span></div>
+<dialog id="deck" aria-label="星光卡片">
+  <div id="sheet">
+    <button type="button" id="turn" autofocus>
+      <span class="front"><span class="count"></span><span id="illustration" class="art"></span><span class="verse"></span><span class="tip">轻触翻面</span></span>
+      <span class="back" aria-hidden="true"><span class="count"></span><span id="record" class="art"></span><span class="songmeta"></span><span class="note"></span><span class="tip">翻回歌词</span></span>
+    </button>
+    <button type="button" id="fold" aria-label="收起卡片"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" stroke-opacity=".45"/><path d="M11 11l10 10m0-10L11 21"/></svg></button>
+  </div>
+</dialog>
+<dialog id="slip-dlg" aria-label="新年祝福">
+  <div class="slip-wrap">
+    <div class="slip-card">
+      <div class="slip-head">
+        <div>
+          <div class="slip-en">Twelve Wishes</div>
+          <div class="slip-sub" id="slip-sub">新年祝福 · 轻点放一朵烟花</div>
+        </div>
+        <button type="button" class="slip-toggle" id="slip-toggle-btn">全部翻开</button>
+      </div>
+      <div class="slip-grid" id="slip-grid"></div>
+      <div class="slip-foot">
+        <span>愿星夜微光，岁岁陪你</span>
+        <button type="button" class="slip-fw-link" id="slip-fw-btn">重温烟花 ✦</button>
+      </div>
+    </div>
+    <button type="button" id="slip-close" aria-label="收起祝福">
+      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" stroke-opacity=".45"/><path d="M11 11l10 10m0-10L11 21"/></svg>
+    </button>
+  </div>
+</dialog>
+<dialog id="letter-dialog" aria-label="给你的信">
+  <div id="letter-wrap">
+    <button type="button" id="side-mark" aria-label="打开约定簿"><span class="mark-dot" aria-hidden="true">✦</span>约定簿</button>
+    <button type="button" id="echo-mark" aria-label="打开星夜回音留言板"><span class="echo-dot" aria-hidden="true"></span>回音</button>
+    <div id="letter-card"><div id="letter-stage"></div></div>
+    <button type="button" id="letter-close" aria-label="收起信件"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" stroke-opacity=".45"/><path d="M11 11l10 10m0-10L11 21"/></svg></button>
+  </div>
+</dialog>
+<script src="../shared/content.js"></script>
+<script>
+(()=>{
+'use strict'
+const $=q=>document.getElementById(q),cv=$('c'),sky=$('sky'),c=cv.getContext('2d'),song=$('song')
+const {sin,cos,sqrt,exp,hypot,PI,min,max,abs,floor,pow}=Math,T=2*PI
+const clamp=(x,l=0,h=1)=>min(h,max(l,x)), mix=(a,b,k)=>a+(b-a)*k
+function smooth(a,b,x){let t=clamp((x-a)/(b-a));return t*t*(3-2*t)}
+const bell=(x,center,w)=>exp(-(((x-center)/w)**2))
+function rng(seed){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)}
+const rand=rng(2512),zh='WinterZH,"STKaiti","KaiTi",serif',en='WinterEN,cursive'
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const ending='那就好好想我吧。'
+const wishes=['要一直开心呀。','开开心心','身体健康','平平安安','万事顺利','少熬点夜','记得好好吃饭']
+let name,call,title
+function meta(){
+  const q=new URLSearchParams((location.hash||location.search).slice(1))
+  let pair=['','']
+  try{
+    const raw=q.get('v')||(q.has('to')?'':'6YOR55-l5oGpfOmDkeWwj-WnkA')
+    if(raw){const b=raw.replace(/-/g,'+').replace(/_/g,'/')
+      pair=new TextDecoder().decode(Uint8Array.from(atob(b),ch=>ch.charCodeAt(0))).split('|')}
+    else if(q.has('to'))pair=[q.get('to'),q.get('call')||'']
+  }catch{}
+  ;[name,call]=[0,1].map(i=>[...(pair[i]||'').trim()].slice(0,16).join(''))
+  window.zznRecipientName=name;title='新年快乐'+(name?'，'+name:'')
+}
+meta();addEventListener('hashchange',meta)
+document.fonts.load('26px WinterZH',title+ending).catch(()=>{})
+document.fonts.load('36px WinterZH','新年快乐岁岁平安万事胜意喜乐常伴').catch(()=>{});document.fonts.load('16px LtWenKai','祝福全部翻开全部收起新年信').catch(()=>{})
+document.fonts.load('30px WinterEN','Happy New Year 2027').catch(()=>{})
+let W,H,S,D,ox,oy,worldL,worldR,worldT,worldB
+function stops(g,cols){cols.forEach((k,i)=>Array.isArray(k)?g.addColorStop(...k):g.addColorStop(i/(cols.length-1),k));return g}
+function grad(g,x,y,u,v,...colors){return stops(g.createLinearGradient(x,y,u,v),colors)}
+function ellipse(g,x,y,w,h,fill,a=1){
+  g.globalAlpha=a;g.fillStyle=fill;g.beginPath();g.ellipse(x,y,w,h,0,0,T);g.fill()
+}
+function aura(g,x,y,w,h,color,a=1){
+  if(a<=.001||w<=0||h<=0)return
+  g.save();g.translate(x,y);g.scale(w,h)
+  const k=stops(g.createRadialGradient(0,0,0,0,0,1),[color,[.27,color+'93'],[.61,color+'39'],color+'00'])
+  ellipse(g,0,0,1,1,k,a);g.restore()
+}
+function paint(g,path,fill,stroke=null,width=1,a=1){
+  const p=typeof path==='string'?new Path2D(path):path
+  g.globalAlpha=a
+  if(fill){g.fillStyle=fill;g.fill(p)}
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke(p)}
+}
+function make(w,h,scale,fn){
+  const a=document.createElement('canvas');a.width=Math.round(w*scale);a.height=Math.round(h*scale)
+  const g=a.getContext('2d');g.scale(scale,scale);fn(g);return a
+}
+function sparkle(g,x,y,r,col='#fff6cf',alpha=1,rot=0,spikes=4){
+  if(r<=.04||alpha<=.01)return
+  const p=new Path2D()
+  for(let i=0;i<spikes*2;i++){
+    let ang=i*PI/spikes+rot,m=r*(i%2?.14:spikes===8&&i%4?.52:1)
+    p.lineTo(x+sin(ang)*m,y-cos(ang)*m*1.24)
+  }
+  p.closePath();paint(g,p,col,null,0,alpha)
+}
+const dots=['#ffbfcd','#f6dae6','#fff9f0','#9ccfff','#dbb4ff'].map(col=>make(48,48,1,g=>{
+  aura(g,24,24,24,24,col,.35);aura(g,24,24,9,9,col,.96)
+  ellipse(g,24,24,3.2,3.2,col);ellipse(g,24,24,1.8,1.8,'#fffdeb')
+}))
+function star(x,y,r,k=1,col=1,a=0){
+  if(k<=.01||r<.01)return
+  c.globalAlpha=min(k,1);c.drawImage(dots[col],x-r*1.75,y-r*1.75,r*3.5,r*3.5)
+  sparkle(c,x,y,r,'#fff9dc',k,a,8)
+}
+let style=0,browsing=true,now=0,t=-1,elapsed=0,last=0,start=0,angle=0,spin=0,pressed=null,started=false
+const OPEN_SLOW=1.45,OPEN_END=6.4
+let goTime=3.4,free=false,hit=null,fire=-30,finalAt=Infinity,seen=new Set(),hintAt=-1
+const status=$('words'),startButton=$('open')
+let scene=2,impact=1,az=0,alt=0,aim=0,tilt=0,drifter=null,ignoreOpen=0,travel=0
+let drawn=-1,coarse=false
+const shots=['assets/scene-lakeside.webp']
+const glassArt=shots.map(src=>{let im=new Image();im.src=src;return im})
+// The observer is inside a dusty arm. A sphere of distant stars, no central sprite.
+const disks=(()=>{
+  const r=rng(812926),dust=[],stars=[],field=[]
+  const pearl=[1,.87,.73],blue=[.48,.68,1],ice=[.76,.86,1],rose=[1,.53,.46]
+  const gauss=()=>sqrt(-2*Math.log(max(1e-7,r())))*cos(T*r())
+  for(let i=0;i<770;i++){
+    const a=r()*T,R=13+r()*46,h=.085*gauss()+.05*sin(a*5),t=r()
+    let x=cos(a)*R,z=sin(a)*R,y=h*R
+    let color=t>.94?rose:t>.8?pearl:blue
+    dust.push(x,y,z,R*(.052+r()*.19),...color,.093*r())
+    for(let j=0;j<17;j++){
+      const u=.045*r()*R,light=r()**9
+      stars.push(x+gauss()*u,y+gauss()*u,z+gauss()*u,R*(.00118+.0026*light),
+        ...(j%5?color:ice),.48+.48*light+.23*r())
+    }
+  }
+  for(let i=0;i<5300;i++){
+    const a=r()*T,R=13+50*r(),z=r()*2-1,d=sqrt(1-z*z)*R
+    field.push(d*cos(a),R*z,d*sin(a),(.0005+.0019*r()**9)*R,...[ice,blue,pearl,ice][i%4],.14+.8*r()**4)
+  }
+  return [dust,stars,[],field].map(a=>new Float32Array(a))
+})()
+let lastPose,driftClock=0
+function orbitState(time,opening){
+  const u=max(0,opening),phase=smooth(.34,1.72,u),rush=smooth(.30,1.88,u)
+  const settle=smooth(1.66,5.18,u)
+  const cam=8.35-6.75*(rush-settle)
+  const roll=(scene===0?.42:-.63)+.12*sin(az)+phase*.64-.63*settle
+  const pitch=(scene===0?.064:-.073)+alt+.35*phase*(1-settle)
+  const yaw=az+1.42*phase+[.02,.0,-1.11][scene]
+  return {cam,roll,pitch,yaw,phase,off:0,tx:0,ty:0,settle}
+}
+// World coordinates for the common particle projection and radiative transfer.
+const geo=`
+uniform vec4 cam;      // yaw, pitch, roll, distance
+uniform vec4 proj;     // aspect ratio, tangent scale, off-axis vertical shift, preset
+uniform vec2 track;
+mat2 spin(float a){float x=cos(a), y=sin(a);return mat2(x,y,-y,x);}
+vec3 toEye(vec3 p){
+  p.xz=spin(cam.x)*p.xz;
+  p.yz=spin(cam.y)*p.yz;
+  p.xy=spin(cam.z)*p.xy;
+  return p;
+}
+vec3 toWorld(vec3 p){
+  p.xy=spin(-cam.z)*p.xy;
+  p.yz=spin(-cam.y)*p.yz;
+  p.xz=spin(-cam.x)*p.xz;
+  return p;
+}
+vec2 extent(vec3 o,vec3 dir){
+  const vec3 bound=vec3(5.6,1.2,5.6);
+  vec3 inv=1./mix(dir,vec3(.00001),lessThan(abs(dir),vec3(.00001)));
+  vec3 a=(-bound-o)*inv, b=(bound-o)*inv;
+  vec3 l=min(a,b), h=max(a,b);
+  float entry=max(.035,max(max(l.x,l.y),l.z));
+  return vec2(entry,max(0.,min(min(h.x,h.y),h.z)-entry));
+}
+`
+const fullVS=`#version 300 es
+in vec2 loc;out vec2 uv;
+void main(){gl_Position=vec4(loc,0.,1.);uv=.5+.5*loc;}`
+const marchFS=`#version 300 es
+precision highp float;
+precision highp sampler3D;
+in vec2 uv;
+layout(location=0) out vec4 light;
+layout(location=1) out vec4 opacity;
+uniform sampler3D nebula,grain;
+uniform int taps;
+${geo}
+void main(){
+  vec2 xy=(uv-.5-vec2(0.,proj.z))*vec2(proj.x,1.);
+  vec3 o=vec3(-.58,.026,1.9)+toWorld(vec3(track,cam.w))*.044, dir=toWorld(vec3(xy/proj.y,-1.));
+  vec2 box=extent(o,dir);
+  light=vec4(0.,0.,0.,1.);opacity=vec4(1.);
+  if(box.y<.001||false)return;
+  bool cloud=proj.w>1.5;
+  float jitter=fract(sin(dot(gl_FragCoord.xy,vec2(53.183,73.19)))*2387.247);
+  int n=min(taps,max(2,int(box.y*2.8+.5)));
+  vec3 dp=dir*(box.y/(4.*float(n)));
+  float ds=length(dp);
+  vec3 p=o+dir*box.x+dp*(.415+.17*jitter);
+  vec3 radiance=vec3(0.);
+  float trans=1.;vec4 samples=vec4(1.);
+  // Four depth checkpoints let stars in front of a lane stay visible.
+  for(int j=0;j<4;++j){
+    for(int i=0;i<16;i++){
+      if(i>=n)break;
+      vec3 v=p.xzy;v.z*=1.62;
+      p+=dp;
+      vec3 raw=textureLod(nebula,v/vec3(11.2,11.2,2.4)+.5,0.).rgb;
+      if(max(raw.x,max(raw.y,raw.z))<.034)continue;
+      vec3 gas=3.4*raw*raw*smoothstep(.31,1.46,length(p-o));
+      float f=textureLod(grain,v*1.93,0.).r-.5;
+      if(taps>5)f+=.46*(textureLod(grain,v*5.41+.142,0.).r-.5);
+      float d=gas.g*max(.04,1.+3.32*f);
+      float tau=(d*1.97+gas.r*.22)*ds;
+      float young=smoothstep(.32,1.94,length(v.xy));
+      vec3 tint=mix(vec3(1.,.68,.39),cloud?vec3(.24,.49,1.):vec3(.41,.68,1.),young);
+      vec3 L=gas.r*tint*(cloud?1.18:1.02)*max(.08,1.+3.15*f);
+      L+=gas.b*(cloud?vec3(1.27,.27,.68):vec3(.51,.29,.25))*(1.0-.77*f);
+      float tr=exp(-tau);
+      radiance+=L*(ds*trans*(.5+.5*tr));
+      trans*=tr;
+    }
+    samples[j]=trans;
+  }
+  opacity=samples;
+  light=vec4(1.-exp(-radiance),trans);
+}`
+const starVS=`#version 300 es
+precision highp float;
+in vec4 seed;in vec4 tint;
+out vec4 glow;
+uniform highp sampler2D depthSlices;
+uniform vec2 view;
+uniform highp int layer;
+${geo}
+void main(){
+  vec3 p=toEye(seed.xyz);
+  float z=cam.w-p.z, d=max(.30,z);
+  vec2 q=(p.xy-track)/d;
+  vec2 st=vec2(.5,.5+proj.z)+q*proj.y/vec2(proj.x,1.);
+  gl_Position=vec4(st*2.-1.,0.,1.);
+  if(z<.31||any(greaterThan(abs(st-.5),vec2(.535)))){
+    gl_Position.x=3.;gl_PointSize=1.;glow=vec4(0.);return;
+  }
+  float op=smoothstep(.31,1.28,z);
+  if(proj.w!=1.){
+    vec3 o=vec3(-.58,.026,1.9)+toWorld(vec3(track,cam.w))*.044;
+    vec2 span=extent(o,toWorld(vec3(q,-1.)));
+    float h=clamp((z*.044-span.x)/max(.00001,span.y),0.,1.)*4.;
+    vec4 tr=textureLod(depthSlices,st,0.);
+    vec4 cuts=vec4(1.,tr.xyz)-tr;
+    op*=clamp(1.-dot(cuts,clamp(vec4(h)-vec4(0,1,2,3),0.,1.)),.008,1.);
+  }
+  float s=seed.w*proj.y*view.x/d;
+  if(layer==1||layer==3){
+    float halo=layer==3?4.4:2.05;
+    gl_PointSize=clamp(s*halo,1.18,layer==3?31.:12.);
+    op*=min(1.05,s*1.36+.018)*(.91+.09*cos(seed.x*171.3+view.y*1.16));
+    op*=layer==1?1.02:1.31;
+  }else{
+    gl_PointSize=clamp(s,1.,196.);
+    op*=.37;
+  }
+  glow=vec4(tint.rgb,tint.a*op);
+}`
+const starFS=`#version 300 es
+precision highp float;
+in vec4 glow;
+uniform highp int layer;
+out vec4 point;
+void main(){
+  vec2 v=gl_PointCoord*2.-1.;
+  float r=dot(v,v);
+  if(r>1.)discard;
+  float k=layer==3?exp(-r*26.)+.114*exp(-r*4.5):
+           layer==1?exp(-r*3.85):.86*exp(-r*6.)+.14*exp(-r*3.);
+  point=vec4(glow.rgb,glow.a*k);
+}`
+const composeFS=`#version 300 es
+precision highp float;
+in vec2 uv;
+out vec4 result;
+uniform sampler2D stars,studio,fog;
+uniform vec4 exposure,orb,delta;
+
+uniform int scene;
+float hash(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711056,.00583715))));}
+vec3 space(vec2 u){
+  vec2 q=u-.5;
+  vec2 st=clamp(u,.001,.999);
+  float edge=1.-smoothstep(.48,.54,max(abs(q.x),abs(q.y)));
+  vec3 ink=vec3(.006,.011,.027)+vec3(.015,.027,.051)*max(0.,1.-length(q*1.58));
+  vec3 sky=texture(stars,st).rgb;
+  vec4 cloud=texture(fog,st);
+  vec3 body=cloud.rgb*(.28+1.13*smoothstep(.025,.48,cloud.b));
+  vec3 light=sky*1.28+body;
+  light=light/(1.+.52*light);
+  return ink*(.56+.44*cloud.a)+(1.-.09*exposure.y)*edge*light;
+}
+
+void main(){
+  vec2 d=(uv-orb.xy)*vec2(exposure.x,1.);
+  vec2 local=d/max(.01,orb.z);
+  float x=dot(local,local),rad=sqrt(x);
+  vec3 pixel=space(uv);
+  if(x<1.025&&orb.w>.0){
+    vec2 p=local;
+    float nz=sqrt(max(0.,1.-x));
+    vec3 normal=vec3(p,nz);
+    vec3 ray=refract(vec3(0.,0.,-1.),normal,1./1.484);
+    float f=.045+.955*pow(1.-nz,4.);
+    // Ray exiting a polished sphere. Near-grazing angles bend a wider portion of the live sky.
+    vec2 bend=(ray.xy*(.89+1.14*x)+.04*delta.xy)*(1.-.09*nz);
+    vec2 scale=vec2(1./exposure.x,1.);
+    vec2 focus=vec2(.5,.5)+vec2(0.,delta.w)+delta.xy*.023;
+    vec2 samplePoint=focus+bend*scale*(.31+.12*x);
+    vec3 crystal=space(samplePoint);
+    vec2 warped=local*.49+.5;
+    warped+=.012*delta.xy*(1.-x);
+    vec3 rim=texture(studio,warped).rgb;
+    vec3 flip=space(focus+vec2(-p.x,p.y)*scale*vec2(.44,.27));
+    vec3 glass=crystal*vec3(.88,1.,1.05)*(1.-f)*.93+flip*(.07+f*.6);
+    glass+=vec3(.012,.026,.047)*(.4+1.8*x)+f*vec3(.15,.18,.21);
+    glass+=rim*(.6+.17*nz);
+    glass+=vec3(.12,.17,.25)*exp(-abs(rad-.972)*97.);
+    glass+=vec3(.84,.61,.45)*exp(-13.*rad)*(.23+delta.z);
+    pixel=mix(pixel,glass,orb.w*(1.-smoothstep(.988,1.001,rad)));
+  }
+  float vignette=1.-.45*smoothstep(.31,.81,length((uv-.5)*vec2(.8,1.)));
+  vec3 outColor=pixel*vignette*exposure.z;
+  outColor+=vec3(.006)*(hash(gl_FragCoord.xy)-.5);
+  result=vec4(outColor,1.);
+}`
+// The crystal, Milky Way and fir share the same moving observer. Local units = 1/800 of a phone screen.
+const bodyVS=`#version 300 es
+precision highp float;
+in vec4 seed;
+in vec4 tint;
+in vec4 curve;
+out vec4 glow;
+out float blur;
+uniform vec4 sceneEye; // azimuth, elevation, forward travel, time
+uniform vec4 units;    // 1/aspect, scale, drawing buffer height, clock
+uniform vec4 swirl;    // origin xy, spin, excitement
+uniform vec4 anim;     // fade, preset, tree rotation, scene playback
+mat2 spin(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+float bell(float x){return exp(-x*x);}
+void main(){
+  float t=sceneEye.w;
+  float elapsed=units.w;
+  float u=curve.x;
+  bool local=u<0.;
+  bool strand=curve.y<0.;
+  float gain=tint.w;
+  vec3 p=seed.xyz;
+  vec3 color=tint.rgb;
+  float size=seed.w;
+  float a=curve.z;
+  float tau=clamp(t-5.88,0.,100.);
+  float age=t-.54;
+  float join=1.,end=0.;
+  float pitch=sceneEye.y;
+  blur=0.;
+  if(local){
+    if(u< -1.5){
+      float grow=smoothstep(1.82,4.75,t);
+      p.y+=115.*(1.-grow);
+      p.xz=spin(.052*elapsed+.36*(1.-grow))*p.xz;
+      gain*=.86+.34*grow;
+      if(anim.y>1.5)color=mix(color,vec3(.91,.57,.91),.31+.26*sin(p.x*.011));
+    }
+    p+=curve.y*vec3(sin(a+.19*elapsed),cos(.21*elapsed+a),sin(.24*elapsed+a*2.));
+    gain*=.72+.26*sin(elapsed*curve.w+curve.z);
+    gain*=1.-.77*smoothstep(.25,.8,t)*(1.-smoothstep(1.9,4.95,t));
+  }else{
+    float tier=min(6.,floor(7.*u));
+    float begin=2.12+tier*.40+.24*fract(a*6.378);
+    end=3.20+tier*.38+.28*fract(a*4.476);
+    join=smoothstep(begin,end,t);
+    if(strand){
+      float h=smoothstep(2.,5.83,t);
+      gain*=smoothstep(u-.021,u+.025,h)*smoothstep(1.85,2.91,t)*(.84+.16*cos(elapsed*1.6+a));
+      join=1.;
+    }else{
+      float wave=bell(((t-5.88)*.98+u-1.)/.086)+bell((swirl.w+u-1.)/.12);
+      float crownWave=step(5.90,t)*bell(((t-5.92)*1.08-(1.-u))/.105);
+      float landSpark=bell((t-end)/.125)*smoothstep(1.8,2.4,t)*(1.-smoothstep(5.55,6.05,t));
+      gain*=.71+.33*sin(a+elapsed*curve.w)+.52*wave+.78*landSpark+.82*crownWave;
+      color=mix(color,vec3(1.,.96,.88),clamp(.52*landSpark+.48*crownWave,0.,.72));
+      size*=1.+.30*landSpark+.24*crownWave;
+    }
+    gain*=anim.x;
+  }
+  p.xz=spin(sceneEye.x+(local?0.:anim.z))*p.xz;
+  if(!local){
+    gain*=strand?.75+.39*(p.z/160.):.92+.19*p.z/170.;
+    if(anim.y>1.5)color=mix(color,vec3(.99,.54,.82),.24*clamp(.5+.004*p.x,0.,1.));
+    float rise=1.-smoothstep(1.88,4.26,t);
+    p.xz*=spin(-rise*.9);
+  }
+  p.yz=spin(pitch)*p.yz;
+  float d=1.032/units.y;
+  float z=d*sceneEye.z-p.z;
+  float k=d/max(24.,z);
+  vec2 xy=p.xy*k;
+  if(local){
+    float nearFade=smoothstep(42.,235.,z);
+    float focus=1.-smoothstep(-920.,-120.,p.z);
+    float front=smoothstep(256.,725.,p.z);
+    blur=front;
+    gain*=nearFade*(.91-.37*focus-.41*front);
+    if(t<.71){
+      gain*=mix(smoothstep(117.,133.,length(xy+vec2(0.,4.))),1.,smoothstep(.34,.71,t));
+    }else{
+      float taper=clamp((213.-xy.y)/400.,0.,1.)*162.;
+      float same=smoothstep(-90.,35.,p.z);
+      gain*=mix(1.,.24+.53*same,(1.-smoothstep(taper,taper+37.,abs(xy.x)))*smoothstep(-260.,-208.,xy.y));
+    }
+    size*=clamp(k,.65,3.6)*(1.+.55*front);
+  }else{
+    if(!strand&&join<1.){
+      float v=curve.y;
+      float h1=fract(a*17.31+v*3.71),h2=fract(a*43.17+v*11.3),h3=fract(a*71.93+u*19.7);
+      float isW2=step(.54,h3);
+      float age2=max(0.,age-isW2*.28-.06*h1);
+      float blast=1.-exp(-age2*(isW2>.5?3.65:4.85));
+      float drift=age2*(isW2>.5?.055:.038);
+      float ang=h2*6.2831853;
+      float zDir=(h3*2.-1.);
+      float xyRad=sqrt(max(.04,1.-zDir*zDir));
+      float speed=(isW2>.5?(74.+355.*pow(v,.72)):(125.+490.*pow(v,.62)))*(.54+.76*h1);
+      float dist=speed*(blast+drift);
+      float persp=1./max(.38,1.-zDir*blast*.50);
+      vec2 bpos=vec2(swirl.x,swirl.y)+vec2(cos(ang),sin(ang)*1.08)*xyRad*dist*persp;
+      bpos+=vec2(sin(elapsed*.55+a*6.),cos(elapsed*.48+a*9.))*6.*blast*(1.-join);
+      float sIdx=floor(h2*3.);
+      float curAng=sIdx*2.0943951+join*3.85+u*2.4+h1*.45;
+      float curRad=(195.*(1.-join)+140.*pow(1.-u,.82))*(.55+.45*h1);
+      float curY=mix(-225.,-210.+405.*u,join)+sin(curAng)*curRad*.22;
+      vec2 ctrl=vec2(cos(curAng)*curRad,curY);
+      float ease=join*join*(3.-2.*join);
+      float inv=1.-ease;
+      xy=inv*inv*bpos+2.*inv*ease*ctrl+ease*ease*xy;
+      float depthDim=.62+.38*clamp((zDir+1.)*.5,0.,1.);
+      float brightStar=step(.85,h1);
+      float tw=.78+.22*sin(elapsed*4.4+a*13.);
+      blur=max(blur,abs(zDir)*.38*(1.-ease));
+      size*=mix((.80+.70*clamp(persp-.4,0.,1.1))*(1.+.38*brightStar),1.,ease);
+      vec3 waveTint=isW2>.5?vec3(1.,.90,.72):vec3(.86,.93,1.);
+      color=mix(color,waveTint,.46*(1.-ease));
+      color=mix(color,vec3(1.,.96,.88),.40*brightStar*(1.-ease));
+      gain*=mix((.56+.48*h2)*(1.+.60*brightStar*tw)*depthDim*smoothstep(0.,.14,age2),1.,ease);
+    }
+    gain*=smoothstep(.45,.66,t);
+    size*=clamp(k,.78,1.3);
+  }
+  gl_Position=vec4(2.*units.y*xy*vec2(units.x,1.),0.,1.);
+  if((z<34.&&local)||gain<.002||any(greaterThan(abs(gl_Position.xy),vec2(1.06))))gl_Position.x=3.;
+  gl_PointSize=clamp(size*units.y*units.z,1.35,45.);
+  glow=vec4(color,gain);
+}`
+const bodyFS=`#version 300 es
+precision highp float;
+in vec4 glow;
+in float blur;
+out vec4 frag;
+void main(){
+  vec2 q=gl_PointCoord*2.-1.;
+  float r=dot(q,q);if(r>1.)discard;
+  float k=exp(-r*(6.6-3.2*blur))+.12*exp(-r*3.);
+  frag=vec4(glow.rgb,k*glow.a);
+}`
+function starwood(){return {treeCount:0,positions:new Float32Array(0)}}
+function stage(eye,at){return {yaw:0,elev:0,depth:0}}
+let pulsePose=null,layerRender=null
+function createDepth(canvas){
+  const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,premultipliedAlpha:false,depth:false,stencil:false,preserveDrawingBuffer:false})
+  if(!gl)return null
+  function build(vs,fs){
+    const p=gl.createProgram()
+    for(const [src,kind] of [[vs,gl.VERTEX_SHADER],[fs,gl.FRAGMENT_SHADER]]){
+      const shader=gl.createShader(kind);gl.shaderSource(shader,src);gl.compileShader(shader)
+      if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader))
+      gl.attachShader(p,shader);gl.deleteShader(shader)
+    }
+    gl.bindAttribLocation(p,0,vs===fullVS?'loc':'seed')
+    if(vs!==fullVS)gl.bindAttribLocation(p,1,'tint')
+    if(vs===bodyVS)gl.bindAttribLocation(p,2,'curve')
+    gl.linkProgram(p)
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p))
+    const keys={}
+    for(let j=0;j<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);j++){
+      let k=gl.getActiveUniform(p,j).name;keys[k]=gl.getUniformLocation(p,k)
+    }
+    return {p,...keys}
+  }
+  const vol=build(fullVS,marchFS),cloud=build(starVS,starFS),sum=build(fullVS,composeFS)
+  function attrib(data){
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf)
+    gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);return buf
+  }
+  const skyBuffers=disks.map(attrib),quad=attrib(new Float32Array([-1,-1,3,-1,-1,3]))
+  const t2=gl.TEXTURE_2D,t3=gl.TEXTURE_3D
+  function bindTexture(type,repeat=false){
+    const tex=gl.createTexture()
+    gl.bindTexture(type,tex)
+    for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(type,key,gl.LINEAR)
+    for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R])
+      if(key!==gl.TEXTURE_WRAP_R||type===t3)gl.texParameteri(type,key,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE)
+    return tex
+  }
+  function voxel(im,grain){
+    // A lossless strip was used for transport; all samples in flight are trilinear, in world coordinates.
+    const el=document.createElement('canvas')
+    el.width=im.width;el.height=im.height
+    const ctx=el.getContext('2d',{willReadFrequently:true})
+    ctx.drawImage(im,0,0)
+    const raw=ctx.getImageData(0,0,im.width,im.height).data
+    const side=grain?64:144,depth=grain?64:32
+    const data=new Uint8Array(side*side*depth*(grain?1:3))
+    if(grain){
+      for(let i=0;i<data.length;i++)data[i]=raw[i*4]
+    }else{
+      for(let z=0,n=0;z<depth;z++){
+        for(let j=0;j<side;j++){
+          let k=((floor(z/8)*side+j)*im.width+z%8*side)*4
+          for(let i=0;i<side;i++,k+=4){data[n++]=raw[k];data[n++]=raw[k+1];data[n++]=raw[k+2]}
+        }
+      }
+    }
+    const tex=bindTexture(t3,grain)
+    gl.texImage3D(t3,0,grain?gl.R8:gl.RGB8,side,side,depth,0,grain?gl.RED:gl.RGB,gl.UNSIGNED_BYTE,data)
+    return tex
+  }
+  const gasTex=voxel(glassArt[0],false),noiseTex=voxel(glassArt[2],true)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true)
+  const [studio]=[glassArt[1]].map(im=>{
+    const tx=bindTexture(t2)
+    gl.texImage2D(t2,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);return tx
+  })
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false)
+  function target(count){
+    const fb=gl.createFramebuffer(),layers=Array.from({length:count},()=>bindTexture(t2))
+    let w=0,h=0
+    function use(a,b){
+      gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,a,b)
+      if(w===a&&h===b)return
+      w=a;h=b
+      gl.activeTexture(gl.TEXTURE0)
+      gl.drawBuffers(layers.map((tex,i)=>{
+        gl.bindTexture(t2,tex)
+        gl.texImage2D(t2,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null)
+        gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+i,t2,tex,0)
+        return gl.COLOR_ATTACHMENT0+i
+      }))
+      gl.bindTexture(t2,null)
+      if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Cannot allocate sky')
+    }
+    return {use,layers,fb}
+  }
+  const clouds=target(2),field=target(1)
+  if(gl.getError()!==gl.NO_ERROR)throw Error('Volume texture unavailable')
+  function tex(i,id,tx,type=t2){
+    gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(type,tx);gl.uniform1i(id,i)
+  }
+  function fullscreen(){
+    gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)
+    gl.drawArrays(gl.TRIANGLES,0,3)
+  }
+  gl.enableVertexAttribArray(0)
+  const copySky=build(fullVS,`#version 300 es
+precision highp float;
+in vec2 uv;uniform sampler2D s;out vec4 f;
+void main(){f=texture(s,uv);}`)
+  const cache=target(1),body=build(bodyVS,bodyFS)
+  const {treeCount,positions}=starwood()
+  const worldBuffer=attrib(positions)
+  let count=positions.length/12
+  layerRender=function(cam,at,time,fade){
+    const w=canvas.width,h=canvas.height
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+    gl.viewport(0,0,w,h);gl.useProgram(copySky.p)
+    tex(0,copySky.s,cache.layers[0]);fullscreen()
+    gl.useProgram(body.p)
+    const pose=stage(cam,at)
+    pulsePose={...pose,yaw:pose.yaw+angle}
+    const [cx,cy,spin0]=fxCamera(max(0,at-.54),true)
+    gl.uniform4f(body.sceneEye,pose.yaw,pose.elev,pose.depth,at)
+    gl.uniform4f(body.units,h/w,S/H,h,time)
+    gl.uniform4f(body.swirl,cx-225,405-cy,spin0,(time-fire)*.95)
+    gl.uniform4f(body.anim,fade,scene,angle,0)
+    gl.bindBuffer(gl.ARRAY_BUFFER,worldBuffer)
+    for(let i=0;i<3;i++){
+      gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,48,i*16)
+    }
+    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE)
+    const start=at<.44?treeCount:0
+    gl.drawArrays(gl.POINTS,start,count-start)
+    gl.disable(gl.BLEND);gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2)
+  }
+
+  return function render(cam,or,time){
+    const {yaw,pitch,roll,phase,off,tx,ty}=cam
+    const w=canvas.width,h=canvas.height,ratio=w/h
+    const lens=1.032
+    function setCamera(program){
+      gl.useProgram(program.p)
+      gl.uniform4f(program.cam,yaw,pitch,roll,cam.cam)
+      gl.uniform4f(program.proj,ratio,lens,off,scene)
+      gl.uniform2f(program.track,tx,ty)
+    }
+    const low=cam.fast
+    const s=min(.83,sqrt((low?9600:139000)/(w*h)))
+    clouds.use(max(1,floor(w*s)),max(1,floor(h*s)))
+    setCamera(vol);tex(0,vol.nebula,gasTex,t3);tex(1,vol.grain,noiseTex,t3)
+    gl.uniform1i(vol.taps,low?3:13)
+    fullscreen()
+    field.use(w,h);setCamera(cloud)
+    tex(2,cloud.depthSlices,clouds.layers[1])
+    gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT)
+    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.enableVertexAttribArray(1)
+    gl.uniform2f(cloud.view,h,time)
+    for(let i of [0,1,3]){
+      gl.uniform1i(cloud.layer,i)
+      gl.bindBuffer(gl.ARRAY_BUFFER,skyBuffers[i])
+      gl.vertexAttribPointer(0,4,gl.FLOAT,false,32,0)
+      gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,16)
+      gl.drawArrays(gl.POINTS,0,disks[i].length/8)
+    }
+    gl.disable(gl.BLEND);gl.disableVertexAttribArray(1)
+    cache.use(w,h);gl.useProgram(sum.p)
+    tex(0,sum.stars,field.layers[0]);tex(1,sum.studio,studio);tex(3,sum.fog,clouds.layers[0])
+    gl.uniform4f(sum.orb,.5,or.cy,or.r,or.alpha)
+    gl.uniform4f(sum.exposure,ratio,phase,or.ev,low?1:0)
+    gl.uniform4f(sum.delta,sin(az),alt,or.heat,off)
+
+    gl.uniform1i(sum.scene,scene)
+    fullscreen()
+  }
+}
+let pane,active,drawSpace,frameAt=-1,skyW,skyH,lost=false,slowFrames=0
+function circleAt(time,s){
+  const pull=smooth(.02,.45,s),blast=smooth(.48,.83,s),alpha=1-smooth(.45,.78,s)
+  const r=118*(1-.179*pull+.8*blast)
+  return {cy:.5-(3+3*sin(time*1.14))*S/H,r:r*S/H,alpha:0,heat:pull,ev:(1-.28*pull*(1-blast))*(1-.1*smooth(.53,1.5,s))}
+}
+function lowDepth(el){
+  const g=el.getContext('2d',{alpha:false}),buf=document.createElement('canvas')
+  const dot=make(64,64,1,g=>aura(g,32,32,32,32,'#9bcaff',1))
+  return function slowSky(cam,o,time){
+    const w=el.width,h=el.height
+    g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#040915';g.fillRect(0,0,w,h)
+    let fit=max(w/2400,h/1440)*1.05
+    g.globalCompositeOperation='lighter'
+    const {yaw,roll,pitch}=cam,cs=cos(yaw),sn=sin(yaw),ca=cos(pitch),sa=sin(pitch),cr=cos(roll),sr=sin(roll)
+    for(const layer of [0,1,3]){
+      const arr=disks[layer]
+      const alpha=(layer===0?.94:1.)*o.ev*(scene===1?.5:1)
+      g.fillStyle='#bfd9ff'
+      for(let i=0;i<arr.length;i+=(layer===1?40:16)){
+        const x=arr[i]*cs-arr[i+2]*sn,z=arr[i]*sn+arr[i+2]*cs
+        const y=arr[i+1]*ca-z*sa,d=cam.cam-(arr[i+1]*sa+z*ca)
+        if(d<.7)continue
+        const k=h*1.08/d,l=w*.5+(x*cr-y*sr)*k,b=h*(.5-(layer===3?0:cam.off))-(x*sr+y*cr)*k
+        let r=k*arr[i+3]
+        if(l< -r||l>w+r||b< -r||b>h+r)continue
+        g.globalAlpha=min(1,alpha*arr[i+7]*smooth(.61,1.6,d))
+        if(!layer)g.drawImage(dot,l-r*.5,b-r*.5,r,r)
+        else{r=clamp(r*1.4,.78,3);g.fillRect(l,b,r,r)}
+      }
+    }
+    if(o.alpha>.01){
+      const r=o.r*h;g.save();g.globalAlpha=o.alpha
+      if(buf.width!==w||buf.height!==h){buf.width=w;buf.height=h}
+      buf.getContext('2d').drawImage(el,0,0)
+      g.translate(w*.5,h*(1-o.cy));g.beginPath();g.arc(0,0,r,0,T);g.clip()
+      g.globalCompositeOperation='source-over';g.fillStyle='#070e1f';g.fillRect(-r,-r,2*r,2*r)
+      g.globalCompositeOperation='lighter';g.save();g.scale(-.62,-.62);g.drawImage(buf,-w*.5,-h*(.5-cam.off));g.restore()
+      g.drawImage(glassArt[1],-r*1.02,-r*1.02,r*2.04,r*2.04);g.restore()
+    }
+  }
+}
+function size(){
+  W=innerWidth;H=innerHeight;S=min(W/416,H/798)
+  D=min(devicePixelRatio||1,2,sqrt(1740000/(W*H)))
+  ox=W/2-225*S;oy=H/2-405*S
+  worldL=-ox/S;worldR=450-worldL;worldT=-oy/S;worldB=810-worldT
+  if(!pane)return
+  resizeSpace(false)
+  cv.width=Math.round(W*D);cv.height=Math.round(H*D)
+  c.setTransform(S*D,0,0,S*D,ox*D,oy*D)
+  drawn=-1
+}
+function resizeSpace(fast){
+  const res=min(1.8,devicePixelRatio||1,sqrt(910000/(W*H)))
+  skyW=max(1,Math.round(W*res));skyH=max(1,Math.round(H*res))
+  if(pane.width!==skyW||pane.height!==skyH){pane.width=skyW;pane.height=skyH}
+}
+function chooseCamera(){
+  pane=sky
+  drawSpace=null;layerRender=null
+  if(!drawSpace||lost){
+    pane=document.createElement('canvas');pane.id='projector';sky.after(pane);sky.hidden=true
+    layerRender=null;drawSpace=lowDepth(pane)
+  }else{
+    sky.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;chooseCamera();size()},{once:true})
+  }
+  document.documentElement.dataset.projection=pane===sky?'webgl':'cpu'
+  size()
+}
+let lastBody=-9999,refined=false,lastMove=-1000,previousPose,previousAt=0
+function atmosphere(time,dt,stamp,fade){
+  const at=reduce&&started?8:t
+  const moving=!!drifter?.moved||abs(aim-az)+abs(tilt-alt)>.003
+  const response=reduce||coarse?1:1-exp(-dt*28)
+  az=mix(az,aim,response);alt=mix(alt,tilt,response)
+  if(!coarse&&dt>.057&&dt<.9&&++slowFrames>=4)coarse=true
+  if(moving)lastMove=stamp
+  const fast=(at>=0&&at<4.35)||(stamp-lastMove<145)
+  const cam=orbitState(time,at)
+  cam.fast=fast
+  const flight=at>=0&&at<4.4&&drawn>=0
+  const opening=at>=0&&at<.76&&(previousAt<0||at-previousAt>.132)
+  const endView=at>=.76&&previousAt<.76
+  const settled=at>=4.4&&previousAt<4.4
+  const need=(!fast||stamp-drawn>=65||flight||!previousPose)&&(!previousPose||opening||endView||settled||(!flight&&(drawn<0||refined===fast||
+     abs(previousPose.yaw-cam.yaw)+abs(previousPose.pitch-cam.pitch)>.002)))
+  if(need){
+    if(pane===sky)resizeSpace(fast)
+    drawSpace(endView?{...orbitState(time,5),fast:true}:cam,circleAt(time,endView?1:at),time)
+    previousPose=cam;previousAt=at;refined=!fast
+    drawn=stamp
+  }
+  lastPose=cam
+  if(layerRender&&(need||moving||(!reduce&&at>=5.88&&stamp-lastBody>=29)||at>=.49&&at<6.15||stamp-lastBody>(at<0?395:175)||fade<.999||at-fire<1.1)){
+    layerRender(cam,at,time,fade);lastBody=stamp
+  }
+}
+
+let resizing
+addEventListener('resize',()=>{clearTimeout(resizing);resizing=setTimeout(size,80)})
+size()
+// Kepler-like eccentric paths in 3D. Both tails are sampled in orbital time,
+// so a near pass accelerates, grows and lengthens instead of looking like a rotating ellipse.
+const orbitDraw=(()=>{
+  const r=rng(854710)
+  const palette=['#87d9ff','#dbc4ff','#ffd8ae','#ffb9e5','#e8f5ff']
+  const pin=palette.map(col=>make(56,56,1,g=>{
+    aura(g,28,28,28,28,col,.36);aura(g,28,28,11,11,col,.71)
+    ellipse(g,28,28,3.8,3.8,'#fff6ee',1)
+  }))
+  const powder=Array.from({length:725},(_,j)=>{
+    const tail=j<320,u=tail?r()**1.47:r()
+    const width=(tail?u*21:8)*(r()**2+.088)
+    return {lag:tail?u*1.53:u*T,tail,a:T*r(),v:.45+r()*.36,dx:width*(r()*2-1),dy:width*(r()*2-1),sz:.74+1.92*r()**5,pal:r()>.64?4:r()<.51?1:0}
+  })
+  const X=new Float32Array(740),Y=new Float32Array(740),K=new Float32Array(740),A=new Float32Array(740)
+  const stamps=Array.from({length:12},()=>[])
+  function draw(time,which,tree,fade){
+    const big=which===0,tm=time*(big?.95:.739),alpha=fade*(big?1:.86)
+    const orbit=tm+(big?.18:3.78)+.14*sin(tm*.48)
+    const R=(big?175:164)+(big?43:28)*tree
+    const roll=(big?-.314:.41)+.095*sin(.24*time+which)+.14*sin(az*.6)
+    const tilt0=(big?.342:-.328)+.34*Math.tanh(alt)+.076*cos(time*.29+which)
+    const co=cos(roll),si=sin(roll),ct=cos(tilt0),st=sin(tilt0)
+    const ay=.83*az+.17*sin(time*.09),cy=cos(ay),sy=sin(ay)
+    const focus=675,base=408+tree*(big?30:-3),a0=orbit+.09*sin(orbit)
+    function project(i,theta,dx,dy){
+      const rad=R+dx,x=rad*cos(theta),q=rad*sin(theta)
+      const y=q*st+dy, z=q*ct
+      const a=co*x-si*y,b=si*x+co*y
+      const side=cy*a-sy*z,depth=sy*a+cy*z
+      const scale=focus/(focus-depth)
+      const xx=side*scale,yy=base+b*scale
+      const front=smooth(-24,24,depth)
+      const sphere=.09+.91*smooth(6,139,hypot(xx,yy-408))
+      const halfWidth=162*pow(clamp((yy-221)/422),.9)
+      const fir=1.-smooth(-12,10,halfWidth-abs(xx))*smooth(225,255,yy)*(1.-smooth(621,653,yy))*.97
+      X[i]=xx+225;Y[i]=yy;K[i]=scale;A[i]=clamp(mix(mix(sphere,fir,tree),1,front)*(.51+.49*front))
+    }
+    for(let i=0;i<stamps.length;i++)stamps[i].length=0
+    c.save();c.globalCompositeOperation='lighter'
+    // The trail has a bright spine and a cooler diffuse wake.
+    const lead=big?0:2
+    for(let j=0;j<=54;j++)project(j,a0-j*.032,0,0)
+    for(let i=53;i>=0;i--){
+      const shine=A[i]*alpha*(1-i/54)**1.56
+      if(shine<.008)continue
+      const w=K[i]*.86
+      if(i%2===0){
+        const d=(20+i*.29)*w
+        c.globalAlpha=.41*shine;c.drawImage(pin[lead],X[i]-d*.5,Y[i]-d*.5,d,d)
+      }
+      c.lineWidth=(.75+1.68*(1-i/54)**1.56)*w
+      c.strokeStyle=palette[lead];c.globalAlpha=shine*.9
+      c.beginPath();c.moveTo(X[i],Y[i]);c.lineTo(X[i+1],Y[i+1]);c.stroke()
+    }
+    for(let j=1;j<powder.length;j++){
+      const p=powder[j],u=p.a+p.v*time
+      project(j,a0-p.lag,p.dx*(1+.3*sin(u)),p.dy*1.38+sin(u)*p.lag*.84)
+      if(A[j]<.06)continue
+      const brightness=(p.tail?1-p.lag*.45:.64)*(.73+.24*cos(u))*A[j]
+      const group=clamp(floor(4*brightness),0,3)+(p.pal===4?8:p.pal===1?4:0)
+      stamps[group].push(j)
+    }
+    for(let i=0;i<stamps.length;i++){
+      c.fillStyle=palette[i>=8?4:i>=4?lead+1:lead]
+      c.globalAlpha=alpha*(.18+.25*(i%4));c.beginPath()
+      for(let j of stamps[i]){
+        const w=powder[j].sz*K[j];c.rect(X[j]-.5*w,Y[j]-.5*w,w,w)
+      }
+      c.fill()
+    }
+    for(let j=321;j<721;j+=37){
+      if(!A[j])continue
+      const w=(j%3===0?18:10)*K[j]
+      c.globalAlpha=alpha*A[j]*.82;c.drawImage(pin[lead],X[j]-w*.5,Y[j]-w*.5,w,w)
+    }
+    if(A[0]>.008){
+      const w=K[0]*(big?48:39),k=alpha*A[0]
+      c.globalAlpha=k;c.drawImage(pin[lead],X[0]-w*.5,Y[0]-w*.5,w,w)
+      sparkle(c,X[0],Y[0],w*.165,'#fff8ed',k,.4+time*.35,4)
+    }
+    c.restore()
+  }
+  return (time,at,fade=1)=>{
+    const tree=smooth(1.,4.99,at)
+    const a=(1-smooth(.05,.61,at)+smooth(3.18,5.88,at))*fade
+    if(a<.005)return
+    draw(time,1,tree,a);draw(time,0,tree,a)
+  }
+})()
+
+function syncPreview(){ drawn=-1 }
+function initModes(){
+  installOrbitDrag()
+  chooseCamera();browsing=false
+  initForYouStars();draw(performance.now());$('loading').hidden=true;frameId=requestAnimationFrame(step);setTimeout(warmMedia,120)
+}
+ const cluster=(()=>{
+  const rand=rng(121225),inks=[3,4,1,2],colors=['#a2cfff','#c8bcff','#ffe2ae','#fff8ef']
+  const grains=Array.from({length:2950},(_,i)=>{
+    const arm=i<2040,stream=i>=2600,u=rand(),spread=rand()+rand()+rand()-1.5
+    const r=arm?19+146*u**1.05:119*u**.75
+    const a=arm?(i%3)*T/3+spread*(.14+.39*u):rand()*T
+    const y=spread*(arm?9+u*12:86)
+    const col=r<43&&rand()<.7?2:rand()<.4?0:rand()<.7?1:3
+    return {arm,stream,r,a,y,col,seed:rand()*T,v:.04+.065*rand(),size:.52+rand()**5*1.46}
+  })
+  return (time,s)=>{
+    const pull=smooth(0,.47,s),burst=smooth(.46,.65,s),fade=1-smooth(.45,.65,s)
+    const pitch=.61+.84*alt+.13*sin(time*.19),cp=cos(pitch),sp=sin(pitch)
+    const roll=-.44+.22*sin(az+.13*time)
+    const pulse=.5+.5*sin(1.86*time),zoom=1-.79*pull+2.7*burst
+    c.save();c.translate(225,405);c.rotate(roll);c.globalCompositeOperation='lighter'
+    aura(c,0,0,173*zoom,zoom*(52+72*abs(sp)),'#796eff',.25*fade)
+    aura(c,0,0,95*zoom,64*zoom,'#f79d87',.23*fade)
+    for(let i=0;i<grains.length;i++){
+      const p=grains[i],u=(p.r/119+time*p.v)%1
+      const r=p.stream?188*(i%5?1-u:u):p.r+3*sin(time*.47+p.seed)
+      const theta=p.a+az+.27*time+.09*sin(.4*time+p.seed)+pull*1.45+(p.arm?-.026*r:p.v*time)
+      const x=r*cos(theta),z=r*sin(theta),h=p.y*(p.stream?.46:1)
+      const y=h*cp+z*sp,d=z*cp-h*sp,k=520/(520-d)
+      const w=p.size*k,b=(.68+.32*sin(time*1.74+p.seed))*fade
+      const light=p.stream?sin(PI*u):p.arm?1-smooth(106,166,r):.76
+      const X=x*k*zoom,Y=y*k*zoom
+      c.globalAlpha=min(1,b*light*(.79+d*.0038))
+      c.fillStyle=colors[p.col];c.fillRect(X-w*.5,Y-w*.5,w,w)
+      if(w>1.62){
+        const q=2.95*w
+        c.drawImage(dots[inks[p.col]],X-q,Y-q,2*q,2*q)
+      }
+    }
+    c.rotate(-roll)
+    const glow=1+.23*pulse+pull*.6+burst*4
+    aura(c,0,0,56*glow,49*glow,'#ff953c',.39*fade)
+    aura(c,0,0,28*glow,21*glow,'#ffcf71',.58*fade)
+    aura(c,0,0,66*glow,2*glow,'#fff4c2',.65*fade)
+    star(0,0,12*glow,fade,2,.08*sin(time*.45))
+    c.restore()
+  }
+})()
+function object(time,s){
+  if(s>.65)return
+
+  c.save();cluster(time,s);orbitDraw(time,s)
+
+  c.restore()
+}
+
+function installOrbitDrag(){
+  let tap=false
+  function cancel(){
+    drifter=null
+    tap=false
+    ignoreOpen=performance.now()+360
+  }
+  function update(e){
+    const {x,y,a,b,span}=drifter
+    const dx=e.clientX-x,dy=e.clientY-y
+    if(!drifter.moved&&hypot(dx,dy)<7){
+      // A pointer can cross the threshold and come back within one frame.
+      const samples=e.getCoalescedEvents?.()
+      if(!samples?.some(p=>hypot(p.clientX-x,p.clientY-y)>=7))return
+    }
+    drifter.moved=true
+    aim=a+dx*3.35/span
+    tilt=clamp(b+dy*2.55/span,-1.48,1.48)
+    drawn=-1
+  }
+  startButton.onpointerdown=e=>{
+    if(started||browsing)return
+    if(drifter||!e.isPrimary||e.button!==0||(e.buttons&~1))return cancel()
+    tap=false
+    ignoreOpen=0
+    drifter={x:e.clientX,y:e.clientY,id:e.pointerId,a:aim,b:tilt,span:max(1,min(W,H)),moved:false}
+    try{startButton.setPointerCapture(e.pointerId)}catch{} // Keep handling events delivered to the button.
+  }
+  startButton.onpointermove=e=>{
+    if(!drifter||e.pointerId!==drifter.id)return
+    if(started||browsing||(e.buttons&~1))return cancel()
+    update(e)
+  }
+  startButton.onpointerup=e=>{
+    if(!drifter||e.pointerId!==drifter.id)return
+    if(started||browsing||e.button!==0)return cancel()
+    update(e)
+    if(drifter.moved)return cancel()
+    drifter=null
+    tap=true
+    ignoreOpen=0
+  }
+  startButton.onpointercancel=startButton.onlostpointercapture=e=>{
+    if(drifter&&e.pointerId===drifter.id)cancel()
+  }
+  // A second finger may land outside the button. Leave that control's own events alone.
+  window.addEventListener('pointerdown',e=>{
+    if(drifter&&e.target!==startButton&&e.pointerId!==drifter.id)cancel()
+  },true)
+  window.addEventListener('blur',()=>{if(drifter)cancel()})
+  // A delayed pointer click must belong to a tap. Keyboard activation has no pointer.
+  startButton.addEventListener('click',e=>{
+    if(e.button===0&&(tap||(!e.detail&&!e.pointerType))){tap=false;return}
+    e.preventDefault()
+    e.stopImmediatePropagation()
+  },true)
+  window.addEventListener('keydown',e=>{
+    if(!started&&!browsing&&!e.repeat&&(e.key==='Enter'||e.key===' '))ignoreOpen=0
+  },true)
+}
+// One compact raster pass for the tiny stars. No per-particle canvas draw calls.
+const field=document.createElement('canvas'),pix=field.getContext('2d',{alpha:true})
+const fw=704,fh=800
+let scaleP=1.5,originY=171
+field.width=fw;field.height=fh
+const image=pix.createImageData(fw,fh),buf=image.data
+const masks=[]
+for(let sz=0;sz<5;sz++){
+  const sigma=[.54,.72,1.04,1.46,2.4][sz],limit=Math.ceil(sigma*2.5)
+  for(let fy=0;fy<4;fy++)for(let fx=0;fx<4;fx++){
+    const stamp=[]
+    for(let v=-limit;v<=limit;v++)for(let u=-limit;u<=limit;u++){
+      const rr=((u-fx*.25)**2+(v-fy*.25)**2)/(sigma*sigma)
+      const a=exp(-.63*rr)*.83+exp(-.17*rr)*.17
+      if(a>.022)stamp.push(4*(v*fw+u),a)
+    }
+    masks.push(new Float32Array(stamp))
+  }
+}
+const rr=[252,213,255,152,234,255],gg=[193,228,243,198,207,163],bb=[210,255,228,255,255,183]
+function mist(x,y,size,color,v){
+  if(v<.012)return
+  const a=(x-225)*scaleP+fw*.5,b=(y-originY)*scaleP
+  if(a<7||b<7||a>=fw-8||b>=fh-8)return
+  const idx=4*((b|0)*fw+(a|0))
+  const m=masks[16*size+(((b*4)|0)&3)*4+(((a*4)|0)&3)]
+  const red=rr[color],green=gg[color],blue=bb[color]
+  for(let i=0;i<m.length;i+=2){
+    const pos=idx+m[i],old=buf[pos+3],strength=m[i+1]*v
+    if(old<9||strength*280>old){
+      buf[pos]=red;buf[pos+1]=green;buf[pos+2]=blue
+    }
+    buf[pos+3]=old+strength*236
+  }
+}
+function renderMist(){
+  pix.putImageData(image,0,0)
+  c.globalCompositeOperation='lighter';c.globalAlpha=.86
+  c.drawImage(field,225-fw/(2*scaleP),originY,fw/scaleP,fh/scaleP)
+  c.globalCompositeOperation='source-over'
+}
+const TOP=222,BOTTOM=641,TURN=4.15*T
+const bank=Array.from({length:1870},(_,i)=>[rand()**.91,i%3*T/3+(rand()-.5)*rand()*.99,rand(),rand(),rand()*T])
+function sea(time,fade){
+  const open=smooth(.5,2.18,t)
+  if(!open)return
+  const beat=bell(t,1.95,.82),size=open*(1+.22*beat),rot=min(2.58,t)*.56+time*.13
+  for(let [r,p,q,f,a] of bank){
+    const th=rot+p+r*6.5+.12*cos(a+.55*time)
+    const d=(14+r*190)*size
+    let x=225+cos(th)*d,y=642+sin(th)*d*(.188+.12*beat)
+    y+=sin(th*3+r*4+time*.8)*(5+7*beat)+sin(a)*7
+    mist(x,y,f>.978?3:f>.86?1:0,q>.35?1:0,fade*open*(.08+.45*cos(time*1.2+a)**2)*(1-r*.4)*(1+.55*beat))
+  }
+  const p=(t-5.88)*.7
+  if(p>0&&p<1)for(let j=0;j<390;j++){
+    const a=j*T/390
+    mist(225+cos(a)*225*p,643+sin(a)*46*p,1,1,(1-p)*.38)
+  }
+}
+const forest=Array.from({length:6450},(_,i)=>{
+  const u=1-rand()**.68,h=1-u,q=rand()*T,a=rand()*T
+  const tier=h*11+.08*cos(7*a)
+  const r=pow(h,.895)*(i<710?147+rand()*27:158*(.4+.6*sqrt(rand()))*(.8+.21*(tier%1)))
+  return [u,cos(a)*r,sin(a)*r,q,rand()*.85+1,rand()<.49?0:i%9===0?2:1,[0,1,1,4,1,2,0,3][i%8]]
+})
+const gems=Array.from({length:7},(_,i)=>({i,x:225,y:TOP+i*64,age:-50}))
+let extraTurn=0
+function drawTree(time,fade){
+  if(fade<=.001)return
+  const building=t<5.88
+  if(building)assemble(time,fade)
+  const grow=building?clamp((t-2.13)/3.73):1,ct=cos(angle),st=sin(angle),sweep=(time-fire)*.95
+  if(!building)for(let j=0;j<forest.length;j++){
+    const pt=forest[j],u=pt[0]
+    if(u>grow+.025)continue
+    const light=smooth(-.025,.075,grow-u)
+    const a=pt[3],q=pt[1],r=pt[2],z=q*st+r*ct
+    let x=225+q*ct-r*st,y=BOTTOM-419*u+z*.108
+    const wave=bell((t-5.88)*.98+u,1,.086)+bell(sweep+u,1,.12)+(t>=5.90?.72*bell((t-5.92)*1.08-(1-u),0,.105):0)
+    const alpha=fade*light*(.54+.26*sin(a+time*pt[4])+.36*wave)*(.91+z*.0016)
+    mist(x,y,pt[5],pt[6],alpha)
+    if(j%53===0)mist(x,y,3,pt[6],alpha*.55)
+    if(j%8===0)mist(x+sin(a)*4,655+(644-y)*.135,1,pt[6],alpha*.28)
+  }
+  const alpha=fade*smooth(1.5,2.27,t)
+  for(let j=0;j<1740*grow;j++){
+    const u=j/1740,p=forest[j],a=p[3],ang=u*TURN+angle-PI*.58
+    const z=sin(ang),r=169*pow(1-u,.86)
+    const x=225+cos(ang)*r,y=BOTTOM-419*u+z*r*.215
+    const edge=bell(u,grow,.062),light=(.49+.23*z+.12*sin(time*2+a)+.19*edge)*alpha
+    const color=cos(u*19+angle)>.23?0:1
+    mist(x,y,1,color,light*.83)
+    mist(x+cos(a)*3.6,y+sin(a)*4,0,p[6],light)
+    mist(x+(1+u)*cos(a)*3,y-8-6*sin(ang*2.5+time*.55)+sin(a)*3,0,4,light*.62)
+    if(!(j%4))mist(x,y,4,color,light*.13)
+  }
+}
+function gemLights(){}
+// Camera, gas and foreground parallax. The clouds are seeded light fields generated once in small slices.
+const fxSpace=(()=>{
+  const random=rng(3190),gas=[null,null]
+  function warm(){}
+  // Track actual playback cadence. During a slow run, prioritize the original tree and reduce the foreground load.
+  let frame=-1,wall=0,miss=0,tier=0,plane=null
+  function budget(now){
+    const dt=now-frame,mark=performance.now(),period=mark-wall
+    if(dt<=0||frame<0){miss=0;tier=0}
+    else if(period<290&&abs(period-dt*1000)<40){
+      miss=dt>.039?miss+2:dt>.028?miss+1:max(0,miss-1)
+      if(miss>=3)tier=1
+      if(miss>=6)tier=2
+    }
+    frame=now;wall=mark
+    return tier
+  }
+  function layer(){
+    const limit=tier===2?690:tier===1?832:968
+    if(max(cv.width,cv.height)<=limit)return c
+    const sc=limit/max(W,H),w=Math.round(W*sc),h=Math.round(H*sc)
+    if(!plane)plane=make(w,h,1,()=>{})
+    if(plane.width!==w||plane.height!==h){plane.width=w;plane.height=h}
+    const g=plane.getContext('2d')
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h)
+    g.setTransform(S*sc,0,0,S*sc,ox*sc,oy*sc)
+    return g
+  }
+  function merge(g){
+    if(g===c)return
+    c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='lighter'
+    c.drawImage(plane,0,0,cv.width,cv.height);c.restore()
+  }
+  function cloud(c,i,x,y,r,h,theta,spin,k){
+    if(!gas||k<.003||r<2)return
+    c.save();c.globalAlpha=clamp(k)
+    c.translate(x,y);c.rotate(theta);c.scale(r,h);c.rotate(spin)
+    c.drawImage(gas[i],-1,-1,2,2);c.restore()
+  }
+  const colors=['#fbbec1','#cadfff','#ffcfa6','#80b7ff','#bdaaff']
+  const wakes=colors.map(tint=>make(124,32,1,g=>{
+    for(let j=0;j<15;j++){
+      const k=j/14
+      aura(g,10+94*k,16,10+7*k,1.6+4*k,tint,.49*k*k)
+    }
+    aura(g,99,16,24,15,tint,.47);aura(g,100,16,9,5,'#ffe7d9',.75)
+  }))
+  const motes=Array.from({length:1050},(_,i)=>{
+    const r=random(),v=random(),d=random(),a=random()*T
+    return {r,v,d,a,roll:5.6*sqrt(r)+.8+(i%2)*PI+(random()+random()-1)*.95,lag:random()*.19,seed:random(),k:random()**6}
+  })
+  function near(c,jump,age,cx,cy,spin){
+    const light=smooth(.0,.115,age)*(1-smooth(1.08,2.65,age))
+    if(light<=0)return
+    const travel=1.88*(1-exp(-age*1.32))+.27*age
+    const wide=worldR-225+50,high=worldB-405+50,G=c.getTransform(),sc=G.a
+    c.save()
+    const count=tier===2?135:tier?195:285
+    for(let i=0;i<count;i++){
+      const p=motes[i],a=age-p.lag
+      if(a<=0)continue
+      const rise=1-exp(-a*(jump?4.7:3.32))
+      const z=jump?.28+2.93*p.d-travel:.47+1.52*p.d-.69*rise
+      if(z<.05)continue
+      const d=rise*(jump?56+207*p.r:215+382*p.r)/z
+      if(d>wide*2+high)continue
+      const angle=jump?p.roll+spin+.37/z+p.d*1.46:p.a+.19*rise+age*(.13+p.v*.22)
+      const x=d*cos(angle),y=d*sin(angle)*(jump?.95:.52+.67*p.v)-(jump?0:.115*x)
+      const X=x+cx,Y=y+cy
+      if(abs(X-225)>wide||abs(Y-405)>high)continue
+      const size=1.15+4.6*p.k+clamp(.78/z,.25,3.9)*(.67+.71*p.k)
+      const alpha=light*(.23+.44*p.seed+.14*p.k)*smooth(.03,.29,rise)*smooth(10,145,d)
+      if(alpha<.009)continue
+      const tang=jump?.51+.19*rise:.145+.46*rise
+      const dx=x-tang*y,dy=y+tang*x,len=sqrt(dx*dx+dy*dy)||1
+      const streak=clamp(d*(jump?.15:.096)*(1.22-.74*rise)*(.35+1.18*p.seed)*(.58+.52/z),0,69)
+      const scale=sc/len
+      c.setTransform(dx*scale,dy*scale,-dy*scale,dx*scale,G.e+sc*X,G.f+sc*Y)
+      c.globalAlpha=alpha
+      if(p.k>.46&&p.v<.7){
+        const w=size*(5.7+4*p.k)
+        c.drawImage(dots[i%5],-.5*w,-.5*w,w,w)
+      }else{
+        const w=size*2+streak
+        c.drawImage(wakes[i%5],-.81*w,-size*1.17,w,size*2.34)
+      }
+    }
+    c.restore()
+  }
+  return {warm,near,cloud,motes,layer,budget,merge,get tier(){return tier}}
+})()
+function warmImpact(){return fxSpace.warm()}
+// A common seven-tier landing trajectory keeps the handoff identical in both openings.
+const dustFlight=(()=>{
+  const r=rng(1732)
+  return forest.map((p,i)=>{
+    const v=r(),d=r(),a=r()*T,h=(r()+r()-1),layer=min(6,floor(p[0]*7))
+    return {a,d,v,h,lag:r()*.138,size:r(),
+      theta:5.6*sqrt(v)+.76+i%2*PI+(r()+r()-1)*(.44+1.32*d),
+      begin:1.55+layer*.487+.24*r(),end:2.46+layer*.497+.33*r()}
+  })
+})()
+function fxCamera(a,jump){
+  const e=1-exp(-a*3.7),s=smooth(.23,2.33,a),out=smooth(1.12,3.21,a)
+  const x=jump?48*e*sin(2.03*a+.14)*(1-out):0
+  const y=jump?e*(44*cos(2.72*a+.25)+135*out)*(1-out):0
+  return [225+x,407+y,jump?.97*e+1.76*s+.15*a:0]
+}
+function supernova(){
+  if(reduce||t<0||t>=4.6)return
+  warmImpact()
+  const age=t-.54,a=max(0,age)
+  const pull=smooth(0,.50,t),dip=pull*(1-smooth(.50,.70,t))
+  c.save()
+  if(dip>0){
+    c.globalCompositeOperation='source-over';c.fillStyle='#020616';c.globalAlpha=.36*dip
+    c.fillRect(worldL-1,worldT-1,W/S+2,H/S+2)
+  }
+  const g=fxSpace.layer()
+  g.save()
+  g.globalCompositeOperation='lighter'
+  if(t<.62){
+    const alpha=smooth(.0,.18,t)*(1-smooth(.46,.62,t))
+    for(let i=0;i<220;i++){
+      const p=fxSpace.motes[i],k=smooth(.02+p.lag,.50+p.lag*.35,t)
+      const d=(.05+.95*(1-k))*(145+p.r*305)
+      const theta=p.a+k*.55
+      const w=1.6+p.k*7.8+2*p.seed
+      g.globalAlpha=alpha*(.19+.58*p.seed)
+      g.drawImage(dots[i%5],225+cos(theta)*d-w*.5,407+sin(theta)*d*.88-w*.5,w,w)
+    }
+    aura(g,225,407,108-82*pull,102-76*pull,'#86a6ff',.25*dip)
+    aura(g,225,407,34-26*pull,32-24*pull,'#ffe2c8',.48*dip)
+  }
+  if(age>0){
+    const pulse=bell(age,.06,.16),flash=bell(age,.12,.36)
+    const haze=smooth(.0,.22,a)*(1-smooth(.9,3.2,a))
+    const rise=1-exp(-2.6*a)
+    aura(g,225,407,115+270*rise,110+260*rise,'#6d8fd8',.18*flash+.085*haze)
+    aura(g,225,407,38+125*rise,36+120*rise,'#f7d9c0',.24*flash+.07*haze)
+    aura(g,225,407,15+40*rise,15+40*rise,'#ffeed8',.52*pulse)
+    const moteEnv=smooth(.0,.14,a)*(1-smooth(1.5,3.95,a))
+    if(moteEnv>.005){
+      for(let i=0;i<220;i++){
+        const p=fxSpace.motes[i],sa=max(0,a-p.lag*.55)
+        if(sa<=0)continue
+        const spread=(1-exp(-sa*(1.45+p.seed*1.2)))*(95+p.r*395)+sa*14
+        const px=225+cos(p.a)*spread,py=407+sin(p.a)*spread*1.04
+        const hero=p.seed>.85
+        const w=(1.8+p.k*6.8+2*p.seed)*(hero?1.35:1)
+        const tw=.72+.28*sin(elapsed*(hero?4.6:3.2)+p.a*5)
+        g.globalAlpha=min(1,moteEnv*(hero?.68+.32*p.seed:.19+.54*p.seed)*tw)
+        g.drawImage(dots[hero?0:i%5],px-w*.5,py-w*.5,w,w)
+      }
+    }
+    // Foreground soft out-of-focus bokeh stardust gliding past the lens during zero-G hover
+    const bokehEnv=smooth(.04,.22,a)*(1-smooth(1.75,3.85,a))
+    if(bokehEnv>.005){
+      for(let i=0;i<26;i++){
+        const p=fxSpace.motes[i*7%220],sa=max(0,a-.04*(i%5))
+        const glide=1-exp(-sa*2.8)+sa*.18
+        const dist=(85+p.r*295)*glide
+        const bx=225+cos(p.a+.35)*dist,by=407+sin(p.a+.35)*dist*1.12
+        const br=12+26*p.seed*(.65+.55*glide)
+        const col=i%3===0?'#ffe5bd':(i%3===1?'#a8ccff':'#f2d5e8')
+        aura(g,bx,by,br,br,col,bokehEnv*(.065+.095*p.seed))
+      }
+    }
+  }
+  g.restore();fxSpace.merge(g)
+  c.restore()
+}
+function assemble(time,fade){
+  if(t<=.54||reduce)return
+  const clock=t-.54,tier=fxSpace.tier
+  const rot=angle+.65*(1-smooth(2.0,5.88,t)),ct=cos(rot),st=sin(rot)
+  const leftLimit=fw*.5-9,skyLimit=fh-9,shine=smooth(.54,.92,t)
+  for(let j=0;j<forest.length;j++){
+    const f=dustFlight[j],age=clock-f.lag*.75,p=forest[j]
+    if(age<=0||(t<f.begin&&f.size<tier*.15))continue
+    const u=p[0],z=p[1]*st+p[2]*ct,tx=225+p[1]*ct-p[2]*st,ty=BOTTOM-419*u+z*.108
+    const b0=2.12+min(6,floor(7*u))*.40+.24*f.d,e0=3.20+min(6,floor(7*u))*.38+.28*f.h
+    const join=smooth(b0,e0,t)
+    let glow=0
+    if(join>0){
+      const landSpark=.68*bell(t,e0,.125)*(1-smooth(5.55,6.05,t))
+      const wave=.36*bell((t-5.88)*.98+u,1,.086)+landSpark
+      glow=fade*smooth(-.025,.075,1-u)*(.54+.26*sin(time*p[4]+p[3])+wave)*(.91+z*.0016)
+    }
+    if(join===1){
+      mist(tx,ty,p[5],p[6],glow)
+      if(j%53===0)mist(tx,ty,3,p[6],glow*.55)
+      if(j%8===0)mist(tx+sin(p[3])*4,655+(644-ty)*.135,1,p[6],glow*.28)
+      continue
+    }
+    const isW2=f.h>.54,a2=max(0,age-(isW2?.28:0))
+    if(a2<=0)continue
+    const blast=1-exp(-a2*(isW2?3.65:4.85))
+    const zDir=f.h*2-1,xyRad=sqrt(max(.04,1-zDir*zDir))
+    const speed=(isW2?(74+350*Math.pow(f.v,.72)):(125+480*Math.pow(f.v,.62)))*(.54+.76*f.d)
+    const persp=1/max(.40,1-zDir*blast*.48)
+    const dist=speed*(blast+(isW2?.055:.038)*a2)
+    const bx=225+cos(f.a)*xyRad*dist*persp+sin(time*.55+p[3])*6*blast*(1-join)
+    const by=407+sin(f.a)*xyRad*dist*1.06*persp+cos(time*.48+p[3])*6*blast*(1-join)
+    const sIdx=floor(f.d*3),curAng=sIdx*2.0944+join*3.85+u*2.4+f.size*.45
+    const curRad=(190*(1-join)+135*Math.pow(1-u,.82))*(.55+.45*f.size)
+    const cx=225+cos(curAng)*curRad,cy=mix(630,BOTTOM-405*u,join)+sin(curAng)*curRad*.22
+    const inv=1-join
+    const x=inv*inv*bx+2*inv*join*cx+join*join*tx
+    const y=inv*inv*by+2*inv*join*cy+join*join*ty
+    const b=(y-originY)*scaleP
+    const fieldFade=clamp(min(leftLimit-abs(x-225)*scaleP,b-9,skyLimit-b)/41)
+    const depthDim=.62+.38*((zDir+1)*.5)
+    const brightStar=f.d>.85?1:0
+    const fog=(.27+.38*f.size+.14*sin(3.2*age+p[3]))*(1+.48*brightStar)*(.24+.76*shine)*depthDim
+    const alpha=fieldFade*mix(fade*fog*smooth(.015,.15,age),glow,join)
+    mist(x,y,p[5],p[6],min(1,alpha))
+    if(brightStar||f.size>.86+.05*tier)mist(x,y,3,brightStar?0:p[6],min(1,.44*alpha*(1-join)))
+  }
+}
+const hand=zh
+const widths=new Map()
+function lettering(msg,y,size,a,face=hand,space=0,light='#fff3d5',maxWidth=380){
+  if(a<=.005||!msg)return
+  const key=[face,size,space,light,maxWidth,msg].join('|')
+  if(!widths.has(key)){
+    widths.set(key,make(416,75,2,g=>{
+      g.font='400 '+size+'px '+face;g.textBaseline='middle'
+      g.fillStyle=light;g.shadowColor='#0b0925a6';g.shadowBlur=4
+      g.translate(208,37.5)
+      const letters=space?[...msg]:[msg],w=letters.map(ch=>g.measureText(ch).width)
+      const sum=w.reduce((a,b)=>a+b,0)+space*(w.length-1)
+      if(sum>maxWidth)g.scale(maxWidth/sum,maxWidth/sum)
+      let x=-sum/2
+      letters.forEach((ch,i)=>{g.fillText(ch,x,0);x+=space+w[i]})
+    }))
+  }
+  c.save();c.globalCompositeOperation='source-over';c.globalAlpha=clamp(a)
+  c.drawImage(widths.get(key),17,y-37.5+(reduce?0:5*(1-a)),416,75)
+  c.restore()
+}
+document.fonts.ready.then(()=>widths.clear())
+function windowAt(v,start,end,fi=.55,fo=.53){return smooth(start,start+fi,v)*(1-smooth(end-fo,end,v))}
+function speak(msg){if(status.textContent!==msg)status.textContent=msg}
+const wishEnd=3.55
+function headingMix(){
+  if(!hit)return 1
+  const age=elapsed-hit.when
+  return hit.from*(1-smooth(0,.31,age))+smooth(wishEnd,wishEnd+.56,age)
+}
+// A single brief trail carries the eye from the tapped star to the quiet space above.
+function wishTrail(age,top){
+  if(reduce||age<0||age>.98)return
+  const {x,y,i}=hit,side=x<225?-1:x>225?1:(i%2?1:-1)
+  c.save();c.globalCompositeOperation='lighter'
+  const glow=1-smooth(.05,.48,age)
+  aura(c,x,y,38,38,'#ffcb88',glow*.36)
+  star(x,y,10+4*glow,glow,2,.12)
+  for(let j=18;j>=0;j--){
+    const v=(age-j*.009)/.68
+    if(v<0||v>1)continue
+    const u=1-(1-v)**2,arc=sin(u*PI)
+    const dx=side*min(64,18+(y-top)*.09)
+    const xx=mix(x,225,u)+arc*(dx+sin(j*5.7)*j*.31)
+    const yy=mix(y,top+24,u)+arc*cos(j*3.5)*j*.23
+    const a=(1-j/19)*(1-smooth(.76,1,v))
+    if(!j)star(xx,yy,4.1,a*.86,2,.18)
+    else{c.globalAlpha=a*.81;c.drawImage(dots[j%3?2:1],xx-4,yy-4,8,8)}
+  }
+  c.restore()
+}
+function lines(){
+  if(t<1.4)return
+  const final=elapsed-finalAt
+  if(final>=0&&final<6.29){
+    const a=windowAt(final,.36,6.18,1,.96)
+    lettering(ending,392,31,a*.88,hand,1.4,'#eddfd4')
+    speak(a>.04?ending:'');return
+  }
+  const y=W>H?76:clamp(84+worldT*.25,54,88)
+  const base=smooth(1.5,2.8,t)*(final>6?smooth(6.29,7.18,final):1)
+  const a=base*headingMix(),top=y+17
+  const sz=clamp(20/S,27,39)
+  if(base>.12&&document.title!==title)document.title=title
+  lettering(title,y,sz,a*.84,hand,1.55,'#ecdfd2',348)
+  lettering('Happy New Year 2027',y+36,sz*.78,a*.84*smooth(2.1,3.3,t),en,0,'#f4e4ee')
+  if(hit){
+    const age=elapsed-hit.when
+    wishTrail(age,top)
+    const pop=windowAt(age,.42,wishEnd,.48,.54)
+    if(pop>.005){
+      lettering(hit.msg,top,sz,pop*.88,hand,2.1,'#efddbd',340)
+      speak(hit.msg);return
+    }
+  }
+  if(a>.1)speak(title)
+}
+let audioCtx=null,master=null,lim=null,wasPlaying=false,tapTime=-12,sfxNode=null,sfxGain=null,duckTimer=0
+const sfxUrls=['../christmas/assets/wake.mp3','../christmas/assets/star.mp3','../christmas/assets/mars.mp3'],sfxBuf=[null,null,null],sfxFetch=[null,null,null]
+const starRates=[1,1.06,1.03,1,.97,.95,.93]
+const BGM_BASE=.48,BGM_DUCK=.48
+let sfxSeq=0,bgmRetries=0,bgmRetryTimer=0
+function ensureAudio(){
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)()
+  if(!master&&!song.muted){
+    lim=audioCtx.createDynamicsCompressor()
+    lim.threshold.value=-3;lim.knee.value=2;lim.ratio.value=12;lim.attack.value=.002;lim.release.value=.15
+    master=audioCtx.createGain();master.gain.value=1
+    master.connect(lim);lim.connect(audioCtx.destination)
+  }
+  if(audioCtx.state==='suspended'||audioCtx.state==='interrupted')return audioCtx.resume().catch(()=>{})
+  return Promise.resolve()
+}
+function fetchSfxBytes(k){
+  if(!sfxFetch[k])sfxFetch[k]=fetch(sfxUrls[k]).then(r=>r.ok?r.arrayBuffer():Promise.reject(new Error('sfx '+k))).catch(()=>{sfxFetch[k]=null;return null})
+  return sfxFetch[k]
+}
+function warmMedia(){
+  try{if(!started&&song.preload==='none'){song.preload='auto';song.load()}}catch{}
+  for(let k=0;k<sfxUrls.length;k++)fetchSfxBytes(k)
+}
+function decodeClip(k){
+  if(sfxBuf[k])return Promise.resolve(sfxBuf[k])
+  return fetchSfxBytes(k).then(ab=>{
+    if(!ab||!audioCtx)return null
+    return new Promise(res=>{
+      try{
+        const p=audioCtx.decodeAudioData(ab.slice(0),buf=>{sfxBuf[k]=buf;res(buf)},()=>res(null))
+        if(p&&p.then)p.then(buf=>{sfxBuf[k]=buf;res(buf)}).catch(()=>res(null))
+      }catch{res(null)}
+    })
+  })
+}
+function duckBgm(ms){
+  clearTimeout(duckTimer)
+  try{song.volume=BGM_DUCK}catch{}
+  duckTimer=setTimeout(()=>{try{if(!song.muted)song.volume=BGM_BASE}catch{}},ms)
+}
+function stopSfx(){
+  if(!sfxNode||!sfxGain||!audioCtx)return
+  const n=sfxNode,g=sfxGain;sfxNode=null;sfxGain=null
+  try{
+    const now=audioCtx.currentTime
+    g.gain.cancelScheduledValues(now)
+    g.gain.setTargetAtTime(0,now,.015)
+    n.stop(now+.06)
+  }catch{}
+}
+function playSfx(k,vol,rate=1,duckMs=900){
+  if(song.muted||document.hidden)return
+  const mySeq=++sfxSeq
+  try{
+    const ready=ensureAudio()
+    if(!master||!audioCtx)return
+    Promise.all([ready,decodeClip(k)]).then(([,buf])=>{
+      if(!buf||mySeq!==sfxSeq||!master||!audioCtx||song.muted||document.hidden)return
+      if(audioCtx.state!=='running')return
+      stopSfx()
+      const src=audioCtx.createBufferSource(),g=audioCtx.createGain()
+      src.buffer=buf;src.playbackRate.value=rate
+      g.gain.value=vol
+      src.connect(g);g.connect(master)
+      sfxNode=src;sfxGain=g
+      src.onended=()=>{if(sfxNode===src){sfxNode=null;sfxGain=null}}
+      src.start(audioCtx.currentTime+.01)
+      duckBgm(duckMs)
+    }).catch(()=>{})
+  }catch{}
+}
+function starTone(i){
+  if(i===0)playSfx(2,.72,1,2200)
+  else playSfx(1,.56,starRates[i]||1,1100)
+}
+function wakeTone(){
+  playSfx(0,.80,.88,4600)
+}
+function leaf(){}
+function hush(){
+  clearTimeout(duckTimer);clearTimeout(bgmRetryTimer)
+  stopSfx()
+  if(!master)return
+  const old=master,oldLim=lim
+  master=null;lim=null
+  try{old.gain.setTargetAtTime(0,audioCtx.currentTime,.008)}catch{}
+  setTimeout(()=>{try{old.disconnect();if(oldLim)oldLim.disconnect()}catch{}},75)
+}
+function play(){
+  try{song.volume=BGM_BASE}catch{}
+  const p=song.play()
+  if(p&&p.then)p.then(()=>{song.removeAttribute('data-blocked');bgmRetries=0}).catch(()=>{song.dataset.blocked='true'})
+  try{ensureAudio()}catch{}
+}
+function keepBgm(){
+  if(started&&!song.muted&&!document.hidden&&song.paused)play()
+}
+song.addEventListener('canplay',keepBgm)
+song.addEventListener('playing',()=>{bgmRetries=0;song.removeAttribute('data-blocked')})
+song.addEventListener('stalled',()=>{
+  if(!started||song.muted||document.hidden)return
+  clearTimeout(bgmRetryTimer)
+  bgmRetryTimer=setTimeout(()=>{if(started&&!song.muted&&!document.hidden&&song.paused)play()},1800)
+})
+song.addEventListener('error',()=>{
+  if(!started||song.muted||document.hidden||bgmRetries>=3)return
+  bgmRetries++
+  clearTimeout(bgmRetryTimer)
+  bgmRetryTimer=setTimeout(()=>{if(started&&!song.muted&&!document.hidden){try{song.load()}catch{}play()}},1500*bgmRetries)
+})
+document.addEventListener('WeixinJSBridgeReady',()=>{warmMedia();keepBgm()},false)
+function begin(){
+  if(started||browsing||performance.now()<ignoreOpen)return
+  start=performance.now();last=start;elapsed=0;t=0;free=false;seen.clear();started=true
+  finalAt=Infinity;hit=null;fire=-30;angle=spin=0;extraTurn=0;tapTime=-12
+  startButton.hidden=true;$('actions').hidden=false
+  for(const g of gems)g.age=-50;cv.tabIndex=0;cv.setAttribute('aria-label',title)
+  $('open').classList.add('gone');song.preload='auto';song.volume=BGM_BASE;play();cinemaStage.playOpeningCue();cinemaStage.playRealShow(true);syncPreview();size()
+}
+startButton.addEventListener('click',begin)
+$('mute').onclick=()=>{
+  song.muted=!song.muted;$('mute').setAttribute('aria-pressed',String(song.muted))
+  if(song.muted)hush();else play()
+}
+$('replay').onclick=()=>{
+  hush();song.pause();song.currentTime=0;started=false;free=false;elapsed=0;t=-1;pressed=null
+  cv.tabIndex=-1;$('actions').hidden=true;document.title='星河';cv.setAttribute('aria-label','2027 新年雪夜烟花');startButton.hidden=false;introClock=0;speak('');angle=extraTurn=spin=0;last=0;$('open').classList.remove('gone');cinemaStage.reset();blessingHub.reset();syncLetterDock(false);syncPreview();size()
+}
+$('fw-show').onclick=()=>{if(!started||!cinemaStage.introDone||deck.open||letterDlg.open||blessingHub.isOpen)return;keepBgm();cinemaStage.playRealShow(false)}
+const tracks=[
+ ['一起去火星吧','','','','#d968523e'],
+ ['爱能克服远距离','多远都要在一起','邓紫棋','异地不算问题','#9862bd4d'],
+ ['想要有直升机','可爱女人','周杰伦','等可爱女人\n带我坐直升机','#6290cb4d'],
+ ['我想带你骑单车','简单爱','周杰伦','下次说不会骑单车\n还会被你笑么','#4198aa4a'],
+ ['就是开不了口','开不了口','周杰伦','我以为我会忍住\n开不了口','#c870904d'],
+ ['总有些惊奇的际遇','小宇','张震岳','第一次见面是小雨','#416ec25c'],
+ ['你微笑浏览，\n手机里的浪漫','浪漫手机','周杰伦','看到你的消息\n我也在微笑浏览','#a576ba47']
+]
+function tipStar(x,y,r,col='#ffe2aa'){
+  return '<path fill="'+col+'" stroke="none" transform="translate('+x+' '+y+') scale('+r+')" d="M0-1.35Q.07-.1 1 0Q.07.1 0 1.35Q-.07.1-1 0Q-.07-.1 0-1.35"/>'
+}
+function heartAt(x,y,k){
+  return '<path fill="#e6aaa4" stroke="#ffdec6" stroke-width="1" transform="translate('+x+' '+y+') scale('+k+')" d="M0-5C-10-18-23-3 0 12C23-3 10-18 0-5Z"/>'
+}
+function frameSky(seed){
+  const r=rng(442+seed)
+  let stars=''
+  for(let i=0;i<196;i++){
+    const x=13+274*r(),y=12+350*r()
+    if(y>212&&x>33&&x<267)continue
+    stars+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(.25+r()**4*.83).toFixed(2)+'" opacity="'+(.22+.68*r()).toFixed(2)+'"/>'
+  }
+  return '<svg class="frame" viewBox="0 0 300 375" fill="#fff0d1" aria-hidden="true">'+stars+
+    '<g fill="none" stroke="#eac790" stroke-width=".75" opacity=".62"><path d="M8 46Q9 10 46 8M254 8Q291 10 292 46M8 329Q9 365 46 367M254 367Q291 365 292 329"/><path d="M86 29H124M176 29H214M117 302h26m14 0h26"/></g>'+
+    tipStar(150,302,3.4)+tipStar(22,22,3)+tipStar(278,22,3)+tipStar(22,353,3)+tipStar(278,353,3)+'</svg>'
+}
+const vignette=[
+  // Mars with a tiny moon and a travelling light
+  `<ellipse rx="113" ry="29" cx="132" cy="100" transform="rotate(-22 132 100)" stroke-width=".7" stroke-opacity=".66"/>
+   <g transform="rotate(16 132 98)">
+   <circle cx="132" cy="98" r="57" fill="url(#redPlanet)" stroke="#ffd3ab" stroke-width="1.25"/>
+   <g clip-path="url(#globe)" fill="#ffca8e" fill-opacity=".25" stroke="none">
+   <path d="M70 68q29 1 43-5t35-3l31 5-57 3-18 7-37-1M64 103l31-11 23 4 19-11 28-2-10 6 28 2 23 7-44-1-15 11-38-4-21 9zM69 120l33 3 11-5 42 6 20 12-37-7-17 1-27 10z"/>
+   <path fill="#722e46" fill-opacity=".32" d="M74 89l34-5 8-8 32-3-16 9-30 7zM127 112l32-8 22 4-8 3-18-2-12 5z"/>
+   <path stroke="#fff2c6" opacity=".45" stroke-width="1.2" d="M69 81l34-3 8-4 29-6M88 101l18-3 10 3 23-4M95 125l27-1 12 3"/>
+   <ellipse cx="112" cy="64" rx="6" ry="3"/><circle cx="160" cy="118" r="4"/><ellipse cx="113" cy="111" rx="3" ry="2"/></g></g>
+   <path d="M29 145C42 173 246 92 237 57" stroke="#ffe4bd" stroke-width="1.05"/>
+   <circle cx="201" cy="48" r="8.7" fill="url(#moonFace)" stroke-width=".7"/>`+tipStar(78,142,8),
+  // The same orbit, two distant planets
+  `<g transform="rotate(-26 132 102)"><ellipse cx="132" cy="102" rx="102" ry="41" stroke-width=".8" stroke-dasharray="1 4"/>
+   <path d="M64 110C85 63 169 136 201 91" stroke-dasharray="1.4 4" stroke-width="1.5"/>
+   <circle cx="64" cy="110" r="23" fill="url(#moonFace)"/><circle cx="201" cy="91" r="14" fill="url(#redPlanet)"/>
+   <path d="M42 103q20 8 41 2M40 108q20 9 45 1M48 122q14 4 31 1" opacity=".73" stroke-width="1"/>
+   <path d="M42 103C-4 127 103 126 84 103M193 80q13 2 19 6"/></g>`+heartAt(132,101,.98),
+  `<g transform="rotate(-12 132 102)"><path fill="url(#blueGlass)" d="M88 110l-35-17-9-20 10-1 12 14 37 5Q112 73 138 76q31 1 45 29c3 13-15 19-37 19h-24q-16-2-24-15l-10-3Z"/>
+   <path d="M134 75V61m-5 2h10m-57-2h106M122 123l-6 12m38-12 6 12m-59 0h74q9 0 11-6M49 78l14 12M60 78 48 91M51 85h9M144 77l4 27 34 2M135 83h-17l-5 19h22z"/>
+   <path d="M91 55q52-9 92 0M161 143h-38M53 98H32M68 106H45" stroke-width="1" opacity=".53"/></g>`+heartAt(135,113,.37),
+  `<g><circle cx="89" cy="121" r="27"/><circle cx="178" cy="121" r="27"/>
+    <path d="M89 121l25-39 15 39H89l22-34h48l-30 34m49 0-23-49h13m-60 4h14m-7 0v7m13 38 9 6h5M63 108q24-33 52-1M174 87h23l-4 13h-16Z"/>
+    <circle cx="129" cy="121" r="5" fill="#dfae87"/>
+    <path d="M85 155h98M67 151H56m146 0h10M146 78h-16" stroke-width=".8" opacity=".58"/></g>`+heartAt(183,73,.52)+tipStar(114,57,6),
+  `<g transform="rotate(-11 132 107)">
+   <path d="M75 83l55-34 59 34v65H75Z" fill="#34263c"/>
+   <rect x="85" y="69" width="94" height="62" rx="3" fill="#493d58"/>
+   <path d="M75 83l57 37 57-37v65H75Z" fill="url(#blueGlass)"/><path d="M75 148l43-37m71 37-43-37"/>
+   <circle cx="132" cy="117" r="11" fill="#904d63"/>`+heartAt(132,117,.45)+`<path stroke-dasharray="2 5" d="M127 94q-1-22 16-39"/></g>`+heartAt(151,54,.64),
+  `<path fill="url(#moonFace)" d="M168 52a25 25 0 1 0 21 38a20 20 0 1 1-21-38Z"/><path fill="url(#blueGlass)" d="M74 114h110a22 22 0 0 0 2-44a32 32 0 0 0-60-8a24 24 0 0 0-34 15a19 19 0 0 0-18 37Z"/><path d="M96 127l-5 15m22-17l-6 20m24-18l-5 16m23-18l-6 21m22-17l-4 13" stroke="#ffe4b8" stroke-width="1.35" opacity=".82"/><circle cx="90" cy="147" r="1.4" fill="#ffe4b8" stroke="none"/><circle cx="131" cy="149" r="1.6" fill="#ffe4b8" stroke="none"/><circle cx="171" cy="144" r="1.3" fill="#ffe4b8" stroke="none"/>`+tipStar(188,58,5)+tipStar(78,74,4)+heartAt(131,96,.42),
+  `<g transform="rotate(12 132 102)"><rect x="100" y="46" width="64" height="113" rx="10" fill="url(#blueGlass)"/>
+   <rect x="107" y="60" width="50" height="79" rx="3" fill="#202040"/><path d="M126 53h12M91 69q-6 9 0 19M85 63q-10 14 0 28M174 118q6-9 0-19M180 124q10-14 0-28"/>
+   <circle cx="132" cy="149" r="3.5"/>`+heartAt(132,100,1.19)+tipStar(145,76,4)+tipStar(117,121,2.8)+`</g>`+heartAt(182,58,.7)
+]
+function frontArt(i){
+ const body=vignette[i]
+ let starField=''
+ const random=rng(1990+i)
+ for(let n=0;n<98;n++){
+  const a=T*random(),r=67+random()*42
+  const x=132+cos(a)*r,y=101+sin(a)*r*.8
+  starField+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(.3+random()*.94).toFixed(2)+'" fill="#ffdfad" opacity="'+(.25+random()*.66).toFixed(2)+'"/>'
+ }
+ return `<svg viewBox="0 0 264 200" aria-hidden="true">
+ <defs>
+  <radialGradient id="redPlanet" cx="25%" cy="22%" r="78%"><stop stop-color="#ffd7a3"/><stop offset=".35" stop-color="#f19c78"/><stop offset=".81" stop-color="#b64d49"/><stop offset="1" stop-color="#461e36"/></radialGradient>
+  <radialGradient id="moonFace" cx="24%" cy="24%" r="85%"><stop stop-color="#ffefc8"/><stop offset=".5" stop-color="#e4b48e"/><stop offset="1" stop-color="#876580"/></radialGradient>
+  <radialGradient id="fog"><stop stop-color="#ffcca5" stop-opacity=".2"/><stop offset="1" stop-color="#cea0ef" stop-opacity="0"/></radialGradient>
+  <linearGradient id="blueGlass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#455986"/><stop offset="1" stop-color="#292138"/></linearGradient>
+  <clipPath id="globe"><circle cx="132" cy="98" r="56.8"/></clipPath>
+ </defs>
+ <circle cx="132" cy="100" r="94" fill="url(#fog)"/>
+ <g stroke="#efc997" fill="none" stroke-width=".65" opacity=".45">
+  <circle cx="132" cy="101" r="78" stroke-dasharray="1 4"/>
+  <path d="M55 66a84 84 0 0 1 151-4M207 139a84 84 0 0 1-149 3"/>
+ </g>`+starField+'<g class="beacon">'+tipStar(62,57,6)+tipStar(205,144,6.5)+tipStar(227,75,3)+tipStar(101,170,5)+tipStar(38,121,3)+'</g><g fill="none" stroke="#f6d8a9" stroke-width="1.62" stroke-linejoin="round" stroke-linecap="round">'+body+'</g></svg>'
+}
+function vinyl(){
+ let s=''
+ for(let i=28;i<68;i+=1.46)s+='<circle cx="132" cy="103" r="'+i.toFixed(2)+'" opacity="'+(i%8<1.65?.49:.22)+'"/>'
+ return `<svg viewBox="0 0 264 200" aria-hidden="true">
+ <defs>
+  <linearGradient id="wax" x1="0" x2=".69" y1=".2" y2="1"><stop stop-color="#060915"/><stop offset=".27" stop-color="#384265"/><stop offset=".44" stop-color="#0a0b1c"/><stop offset=".6" stop-color="#0c0a1a"/><stop offset=".76" stop-color="#3e334a"/><stop offset="1" stop-color="#070a18"/></linearGradient>
+  <linearGradient id="foil" x1="0" x2="1" y1="0" y2=".4"><stop stop-color="#b67e74"/><stop offset=".6" stop-color="#f5d5a1"/><stop offset="1" stop-color="#c29070"/></linearGradient>
+ </defs>
+ <circle cx="132" cy="103" r="76" fill="none" stroke="#f6d391" stroke-dasharray="1 5" opacity=".6"/>
+ <circle cx="132" cy="103" r="70" stroke="#ffd799" stroke-opacity=".7" stroke-width=".85" fill="url(#wax)"/>
+ <g fill="none" stroke="#c0bbdd" stroke-width=".48">`+s+`</g>
+ <g class="spindle"><circle cx="132" cy="103" r="25" fill="url(#foil)"/>
+ <circle cx="132" cy="103" r="21.5" stroke="#90605f" stroke-width=".85" fill="none"/>
+ <circle cx="132" cy="103" r="23" stroke="#ffe8bb" stroke-width=".6" fill="none"/>
+ `+tipStar(132,103,14,'#3d2742')+tipStar(144,97,2.8,'#66374b')+tipStar(121,111,2,'#66374b')+`
+ <circle cx="132" cy="103" r="2" fill="#fff0d3"/>
+ </g>`+tipStar(64,74,6.5)+tipStar(203,131,6.5)+tipStar(218,85,3)+tipStar(47,109,3)+'</svg>'
+}
+const deck=$('deck'),turn=$('turn'),sheet=$('sheet')
+const part=k=>turn.querySelector('.'+k)
+$('record').innerHTML=vinyl()
+function flipCard(back){
+ turn.classList.toggle('turned',back)
+ part('front').setAttribute('aria-hidden',String(back))
+ part('back').setAttribute('aria-hidden',String(!back))
+}
+function celebrate(g){
+ if(deck.open||letterDlg.open||blessingHub.isOpen||(isFinite(finalAt)&&elapsed-finalAt<6.5))return
+ const {x,y,i}=g,[line,name,artist,note,color]=tracks[i]
+ keepBgm();starTone(i);g.age=elapsed;seen.add(i);spin=0;tapTime=-12
+ if(!i)fire=elapsed
+ sheet.classList.toggle('mars',!i)
+ sheet.style.setProperty('--haze',color)
+ sheet.style.setProperty('--dx',(ox+x*S-innerWidth/2)+'px')
+ sheet.style.setProperty('--dy',(oy+y*S-innerHeight/2)+'px')
+ part('verse').textContent=line
+ part('verse').classList.toggle('long',i===6||line.length>=8)
+ part('songmeta').textContent=name?(artist?'《'+name+'》  '+artist:'《'+name+'》'):''
+ part('note').textContent=note
+ part('note').classList.toggle('long',note.length>10)
+ for(const el of turn.querySelectorAll('.count'))el.textContent=i?'0'+(7-i)+' / 06':''
+ $('illustration').innerHTML=frontArt(i)
+ for(const el of turn.querySelectorAll('.frame'))el.remove()
+ for(const face of turn.children)face.insertAdjacentHTML('afterbegin',frameSky(42+i))
+ flipCard(false)
+ armed=false;deck.showModal()
+}
+function foldCard(){
+ if(!deck.open||deck.classList.contains('leaving'))return
+ keepBgm();leaf(false,true);deck.classList.add('leaving')
+ setTimeout(()=>{
+  deck.close()
+  deck.classList.remove('leaving')
+  flipCard(false)
+  if(seen.size===7&&!isFinite(finalAt))finalAt=elapsed+.32
+ },reduce?0:275)
+}
+let armed=false;deck.addEventListener("pointerdown",()=>armed=true,true);deck.addEventListener("click",e=>{if(e.detail&&!armed){e.preventDefault();e.stopImmediatePropagation()}armed=false},true);deck.oncancel=e=>{e.preventDefault();foldCard()}
+deck.onclick=e=>{if(e.target===deck)foldCard()}
+$('fold').onclick=foldCard
+const letterDock=$('letter-dock'),letterDlg=$('letter-dialog'),letterCard=$('letter-card'),letterStage=$('letter-stage'),sideMark=$('side-mark'),echoMark=$('echo-mark')
+const LETTERS=window.ZZN_SHARED.LETTERS
+const PROMISES=window.ZZN_SHARED.PROMISES
+const SB_URL=window.ZZN_SHARED.SB_URL
+const SB_KEY=window.ZZN_SHARED.SB_KEY
+const URL_PARAMS=new URLSearchParams(location.search)
+const IS_ADMIN=URL_PARAMS.get('me')==='1'
+const STORE_PREFIX='zzn_star_v2_'
+const readStore=k=>{try{return localStorage.getItem(STORE_PREFIX+k)}catch{return null}}
+const writeStore=(k,v)=>{try{localStorage.setItem(STORE_PREFIX+k,v)}catch{}}
+const getMyNoteIds=()=>{try{return new Set(JSON.parse(readStore('my_ids')||'[]').map(String))}catch{return new Set()}}
+const addMyNoteId=id=>{const s=getMyNoteIds();s.add(String(id));writeStore('my_ids',JSON.stringify([...s].slice(-100)))}
+const pad2=n=>String(n).padStart(2,'0')
+let letterShown=false,letterArmed=false,bookView='letter',activeLetterIdx=0,activePromiseIdx=0,swipeX=null
+let echoScope='board',postAs=readStore('role')||(IS_ADMIN?'me':'her')
+let allNotes=[],notesLoaded=false,notesLoading=false,notesError='',notesSending=false,notesSeq=0,clearDraftOnce=false
+
+function syncLetterDock(show){
+  if(show===letterShown)return
+  letterShown=show
+  letterDock.classList.toggle('show',show);blessingHub.syncBar(show)
+}
+function updateDockLabel(){
+  const lbl=letterDock.querySelector('.env-label')
+  const latestId=LETTERS[0]?.id||''
+  const hasRead=readStore('read_'+latestId)==='1'
+  letterDock.classList.toggle('read',hasRead)
+  if(!lbl)return
+  if(LETTERS.length>1)lbl.textContent=hasRead?'星河来信':'有新的来信'
+  else lbl.textContent='给你的信'
+}
+function escHtml(str){return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function fmtTime(iso){
+  try{
+    const d=new Date(iso)
+    return `${pad2(d.getMonth()+1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`
+  }catch{return ''}
+}
+function scopeNotes(sc){return allNotes.filter(n=>n.scope===sc)}
+async function fetchNotes(silent){
+  if(notesLoading)return
+  const mySeq=++notesSeq
+  notesLoading=true;notesError=''
+  if(!silent&&bookView==='echo')renderLetterCard()
+  try{
+    const r=await fetch(`${SB_URL}?select=id,scope,author,body,created_at&order=created_at.asc&limit=200`,{
+      headers:{apikey:SB_KEY}
+    })
+    if(!r.ok)throw new Error('HTTP '+r.status)
+    const rows=await r.json()
+    if(mySeq===notesSeq){allNotes=rows;notesLoaded=true}
+  }catch(e){
+    if(mySeq===notesSeq)notesError='云端回音读取稍慢，点右上角刷新试试'
+  }finally{
+    notesLoading=false
+    syncSideMark()
+    if(letterDlg.open&&mySeq===notesSeq)renderLetterCard()
+  }
+}
+async function submitNote(text){
+  const body=(text||'').trim()
+  if(!body||notesSending)return
+  ++notesSeq
+  notesSending=true;notesError=''
+  const btn=letterCard.querySelector('.echo-send')
+  if(btn)btn.disabled=true
+  try{
+    const r=await fetch(SB_URL,{
+      method:'POST',
+      headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=representation'},
+      body:JSON.stringify({scope:echoScope,author:postAs,body:body.slice(0,500)})
+    })
+    if(!r.ok)throw new Error('HTTP '+r.status)
+    const rows=await r.json()
+    if(Array.isArray(rows)&&rows[0]){allNotes.push(rows[0]);addMyNoteId(rows[0].id)}
+    notesLoaded=true;clearDraftOnce=true
+    playSfx(1,.42,1.08,800)
+  }catch(e){
+    notesError='寄出失败，请检查网络后重试'
+  }finally{
+    notesSending=false
+    syncSideMark()
+    renderLetterCard()
+    const list=letterCard.querySelector('.echo-list')
+    if(list)list.scrollTop=list.scrollHeight
+  }
+}
+async function deleteNote(id){
+  if(!IS_ADMIN&&!getMyNoteIds().has(String(id)))return
+  try{
+    const r=await fetch(`${SB_URL}?id=eq.${encodeURIComponent(id)}`,{
+      method:'DELETE',
+      headers:{apikey:SB_KEY}
+    })
+    if(!r.ok)throw new Error('HTTP '+r.status)
+    allNotes=allNotes.filter(n=>String(n.id)!==String(id))
+    syncSideMark()
+    renderLetterCard()
+  }catch{
+    notesError='删除失败，请重试'
+    renderLetterCard()
+  }
+}
+
+function promiseCardHtml(pr,isPrimary,extraCount){
+  const isDone=pr.status==='done'
+  const accepted=isDone||readStore('promise_'+pr.id)==='1'
+  const cls='lt-attach'+(isDone?' done':(accepted?' acc':''))
+  const footTxt=isDone?'已赴约':(accepted?'已收下':'收下')
+  const extraTxt=extraCount>0?` · 另有 ${extraCount} 张`:''
+  const stamp=isDone?`<span class="vc-postmark"><b>已赴约</b><i>${escHtml(pr.doneDate||'')}</i></span>`:''
+  const idAttr=isPrimary?' id="voucher"':''
+  const actId=isPrimary?' id="accept-voucher"':''
+  return `<button type="button" class="${cls}"${idAttr} data-promise="${escHtml(pr.id)}" aria-label="${escHtml(pr.tag)}：${escHtml(pr.title)}">`+stamp+
+    `<div class="p-kicker">${escHtml(pr.tag)}</div>`+
+    `<div class="p-title">${escHtml(pr.title)}</div>`+
+    `<div class="p-sub">${escHtml(pr.sub)}</div>`+
+    `<div class="p-foot"><span${actId}>${escHtml(footTxt+extraTxt)}</span><span class="corner-star" aria-hidden="true">✦</span></div>`+
+  `</button>`
+}
+function syncSideMark(){
+  sideMark.classList.toggle('active',bookView==='promises')
+  const hasUnreadPromise=PROMISES.some(pr=>pr.status!=='done'&&readStore('promise_'+pr.id)!=='1')
+  sideMark.classList.toggle('all-acc',!hasUnreadPromise)
+  echoMark.classList.toggle('active',bookView==='echo'&&echoScope==='board')
+  echoMark.classList.toggle('has-notes',scopeNotes('board').length>0)
+}
+function renderEchoHtml(){
+  const isBoard=echoScope==='board'
+  const curL=LETTERS.find(x=>x.id===echoScope)
+  const heading=isBoard?'星夜回音':`${curL?curL.shortDate:''} · 信尾回音`
+  const backLabel=isBoard?'‹ 返回来信':'‹ 返回原信'
+  const list=scopeNotes(echoScope)
+  const myIds=getMyNoteIds()
+  const itemsHtml=notesLoading&&!notesLoaded
+    ? `<div class="echo-empty">正在读取星河回音…</div>`
+    : (list.length
+        ? list.map(n=>{
+            const isMe=n.author==='me'
+            const who=isMe?'jf':'zzn'
+            const canDel=IS_ADMIN||myIds.has(String(n.id))
+            const delBtn=canDel?`<button type="button" class="echo-del" data-del="${n.id}">删除</button>`:''
+            return `<div class="echo-item ${isMe?'is-me':'is-her'}">`+
+              `<div class="echo-meta"><span class="echo-author">${who}</span><span>${escHtml(fmtTime(n.created_at))}${delBtn?' · '+delBtn:''}</span></div>`+
+              `<div class="echo-text">${escHtml(n.body)}</div></div>`
+          }).join('')
+        : `<div class="echo-empty">${isBoard?'这里还没有回音，写下第一句留给对方吧。':'这封信还没有回音，写一句想说的话吧。'}</div>`)
+  const roleCtrl=`<div class="echo-role-group" role="group" aria-label="选择留言角色">`+
+    `<button type="button" class="echo-role-opt opt-me${postAs==='me'?' active':''}" data-role="me">jf</button>`+
+    `<button type="button" class="echo-role-opt opt-her${postAs==='her'?' active':''}" data-role="her">zzn</button>`+
+    `</div>`
+  return `<div class="pbook-head"><span class="pbook-title">${escHtml(heading)}</span>`+
+    `<div class="echo-head-actions"><button type="button" class="echo-refresh${notesLoading?' spin':''}" data-act="refresh-notes" aria-label="刷新回音">↻</button>`+
+    `<button type="button" class="pbook-back" data-act="to-letter">${backLabel}</button></div></div>`+
+    `<div class="echo-list">${itemsHtml}</div>`+
+    `<form class="echo-form" id="echo-form">`+
+      `<textarea class="echo-input" id="echo-input" maxlength="500" placeholder="写一句想说的话…"></textarea>`+
+      `<div class="echo-bar"><div class="echo-who">${roleCtrl}</div><button type="submit" class="echo-send"${notesSending?' disabled':''}>寄出</button></div>`+
+      `<div class="echo-status">${escHtml(notesError)}</div>`+
+    `</form>`
+}
+function renderLetterCard(dirAnim){
+  const paint=()=>{
+    syncSideMark()
+    if(bookView==='echo'){
+      const prevInp=$('echo-input'),savedDraft=(!clearDraftOnce&&prevInp)?prevInp.value:'',wasFocused=prevInp&&document.activeElement===prevInp
+      clearDraftOnce=false
+      letterStage.innerHTML=renderEchoHtml()
+      const nextInp=$('echo-input')
+      if(nextInp&&savedDraft)nextInp.value=savedDraft
+      if(nextInp&&wasFocused)nextInp.focus()
+      const list=letterCard.querySelector('.echo-list')
+      if(list)list.scrollTop=list.scrollHeight
+      return
+    }
+    if(bookView==='promises'&&PROMISES.length){
+      const pr=PROMISES[activePromiseIdx]||PROMISES[0]
+      const multiP=PROMISES.length>1
+      const navHtml=multiP
+        ? `<div class="book-nav">`+
+            `<button type="button" class="nav-btn${activePromiseIdx<=0?' off':''}" data-act="pprev">‹ 上一张</button>`+
+            `<span class="nav-date" style="cursor:default">${pad2(activePromiseIdx+1)} / ${pad2(PROMISES.length)}</span>`+
+            `<button type="button" class="nav-btn${activePromiseIdx>=PROMISES.length-1?' off':''}" data-act="pnext">下一张 ›</button>`+
+          `</div>`
+        : `<div class="pbook-note">${pad2(1)} / ${pad2(1)}</div>`
+      letterStage.innerHTML=
+        `<div class="pbook-head"><span class="pbook-title">约定簿</span>`+
+        `<button type="button" class="pbook-back" data-act="to-letter">‹ 返回原信</button></div>`+
+        `<div class="pbook-stage">${promiseCardHtml(pr,true,0)}</div>`+navHtml
+      return
+    }
+    if(bookView==='dir'){
+      let lastY=''
+      const rows=LETTERS.map((it,idx)=>{
+        const yh=it.year!==lastY?`<div class="dir-year">${escHtml(it.year)}</div>`:''
+        lastY=it.year
+        return yh+`<button type="button" class="dir-item${idx===activeLetterIdx?' cur':''}" data-jump="${idx}"><span>${escHtml(it.preview||(it.lines&&it.lines[0])||'')}</span><small>${escHtml(it.shortDate)}</small></button>`
+      }).join('')
+      letterStage.innerHTML=
+        `<div class="pbook-head"><span class="pbook-title">来信目录</span>`+
+        `<button type="button" class="pbook-back" data-act="to-letter">‹ 返回</button></div>`+
+        `<div class="dir-list">${rows}</div><div class="cat-archive">${(window.ZZN_SHARED.PAGES||[]).map(p=>`<a href="${p.href}">${p.label}</a>`).join("")}</div>`
+      return
+    }
+    const cur=LETTERS[activeLetterIdx]||LETTERS[0]
+    const confessText=typeof cur.confess==='function'?cur.confess():(cur.confess||'')
+    const headHtml=`<div class="lt-en">${escHtml(cur.en)}</div>`
+    let bodyInner=''
+    const isLong=!!cur.paragraphs
+    if(cur.paragraphs){
+      bodyInner=cur.paragraphs.map(par=>`<p>${par.map(escHtml).join('<br>')}</p>`).join('')
+      if(cur.closing)bodyInner+=`<p class="lt-closing">${escHtml(cur.closing)}</p>`
+    }else{
+      bodyInner=`<p>${cur.lines.map(escHtml).join('<br>')}</p>`
+    }
+    if(confessText)bodyInner+=`<p class="lt-confess" id="letter-confess">${escHtml(confessText)}</p>`
+    const bodyHtml=`<div class="lt-body${isLong?' long':''}">${bodyInner}</div>`
+    const cnt=scopeNotes(cur.id).length
+    const echoBtnTxt=cnt>0?`${cnt} 条回音 · 写一句 ›`:'写句回音 ›'
+    const fwBtn=cur.hasFireworkBtn?`<button type="button" class="echo-entry-btn" data-act="watch-fw" style="margin-right:auto">一起看场烟花 ✦</button>`:''
+    const echoRow=`<div class="echo-entry-row">${fwBtn}<button type="button" class="echo-entry-btn" data-act="letter-echo">${echoBtnTxt}</button></div>`
+    const navHtml=`<div class="book-nav">`+
+      `<button type="button" class="nav-btn${activeLetterIdx>=LETTERS.length-1?' off':''}" data-act="older">‹ 上一封</button>`+
+      `<button type="button" class="nav-date" data-act="dir">${escHtml(cur.date)} ▾</button>`+
+      `<button type="button" class="nav-btn${activeLetterIdx<=0?' off':''}" data-act="newer">下一封 ›</button>`+
+    `</div>`
+    letterStage.innerHTML=`<div class="lt-scroll">${headHtml}${bodyHtml}</div>${echoRow}${navHtml}`
+  }
+  if(!dirAnim||reduce){paint();return}
+  const cls=dirAnim>0?'turn-out':'turn-out-r'
+  letterStage.classList.add(cls)
+  setTimeout(()=>{paint();letterStage.classList.remove(cls)},130)
+}
+updateDockLabel();renderLetterCard();addEventListener('hashchange',()=>renderLetterCard())
+sideMark.addEventListener('click',()=>{
+  keepBgm()
+  bookView=bookView==='promises'?'letter':'promises'
+  renderLetterCard(1)
+})
+echoMark.addEventListener('click',()=>{
+  keepBgm()
+  if(bookView==='echo'&&echoScope==='board'){bookView='letter';renderLetterCard(-1);return}
+  echoScope='board';bookView='echo'
+  renderLetterCard(1)
+  fetchNotes(true)
+})
+letterCard.addEventListener('submit',e=>{
+  if(e.target&&e.target.id==='echo-form'){
+    e.preventDefault();keepBgm()
+    const inp=$('echo-input')
+    if(inp&&inp.value.trim())submitNote(inp.value)
+  }
+})
+letterCard.addEventListener('click',e=>{
+  const roleBtn=e.target.closest('[data-role]')
+  if(roleBtn){
+    keepBgm();postAs=roleBtn.dataset.role==='me'?'me':'her';writeStore('role',postAs)
+    for(const b of letterCard.querySelectorAll('.echo-role-opt'))b.classList.toggle('active',b.dataset.role===postAs)
+    return
+  }
+  const del=e.target.closest('[data-del]')
+  if(del){keepBgm();deleteNote(del.dataset.del);return}
+  const act=e.target.closest('[data-act]')?.dataset.act
+  if(act){
+    keepBgm()
+    if(act==='older'&&activeLetterIdx<LETTERS.length-1){activeLetterIdx++;renderLetterCard(1);return}
+    if(act==='newer'&&activeLetterIdx>0){activeLetterIdx--;renderLetterCard(-1);return}
+    if(act==='pprev'&&activePromiseIdx>0){activePromiseIdx--;renderLetterCard(-1);return}
+    if(act==='pnext'&&activePromiseIdx<PROMISES.length-1){activePromiseIdx++;renderLetterCard(1);return}
+    if(act==='dir'){bookView='dir';renderLetterCard(1);return}
+    if(act==='to-letter'){bookView='letter';renderLetterCard(-1);return}
+    if(act==='watch-fw'){closeLetter();setTimeout(()=>cinemaStage.playRealShow(false),260);return}
+    if(act==='letter-echo'){
+      echoScope=(LETTERS[activeLetterIdx]||LETTERS[0]).id
+      bookView='echo';renderLetterCard(1);fetchNotes(true);return
+    }
+    if(act==='refresh-notes'){fetchNotes(false);return}
+    return
+  }
+  const jmp=e.target.closest('[data-jump]')
+  if(jmp){keepBgm();activeLetterIdx=Number(jmp.dataset.jump)||0;bookView='letter';renderLetterCard(-1);return}
+  const vc=e.target.closest('[data-promise]')
+  if(vc){
+    keepBgm()
+    const pid=vc.dataset.promise
+    const pr=PROMISES.find(x=>x.id===pid)
+    if(!pr||pr.status==='done'||vc.classList.contains('acc'))return
+    writeStore('promise_'+pid,'1')
+    vc.classList.add('acc')
+    syncSideMark()
+    const txtEl=vc.querySelector('.p-foot span')
+    if(txtEl)txtEl.textContent=txtEl.textContent.replace(/^收下/,'已收下')
+    playSfx(2,.50,1.06,1100)
+  }
+})
+letterCard.addEventListener('pointerdown',e=>{
+  if(e.target.closest('textarea,input,button'))return
+  swipeX=e.clientX
+})
+letterCard.addEventListener('pointerup',e=>{
+  if(swipeX===null)return
+  const dx=e.clientX-swipeX;swipeX=null
+  if(abs(dx)<48)return
+  if(bookView==='letter'&&LETTERS.length>1){
+    if(dx<0&&activeLetterIdx<LETTERS.length-1){activeLetterIdx++;renderLetterCard(1)}
+    else if(dx>0&&activeLetterIdx>0){activeLetterIdx--;renderLetterCard(-1)}
+  }else if(bookView==='promises'&&PROMISES.length>1){
+    if(dx<0&&activePromiseIdx<PROMISES.length-1){activePromiseIdx++;renderLetterCard(1)}
+    else if(dx>0&&activePromiseIdx>0){activePromiseIdx--;renderLetterCard(-1)}
+  }
+})
+function openLetter(){
+  if(deck.open||letterDlg.open||blessingHub.isOpen||letterDlg.classList.contains('leaving'))return
+  keepBgm();playSfx(1,.44,1.02,900)
+  if(LETTERS[0])writeStore('read_'+LETTERS[0].id,'1')
+  bookView='letter';activeLetterIdx=0;activePromiseIdx=0
+  updateDockLabel();renderLetterCard()
+  letterArmed=false
+  letterDlg.showModal()
+  syncLetterDock(false)
+  fetchNotes(true)
+}
+function closeLetter(){
+  if(!letterDlg.open||letterDlg.classList.contains('leaving'))return
+  keepBgm();letterDlg.classList.add('leaving')
+  setTimeout(()=>{letterDlg.close();letterDlg.classList.remove('leaving');syncLetterDock(started&&cinemaStage.introDone&&!deck.open&&!blessingHub.isOpen&&!(isFinite(finalAt)&&elapsed-finalAt<6.5))},reduce?0:240)
+}
+letterDock.addEventListener('click',openLetter)
+letterDlg.addEventListener('pointerdown',()=>letterArmed=true,true)
+letterDlg.addEventListener('click',e=>{
+  if(e.detail&&!letterArmed){e.preventDefault();e.stopImmediatePropagation();return}
+  letterArmed=false
+  if(e.target===letterDlg)closeLetter()
+})
+letterDlg.oncancel=e=>{e.preventDefault();closeLetter()}
+$('letter-close').onclick=closeLetter
+turn.onclick=()=>{
+ if(deck.classList.contains('leaving'))return
+ keepBgm()
+ if(sheet.classList.contains('mars'))return foldCard()
+ const back=!turn.classList.contains('turned')
+ leaf(back);flipCard(back)
+}
+function local(e){return [(e.clientX-ox)/S,(e.clientY-oy)/S]}
+cv.addEventListener('pointerdown',e=>{
+  if(!started||!e.isPrimary)return
+  const [x,y]=local(e)
+  if(song.paused||audioCtx?.state==='suspended')play()
+  spin=0;pressed={x,y,last:x,oldY:y,id:e.pointerId,dist:0}
+  cv.setPointerCapture(e.pointerId)
+})
+cv.addEventListener('pointermove',e=>{
+  if(!pressed||e.pointerId!==pressed.id)return
+  const [x,y]=local(e),dx=x-pressed.last
+  pressed.dist=max(pressed.dist,hypot(x-pressed.x,y-pressed.y));pressed.last=x
+  if(free&&pressed.dist>6){aim+=dx*.007;tilt=clamp(tilt+(y-pressed.oldY)*.003,-1.48,1.48);pressed.oldY=y;extraTurn+=dx*(layerRender?.003:.01);spin=clamp(dx*.14,-3,3)}
+})
+cv.addEventListener('pointerup',e=>{
+  if(!pressed||pressed.id!==e.pointerId)return
+  const pressedX=pressed.x,pressedY=pressed.y,[x,y]=local(e),drift=max(pressed.dist,hypot(x-pressed.x,y-pressed.y));pressed=null
+  if((!free&&!cinemaStage.introDone)||drift>11)return
+  fire=elapsed;blessingHub.onSkyTap(clamp(pressedX,52,398),pressedY)
+})
+cv.onpointercancel=()=>pressed=null
+addEventListener('keydown',e=>{
+  if(deck.open||letterDlg.open||blessingHub.isOpen||browsing||e.repeat||['BUTTON','INPUT','TEXTAREA'].includes(e.target.tagName)||!['Enter',' '].includes(e.key))return
+  e.preventDefault()
+  if(!started)begin()
+  else if(free)blessingHub.onSkyTap(225,235)
+})
+
+let introClock=0,forYouPts=[],forYouGlints=[]
+function initForYouStars(){
+  const off=document.createElement('canvas')
+  off.width=380;off.height=130
+  const oc=off.getContext('2d')
+  oc.clearRect(0,0,380,130)
+  oc.font='normal 72px WinterEN,Georgia,serif'
+  oc.textAlign='center';oc.textBaseline='middle'
+  oc.fillStyle='#fff'
+  oc.fillText('For You',190,66)
+  const img=oc.getImageData(0,0,380,130).data
+  const cand=[]
+  for(let y=0;y<130;y+=2){
+    for(let x=0;x<380;x+=2){
+      const a=img[(y*380+x)*4+3]
+      if(a>95)cand.push([x,y,a/255])
+    }
+  }
+  const r=rng(20261224)
+  for(let i=cand.length-1;i>0;i--){
+    const j=floor(r()*(i+1));const tmp=cand[i];cand[i]=cand[j];cand[j]=tmp
+  }
+  const count=min(780,cand.length)
+  forYouPts=[];forYouGlints=[]
+  for(let i=0;i<count;i++){
+    const [px,py,w]=cand[i]
+    const tx=225+(px-190)*.62+(r()-.5)*.8
+    const ty=564+(py-66)*.62+(r()-.5)*.8
+    const ang=r()*T,dist=34+Math.pow(r(),.75)*96
+    const bangAng=Math.atan2(ty-407,tx-225)+(r()-.5)*.55
+    const pt={
+      tx,ty,
+      sx:tx+cos(ang)*dist,sy:ty+sin(ang)*dist*.82,
+      bangX:cos(bangAng)*(145+r()*265),
+      bangY:sin(bangAng)*(145+r()*265),
+      delay:r()*.72,
+      dur:1.55+r()*1.05,
+      sz:1.65+Math.pow(r(),1.75)*2.75,
+      a:(.38+.44*r())*w,
+      tw:r()*T,
+      col:r()<.66?0:(r()<.90?1:2)
+    }
+    forYouPts.push(pt)
+    if(forYouGlints.length<8&&w>.88&&i%47===0)forYouGlints.push(pt)
+  }
+  introClock=0
+}
+function drawForYouStars(time,dt){
+  if(!forYouPts.length)return
+  if(!started){
+    introClock+=dt
+    c.save()
+    c.globalCompositeOperation='lighter'
+    // 1. Subtle champagne starlight veil emerging softly behind the coalescing particles
+    const veil=reduce?.27:smooth(.72,2.45,introClock)*.27
+    if(veil>.005){
+      c.save()
+      c.font='normal 44.6px WinterEN,Georgia,serif'
+      c.textAlign='center';c.textBaseline='middle'
+      c.shadowColor='rgba(246,208,148,.58)';c.shadowBlur=11
+      c.fillStyle='#f6e4c4'
+      c.globalAlpha=veil*(.88+.12*sin(time*1.15))
+      c.fillText('For You',225,564)
+      c.restore()
+    }
+    // 2. 780 converging stardust micro-particles
+    const allFade=smooth(0,.55,introClock)
+    for(let i=0;i<forYouPts.length;i++){
+      const p=forYouPts[i]
+      const k=reduce?1:clamp((introClock-p.delay)/p.dur)
+      const ease=1-Math.pow(1-k,3)
+      const driftX=sin(time*.85+p.tw)*(.9+2.1*(1-ease))
+      const driftY=cos(time*.72+p.tw*1.3)*(.85+1.9*(1-ease))
+      const x=mix(p.sx,p.tx,ease)+driftX
+      const y=mix(p.sy,p.ty,ease)+driftY
+      const tw=.68+.32*sin(time*2.1+p.tw)
+      const alpha=min(1,allFade*p.a*tw*(.34+.66*ease))
+      const s=p.sz*(.9+.24*ease)
+      c.globalAlpha=alpha
+      c.drawImage(dots[p.col],x-s,y-s,s*2,s*2)
+    }
+    // 3. 8 delicate micro-glints breathing along key strokes
+    const glintShow=reduce?.7:smooth(1.5,2.6,introClock)
+    if(glintShow>.01){
+      for(let i=0;i<forYouGlints.length;i++){
+        const p=forYouGlints[i],g=.35+.65*Math.pow(.5+.5*sin(time*2.2+p.tw*2),2)
+        sparkle(c,p.tx,p.ty,3.6*g,'#fff5df',glintShow*g*.58,0,4)
+      }
+    }
+    c.restore()
+    return
+  }
+  // On tap: lock veil and particles to the exact same scale-around-core transform and dissolve veil before blast (zero double-vision!)
+  if(t>=0&&t<2.15&&!reduce){
+    c.save()
+    c.globalCompositeOperation='lighter'
+    const pull=smooth(0,.52,t),sc=1-pull*.26
+    const blast=t>.52?(1-exp(-(t-.52)*2.8)):0
+    const veilBase=smooth(.72,2.45,introClock)*.27
+    const veilOut=veilBase*(1-smooth(0,.28,t))
+    if(veilOut>.004){
+      c.save()
+      c.translate(225,407);c.scale(sc,sc);c.translate(-225,-407)
+      c.font='normal 44.6px WinterEN,Georgia,serif'
+      c.textAlign='center';c.textBaseline='middle'
+      c.shadowColor='rgba(246,208,148,.45)';c.shadowBlur=10
+      c.fillStyle='#f6e4c4'
+      c.globalAlpha=veilOut
+      c.fillText('For You',225,564)
+      c.restore()
+    }
+    const fadeOut=1-smooth(.56,1.85,t)
+    const allVis=smooth(0,.55,introClock)
+    for(let i=0;i<forYouPts.length;i++){
+      const p=forYouPts[i]
+      const k=clamp((introClock-p.delay)/p.dur),ease=1-Math.pow(1-k,3)
+      const x0=mix(p.sx,p.tx,ease),y0=mix(p.sy,p.ty,ease)
+      const px=225+(x0-225)*sc+p.bangX*blast
+      const py=407+(y0-407)*sc+p.bangY*blast
+      const s=p.sz*(1+.30*blast)
+      c.globalAlpha=min(1,allVis*p.a*fadeOut*(.72+.28*sin(time*4+p.tw)))
+      c.drawImage(dots[p.col],px-s,py-s,s*2,s*2)
+    }
+    c.restore()
+  }
+}
+
+
+const choreoFX = (() => {
+  const r = rng(202612249);
+  const wakeMotes = Array.from({length: 64}, (_, i) => ({
+    sIdx: i % 3,
+    u: 0.08 + r() * 0.88,
+    begin: 2.05 + (i / 64) * 1.95 + r() * 0.25,
+    dur: 1.55 + r() * 0.75,
+    radScale: 0.72 + r() * 0.52,
+    angOff: (r() - 0.5) * 0.55,
+    sz: 1.7 + Math.pow(r(), 1.5) * 2.4,
+    col: r() < 0.58 ? 0 : 1,
+    tw: r() * T,
+  }));
+  const crownStream = Array.from({length: 28}, (_, i) => ({
+    helix: i % 2,
+    delay: (i / 28) * 0.42 + r() * 0.06,
+    dur: 0.96 + r() * 0.18,
+    radJit: 0.88 + r() * 0.28,
+    sz: 2.0 + Math.pow(r(), 1.4) * 2.6,
+    tw: r() * T,
+  }));
+
+  function sampleStream(m, p) {
+    const ease = p * p * (3 - 2 * p);
+    const startAng = m.sIdx * 2.0943951 + m.angOff;
+    const curAng = startAng + ease * 4.25 + m.u * 2.2;
+    const startR = (205 + 85 * m.radScale);
+    const endR = 158 * Math.pow(1 - m.u, 0.86) * 0.82;
+    const rad = mix(startR, endR, ease);
+    const y0 = 640 - m.u * 130 + (m.sIdx - 1) * 32;
+    const y1 = BOTTOM - 419 * m.u;
+    const y = mix(y0, y1, ease) + sin(curAng) * rad * 0.20;
+    const x = 225 + cos(curAng) * rad;
+    return [x, y];
+  }
+
+  function sampleCrown(m, p) {
+    const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    const ang = m.helix * PI + ease * 5.65 + 0.35;
+    const rad = (176 * Math.pow(1 - ease, 0.92)) * m.radJit;
+    const x = mix(225 + cos(ang) * rad, gems[0].x, Math.pow(ease, 2.2));
+    const y = mix(BOTTOM - 419 * ease + sin(ang) * rad * 0.19, gems[0].y, Math.pow(ease, 2.2));
+    return [x, y];
+  }
+
+  return {
+    draw(t, elapsed, fade) {
+      if (reduce || t < 0.5 || t > 7.4 || fade <= 0.001) return;
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+
+      if (t >= 0.70 && t < 1.85) {
+        const a2 = t - 0.82;
+        const p2 = bell(a2, 0.08, 0.24) * fade;
+        const spread = 1 - exp(-max(0, a2) * 2.8);
+        aura(c, 225, 407, 45 + 150 * spread, 42 + 140 * spread, '#ffd8a0', p2 * 0.32);
+        aura(c, 225, 407, 18 + 52 * spread, 18 + 52 * spread, '#fff2d8', p2 * 0.44);
+      }
+
+      if (t >= 2.0 && t < 5.75) {
+        for (const m of wakeMotes) {
+          const p = (t - m.begin) / m.dur;
+          if (p <= 0 || p >= 1) continue;
+          const env = smooth(0, 0.18, p) * (1 - smooth(0.76, 1.0, p)) * fade;
+          const tw = 0.7 + 0.3 * sin(elapsed * 5 + m.tw);
+          for (let k = 0; k < 4; k++) {
+            const pk = p - k * 0.022;
+            if (pk <= 0) continue;
+            const [x, y] = sampleStream(m, pk);
+            const dec = 1 - k * 0.24;
+            const w = m.sz * (1.85 - k * 0.28);
+            c.globalAlpha = min(1, env * tw * dec * (k === 0 ? 0.72 : 0.36));
+            c.drawImage(dots[m.col], x - w, y - w, w * 2, w * 2);
+          }
+        }
+      }
+
+      if (t >= 4.78 && t < 6.45) {
+        for (const m of crownStream) {
+          const p = (t - (4.82 + m.delay)) / m.dur;
+          if (p <= 0 || p >= 1) continue;
+          const env = smooth(0, 0.16, p) * (1 - smooth(0.88, 1.0, p)) * fade;
+          const tw = 0.75 + 0.25 * sin(elapsed * 6.5 + m.tw);
+          for (let k = 0; k < 5; k++) {
+            const pk = p - k * 0.018;
+            if (pk <= 0) continue;
+            const [x, y] = sampleCrown(m, pk);
+            const dec = 1 - k * 0.20;
+            const w = m.sz * (2.05 - k * 0.26);
+            c.globalAlpha = min(1, env * tw * dec * (k === 0 ? 0.88 : 0.42));
+            c.drawImage(dots[0], x - w, y - w, w * 2, w * 2);
+          }
+        }
+      }
+
+      if (t >= 5.80 && t < 7.25) {
+        const ca = t - 5.92;
+        const bloom = bell(ca, 0.08, 0.34) * fade;
+        const tx = gems[0].x, ty = gems[0].y;
+        aura(c, tx, ty, 35 + 88 * (1 - exp(-max(0, ca) * 3)), 35 + 88 * (1 - exp(-max(0, ca) * 3)), '#ffdfa6', bloom * 0.48);
+        sparkle(c, tx, ty, 19 * bloom, '#fff8e6', bloom * 0.85, elapsed * 0.4, 4);
+      }
+
+      c.restore();
+    }
+  };
+})();
+
+
+// =========================================================================
+// SHINKAI MOONLIT RAIL STARRY LAKE + NAGAOKA FIREWORKS + MODE A+C
+// 12 Count-free Blessing Menu (Reveal All / Hide All) + Borderless Cinema Eggs
+// =========================================================================
+const BLESSINGS=(window.ZZN_SHARED&&window.ZZN_SHARED.BLESSINGS)||[
+  '岁岁平安','万事胜意','喜乐常伴','顺遂无忧'
+]
+
+const cinemaStage=(()=>{
+  const fwWrap=$('fw-video-wrap'), fwVid=$('fw-vid'), bgVeil=$('bg-veil')
+  let videoPlaying=false, videoPlayStart=0, videoBooms=[], introShowDone=false, introGuardTimer=0
+  let skyLight={a:0, col:'#ffd488', x:225, y:235}
+  const meteors=[], lakeRipples=[], lakeArcs=[]
+  let lakeStarPos={x:152, y:526}, lakeStarAlpha=0, lakeStarTarget=0
+
+  // ---- EAR-VERIFIED DISTANT-LAKESIDE MOVIE FIREWORK BANK (ZERO LAUNCH SPRAY, ZERO CROWD VOICE) ----
+  const fwClips=[
+    'assets/fw-boom.mp3?v=lake1',
+    'assets/fw-burst.mp3?v=lake1',
+    'assets/fw-deep.mp3?v=lake1'
+  ]
+  const fwBufs=[null,null,null], fwLoads=[null,null,null]
+  function loadFwClip(idx){
+    if(fwBufs[idx])return Promise.resolve(fwBufs[idx])
+    if(!audioCtx)return Promise.resolve(null)
+    if(!fwLoads[idx]){
+      fwLoads[idx]=fetch(fwClips[idx]).then(r=>r.ok?r.arrayBuffer():null)
+        .then(ab=>ab&&audioCtx?audioCtx.decodeAudioData(ab.slice(0)):null)
+        .then(buf=>{if(buf)fwBufs[idx]=buf; return buf})
+        .catch(()=>null)
+    }
+    return fwLoads[idx]
+  }
+  function preloadFwAudio(){ensureAudio(); loadFwClip(0); loadFwClip(1); loadFwClip(2)}
+
+  function finishIntroShow(){
+    if(introShowDone)return
+    introShowDone=true
+    clearTimeout(introGuardTimer)
+    fwWrap.classList.remove('on')
+    videoPlaying=false
+  }
+
+  function chimeNote(freq, delay=0, dur=1.4, vol=.11, harmonic=2){
+    if(song.muted||document.hidden)return
+    ensureAudio()
+    if(!audioCtx||!master||audioCtx.state!=='running')return
+    try{
+      const t0=audioCtx.currentTime+delay
+      const o1=audioCtx.createOscillator(), o2=audioCtx.createOscillator(), g=audioCtx.createGain()
+      o1.type='sine'; o2.type='triangle'
+      o1.frequency.setValueAtTime(freq, t0)
+      o2.frequency.setValueAtTime(freq*harmonic, t0)
+      const g2=audioCtx.createGain(); g2.gain.value=.18
+      g.gain.setValueAtTime(.0001, t0)
+      g.gain.linearRampToValueAtTime(vol, t0+.018)
+      g.gain.exponentialRampToValueAtTime(.0005, t0+dur)
+      o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master)
+      o1.start(t0); o2.start(t0); o1.stop(t0+dur+.05); o2.stop(t0+dur+.05)
+    }catch{}
+  }
+
+  function whooshSfx(){
+    // Silent snowy lakeside ascent — zero close-mic spray/inflating sound!
+  }
+
+  function playOpeningCue(){
+    preloadFwAudio()
+  }
+
+  function lakeDropSfx(){
+    if(song.muted||document.hidden)return
+    ensureAudio()
+    if(!audioCtx||!master||audioCtx.state!=='running')return
+    try{
+      const t0=audioCtx.currentTime
+      const osc=audioCtx.createOscillator(), g=audioCtx.createGain()
+      osc.type='sine'
+      osc.frequency.setValueAtTime(540+Math.random()*40, t0)
+      osc.frequency.exponentialRampToValueAtTime(860+Math.random()*60, t0+.11)
+      g.gain.setValueAtTime(.0001, t0)
+      g.gain.linearRampToValueAtTime(.11, t0+.010)
+      g.gain.exponentialRampToValueAtTime(.0004, t0+.28)
+      osc.connect(g); g.connect(master); osc.start(t0); osc.stop(t0+.32)
+    }catch{}
+  }
+
+  function lakeStarStepSfx(step){
+    // Clean bright celesta note (no clashing drone): step 0 -> G5, step 1 -> B5
+    if(step===0){chimeNote(783.99, 0, 1.15, .14, 2)}
+    else{chimeNote(987.77, 0, 1.25, .15, 2)}
+  }
+
+  function meteorChordSfx(){
+    // Light, crisp sparkling meteor wind-chime shimmer (no low clashing pad against BGM!)
+    const notes=[1046.5, 1318.5, 1567.98, 2093.0]
+    notes.forEach((f,i)=>chimeNote(f, i*.085, 1.35-i*.12, .11-i*.012, 2))
+  }
+
+  function paperSfx(up=true){
+    chimeNote(up?880:740, 0, .42, .055, 2)
+  }
+
+  function duckBgmBriefly(ms=1100){
+    try{
+      if(!song.muted&&!song.paused){
+        song.volume=BGM_DUCK
+        clearTimeout(duckTimer)
+        duckTimer=setTimeout(()=>{try{song.volume=BGM_BASE}catch{}}, ms)
+      }
+    }catch{}
+  }
+
+  function boomSfx(scale=1, crackle=true, delay=0, deep=false){
+    if(song.muted||document.hidden)return
+    ensureAudio()
+    if(!audioCtx||!master||audioCtx.state!=='running')return
+    const clipIdx=deep?0:(Math.random()<.65?1:2)
+    const buf=fwBufs[clipIdx]||fwBufs[1]||fwBufs[0]||fwBufs[2]
+    if(buf){
+      try{
+        const nowT=audioCtx.currentTime+delay
+        const src=audioCtx.createBufferSource(); src.buffer=buf
+        src.playbackRate.value=(deep?(.94+Math.random()*.08):(.93+Math.random()*.12))
+        const g=audioCtx.createGain()
+        g.gain.setValueAtTime(min(.58, (deep?.46:.38)*scale), nowT)
+        src.connect(g); g.connect(master); src.start(nowT)
+        return
+      }catch{}
+    }
+    loadFwClip(clipIdx)
+  }
+
+  function playRealShow(isOpening=false){
+    bgVeil.classList.add('open')
+    videoPlaying=true; videoPlayStart=elapsed
+    if(isOpening){
+      introShowDone=false
+      clearTimeout(introGuardTimer)
+      // Fallback safety unlock (15.6s) in case an environment blocks video ended event
+      introGuardTimer=setTimeout(()=>finishIntroShow(), 15600)
+    }
+    videoBooms=[
+      {t:0.55, s:1.15, c:true, col:'#fff0d2', a:.36},
+      {t:4.15, s:0.82, c:true, col:'#ffbe6b', a:.28},
+      {t:4.85, s:0.90, c:true, col:'#ffae58', a:.32},
+      {t:7.55, s:1.38, c:true, col:'#ffd474', a:.48},
+      {t:9.15, s:0.65, c:true, col:'#ffaa4c', a:.26},
+    ]
+    fwWrap.classList.add('on')
+    try{
+      fwVid.pause(); fwVid.currentTime=0
+      const pr=fwVid.play()
+      if(pr&&pr.catch)pr.catch(()=>{
+        fwWrap.classList.remove('on'); videoPlaying=false
+        launchTap(225,215,0,1.22); setTimeout(()=>launchTap(140,250,1,1.04),620); setTimeout(()=>launchTap(312,240,2,1.06),1120)
+        if(isOpening)setTimeout(()=>finishIntroShow(), 3800)
+      })
+    }catch{
+      fwWrap.classList.remove('on'); videoPlaying=false
+      if(isOpening)setTimeout(()=>finishIntroShow(), 2200)
+    }
+  }
+
+  fwVid.addEventListener('ended',()=>{
+    fwWrap.classList.remove('on')
+    videoPlaying=false
+    if(!introShowDone)finishIntroShow()
+  })
+
+  function stopRealShow(){
+    videoPlaying=false; videoBooms.length=0; clearTimeout(introGuardTimer)
+    fwWrap.classList.remove('on')
+    try{fwVid.pause(); fwVid.currentTime=0}catch{}
+  }
+
+  // ---- 4-LAYER 35MM DEPTH-OF-FIELD REAL SNOWFALL ----
+  const snowSprites=[0,1,2].map(tier=>{
+    const sz=tier===2?48:(tier===1?24:12), cv=document.createElement('canvas')
+    cv.width=cv.height=sz
+    const g=cv.getContext('2d'), r=sz/2, gr=g.createRadialGradient(r,r,0,r,r,r)
+    if(tier===0){
+      gr.addColorStop(0,'rgba(250,252,255,.95)'); gr.addColorStop(.5,'rgba(232,242,255,.46)'); gr.addColorStop(1,'rgba(220,235,255,0)')
+    }else if(tier===1){
+      gr.addColorStop(0,'rgba(255,255,255,.94)'); gr.addColorStop(.4,'rgba(236,245,255,.55)'); gr.addColorStop(.78,'rgba(218,232,255,.16)'); gr.addColorStop(1,'rgba(218,232,255,0)')
+    }else{
+      gr.addColorStop(0,'rgba(248,252,255,.44)'); gr.addColorStop(.58,'rgba(236,244,255,.32)'); gr.addColorStop(.82,'rgba(242,248,255,.14)'); gr.addColorStop(1,'rgba(234,244,255,0)')
+    }
+    g.fillStyle=gr; g.fillRect(0,0,sz,sz); return cv
+  })
+
+  const flakes=(()=>{
+    const r=rng(202703), list=[]
+    for(let i=0;i<110;i++)list.push({tier:0,x:r()*520-35,y:r()*840-20,sz:2.1+r()*2.3,vy:14+r()*15,vx:-6+r()*12,amp:5+r()*9,freq:.5+r()*.7,ph:r()*T,a:.28+r()*.36})
+    for(let i=0;i<78;i++)list.push({tier:1,x:r()*520-35,y:r()*840-20,sz:4.6+r()*4.5,vy:27+r()*25,vx:-10+r()*20,amp:10+r()*18,freq:.7+r()*.9,ph:r()*T,a:.50+r()*.42})
+    for(let i=0;i<24;i++)list.push({tier:2,x:r()*520-35,y:r()*840-20,sz:13+r()*18,vy:46+r()*40,vx:-15+r()*30,amp:18+r()*26,freq:.6+r()*.8,ph:r()*T,a:.38+r()*.38})
+    return list
+  })()
+
+  function drawSnow(dt,fade){
+    if(reduce||fade<=.01)return
+    const stepDt=min(dt,.05), wind=sin(now*.32)*13+cos(now*.19)*6
+    c.save(); c.globalCompositeOperation='screen'
+    for(const f of flakes){
+      const sway=sin(now*f.freq+f.ph)*f.amp
+      f.x+=(f.vx+wind*(f.tier===0?.35:(f.tier===1?.7:1.12))+sway*.22)*stepDt
+      f.y+=f.vy*stepDt
+      if(f.y>worldB+24){f.y=worldT-24; f.x=worldL+Math.random()*(worldR-worldL)}
+      if(f.x<worldL-32)f.x=worldR+28
+      if(f.x>worldR+32)f.x=worldL-28
+      const tw=.82+.18*sin(now*2.1+f.ph)
+      const litBoost=skyLight.a>.02&&f.y<520?(1+skyLight.a*1.12):1
+      c.globalAlpha=min(.95, f.a*tw*litBoost*fade)
+      c.drawImage(snowSprites[f.tier], f.x-f.sz/2, f.y-f.sz/2, f.sz, f.sz)
+    }
+    if(skyLight.a>.03){
+      c.globalCompositeOperation='lighter'
+      aura(c, skyLight.x, skyLight.y, 260, 210, skyLight.col, skyLight.a*.28*fade)
+    }
+    c.restore()
+  }
+
+  // ---- ALPINE LAKE MIRROR REFLECTION + SEQUENTIAL 3-STAR LAKE CHASE CLUE ----
+  function drawWaterReflection(fade, dt=.016, activeStar=null){
+    if(reduce||!started||fade<=.01)return
+    const waterTop=448, waterH=152
+    if(activeStar){
+      lakeStarTarget=1
+      lakeStarPos={x:activeStar.x, y:activeStar.y, step:activeStar.step||0}
+    }else{
+      lakeStarTarget=0
+    }
+    lakeStarAlpha+=(lakeStarTarget-lakeStarAlpha)*min(1, dt*3.0)
+    c.save(); c.globalCompositeOperation='lighter'
+    // Draw the active sequential lake starlight point (step 0 -> 1 -> 2 across the lake!)
+    if(lakeStarAlpha>.015){
+      const rx0=lakeStarPos.x, ry0=lakeStarPos.y, st=lakeStarPos.step||0
+      const pulse=.55+.45*sin(now*(2.1+st*.45))
+      const cyc=(now*(.30+st*.06))%1
+      const ringA=sin(cyc*PI)*sin(cyc*PI)*(.34+st*.06)*lakeStarAlpha*fade
+      const ringCol=st===0?'rgba(226,238,255,.86)':(st===1?'rgba(255,232,188,.90)':'rgba(255,220,152,.95)')
+      if(ringA>.006){
+        c.beginPath(); c.ellipse(rx0, ry0, 9+cyc*40, 2.4+cyc*9, 0, 0, T)
+        c.strokeStyle=ringCol; c.lineWidth=1.15; c.globalAlpha=ringA; c.stroke()
+      }
+      const sa=(.46+.38*pulse)*lakeStarAlpha*fade
+      aura(c, rx0, ry0, 22+5*pulse+st*3, 9+2*pulse+st*1.5, st===0?'#d6e6ff':'#ffe4b0', sa*.42)
+      star(rx0, ry0, 6.8+1.5*pulse+st*1.1, sa, 1)
+    }
+    let glowA=skyLight.a, glowCol=skyLight.col, glowX=skyLight.x
+    if(videoPlaying){
+      const vt=fwVid.currentTime||(elapsed-videoPlayStart)
+      if(vt>.35&&vt<3.9){glowA=max(glowA,.36*(1-abs(vt-2.0)/2.1)); glowCol='#ffebc2'; glowX=225}
+      else if(vt>=3.9&&vt<7.1){glowA=max(glowA,.32*(.75+.25*sin(now*6))); glowCol='#ffaf58'; glowX=225}
+      else if(vt>=7.1&&vt<13.8){glowA=max(glowA,.45*clamp(1-(vt-8.2)/6.2)); glowCol='#ffc45c'; glowX=225}
+    }
+    if(glowA>.015){
+      const rx=mix(glowX,225,.28)
+      aura(c, rx, waterTop+waterH*.44, 165, 42, glowCol, glowA*.34*fade)
+      for(let i=0;i<14;i++){
+        const f=i/14, ry=waterTop+8+f*(waterH-16)
+        const rw=(124-f*72)*(.75+.25*sin(now*3.1+i*1.9))
+        const sx=rx+sin(now*2.2+i*2.3)*(7+f*12)
+        const ra=glowA*(1-f*.70)*(.16+.10*sin(now*4.5+i*3.1))*fade
+        if(ra>.004){
+          const g=c.createLinearGradient(sx-rw/2,ry,sx+rw/2,ry)
+          g.addColorStop(0,'rgba(255,214,138,0)'); g.addColorStop(.5,glowCol); g.addColorStop(1,'rgba(255,214,138,0)')
+          c.fillStyle=g; c.globalAlpha=ra; c.fillRect(sx-rw/2, ry, rw, 1.9)
+        }
+      }
+    }
+    c.restore()
+  }
+
+  // ---- INTERACTIVE FINGERTIP SOFT-GLOW TAP FIREWORKS ----
+  const FW_W=560, FW_H=620, OFFSET_X=55
+  const fwCv=document.createElement('canvas'); fwCv.width=FW_W; fwCv.height=FW_H
+  const fx=fwCv.getContext('2d')
+  const shells=[], sparks=[], smokes=[]
+  const palettes=[
+    {hot:'#fff0c0', main:'#ffbe44', cool:'#dc6e1c', ember:'#7e2d0c', smoke:'#e8a048'},
+    {hot:'#ffd8e8', main:'#ff7ca8', cool:'#cf3e78', ember:'#721c44', smoke:'#e0709e'},
+    {hot:'#d0eeff', main:'#5cc0ff', cool:'#2b6ae0', ember:'#163284', smoke:'#5498ec'},
+    {hot:'#fff2cc', main:'#ffd072', cool:'#c68436', ember:'#6e3814', smoke:'#d8a65c'},
+  ]
+
+  function launchTap(tx,ty,palIdx,scale=1.08,onBurst=null){
+    const rec=palettes[palIdx!==undefined?palIdx:floor(Math.random()*palettes.length)]
+    const sy=438
+    whooshSfx(0, .26*min(1.2, scale))
+    shells.push({x:tx+(Math.random()-.5)*24,y:sy,sx:tx+(Math.random()-.5)*24,sy,tx,ty,t:0,dur:.68+Math.random()*.16,rec,scale,sway:(Math.random()-.5)*14,onBurst})
+  }
+
+  function burstTap(sh){
+    boomSfx(sh.scale*.92, true, 0, sh.scale>=1.2)
+    skyLight={a:min(.50, skyLight.a+.36*sh.scale), col:sh.rec.main, x:sh.tx, y:sh.ty}
+    smokes.push({x:sh.tx, y:sh.ty, r:34*sh.scale, maxR:150*sh.scale, col:sh.rec.smoke, core:sh.rec.hot, age:0, life:1.3})
+    const count=Math.round(135*sh.scale)
+    for(let i=0;i<count;i++){
+      const u=Math.random()*2-1, phi=Math.random()*T, s=sqrt(max(0,1-u*u))
+      const spd=(268+Math.random()*65)*sh.scale, z=s*sin(phi), depth=.76+.24*z
+      sparks.push({
+        x:sh.tx,y:sh.ty,ox:sh.tx,oy:sh.ty,vx:s*cos(phi)*spd,vy:u*spd*.92-22,
+        drag:2.08,grav:74,age:0,life:2.35+Math.random()*.9,sz:(1.1+Math.random()*.9)*depth,
+        rec:sh.rec,strobe:Math.random()<.35,tw:Math.random()*T,depth
+      })
+    }
+    if(sh.onBurst)try{sh.onBurst(sh.tx,sh.ty)}catch{}
+  }
+
+  function stepAndDrawTap(dt,fade){
+    if(reduce||fade<=.01)return
+    const stepDt=min(dt,.045)
+    if(skyLight.a>.002)skyLight.a*=exp(-2.1*stepDt)
+    if(videoPlaying){
+      const vt=fwVid.currentTime||(elapsed-videoPlayStart)
+      if(vt>7.4&&vt<13.2){
+        const pulse=.20+.12*sin(now*3.4)
+        if(skyLight.a<pulse){skyLight.a=pulse; skyLight.col='#ffc962'; skyLight.x=225; skyLight.y=230}
+      }
+      while(videoBooms.length&&vt>=videoBooms[0].t){
+        const bm=videoBooms.shift(); boomSfx(bm.s,bm.c,0,bm.s>=1.1)
+        skyLight={a:max(skyLight.a,bm.a), col:bm.col, x:225, y:230}
+      }
+    }
+    const fadeAmt=1-exp(-4.2*stepDt)
+    fx.save(); fx.globalCompositeOperation='destination-out'
+    fx.fillStyle=`rgba(0,0,0,${clamp(fadeAmt,.035,.22)})`; fx.fillRect(0,0,FW_W,FW_H); fx.restore()
+
+    for(let i=shells.length-1;i>=0;i--){
+      const sh=shells[i]; sh.t+=stepDt
+      const p=clamp(sh.t/sh.dur), ease=1-pow(1-p,2.1)
+      sh.x=mix(sh.sx,sh.tx,p)+sin(p*PI)*sh.sway*(1-p)
+      sh.y=mix(sh.sy,sh.ty,ease)
+      if(p>=1){burstTap(sh); shells.splice(i,1)}
+    }
+    fx.save(); fx.lineCap='round'
+    for(let i=sparks.length-1;i>=0;i--){
+      const sp=sparks[i]; sp.ox=sp.x; sp.oy=sp.y; sp.age+=stepDt
+      const p=sp.age/sp.life
+      if(p>=1){sparks.splice(i,1); continue}
+      const damp=exp(-sp.drag*stepDt)
+      sp.vx*=damp; sp.vy=sp.vy*damp+sp.grav*stepDt; sp.x+=sp.vx*stepDt; sp.y+=sp.vy*stepDt
+      const col=p<.06?sp.rec.hot:(p<.54?sp.rec.main:(p<.82?sp.rec.cool:sp.rec.ember))
+      const env=(1-smooth(.52,1,p))*sp.depth
+      const flk=sp.strobe&&p>.42?(sin(elapsed*26+sp.tw)>0?1:.15):(.84+.16*sin(elapsed*11+sp.tw))
+      const a=env*flk
+      if(a>.02){
+        fx.globalCompositeOperation='source-over'; fx.globalAlpha=min(.94,a*.88)
+        fx.beginPath(); fx.moveTo(sp.ox+OFFSET_X,sp.oy); fx.lineTo(sp.x+OFFSET_X,sp.y)
+        fx.strokeStyle=col; fx.lineWidth=sp.sz*(1.05-p*.42); fx.stroke()
+        if(p<.65){
+          fx.globalCompositeOperation='lighter'; fx.globalAlpha=a*.26; fx.fillStyle=col
+          fx.beginPath(); fx.arc(sp.x+OFFSET_X,sp.y,sp.sz*(.68-p*.28),0,T); fx.fill()
+        }
+      }
+    }
+    fx.restore()
+
+    c.save(); c.globalCompositeOperation='lighter'
+    for(let i=smokes.length-1;i>=0;i--){
+      const sm=smokes[i]; sm.age+=stepDt
+      if(sm.age>=sm.life){smokes.splice(i,1); continue}
+      const p=sm.age/sm.life, r=mix(sm.r,sm.maxR,1-pow(1-p,2.1)), a=sin(p*PI)*(1-p)*.22*fade
+      if(a>.003)aura(c,sm.x,sm.y,r,r*.92,sm.col,a)
+      if(p<.20)aura(c,sm.x,sm.y,r*.42,r*.42,sm.core,(1-p/.20)*(1-p/.20)*.30*fade)
+    }
+    c.globalCompositeOperation='screen'; c.globalAlpha=fade; c.drawImage(fwCv,-OFFSET_X,0,FW_W,FW_H)
+    c.globalCompositeOperation='lighter'
+    for(const sh of shells){
+      const p=clamp(sh.t/sh.dur), tp=max(0,p-.055), te=1-pow(1-tp,2.1)
+      const tx0=mix(sh.sx,sh.tx,tp)+sin(tp*PI)*sh.sway*(1-tp), ty0=mix(sh.sy,sh.ty,te)
+      const g=c.createLinearGradient(sh.x,sh.y,tx0,ty0)
+      g.addColorStop(0,'rgba(255,236,198,.85)'); g.addColorStop(.5,'rgba(255,180,104,.4)'); g.addColorStop(1,'rgba(255,150,70,0)')
+      c.beginPath(); c.moveTo(sh.x,sh.y); c.lineTo(tx0,ty0)
+      c.strokeStyle=g; c.lineWidth=1.5; c.lineCap='round'; c.globalAlpha=.85*fade; c.stroke()
+      c.globalAlpha=.9*fade; c.drawImage(dots[2],sh.x-3.5,sh.y-3.5,7,7)
+    }
+    c.restore()
+  }
+
+  function spawnLakeArc(x0, y0, x1, y1){
+    lakeArcs.push({x0, y0, x1, y1, age:0, life:.75})
+  }
+
+  function spawnLakeRipple(rx=238, ry=548, rings=1, warm=false){
+    lakeRipples.push({x:rx, y:clamp(ry,456,645), age:0, life:1.7+rings*.35, rings, warm})
+  }
+
+  function spawnMeteorShower(rx=238, ry=548){
+    spawnLakeRipple(rx, ry, 3, true)
+    const specs=[
+      {x:375, y:88, vx:-220, vy:108, col:'#c2e6ff', trail:'#ffd796', sz:2.6, delay:0},
+      {x:412, y:125, vx:-245, vy:114, col:'#ffdcf0', trail:'#9cc8ff', sz:2.0, delay:.28},
+      {x:340, y:62, vx:-205, vy:102, col:'#fff0c6', trail:'#7eb4ff', sz:1.7, delay:.62},
+    ]
+    specs.forEach(sp=>meteors.push({...sp, age:-sp.delay, life:1.5}))
+    skyLight={a:max(skyLight.a,.32), col:'#b8d8ff', x:225, y:190}
+  }
+
+  function drawMeteorsAndRipples(dt,fade){
+    if(reduce||fade<=.01)return
+    const stepDt=min(dt,.045)
+    c.save(); c.globalCompositeOperation='lighter'
+    for(let i=lakeRipples.length-1;i>=0;i--){
+      const rp=lakeRipples[i]; rp.age+=stepDt
+      const p=rp.age/rp.life
+      if(p>=1){lakeRipples.splice(i,1); continue}
+      const nRings=rp.rings||3
+      for(let k=0;k<nRings;k++){
+        const kp=clamp((p-k*.16)/.84)
+        if(kp<=0)continue
+        const rx=10+kp*(64+nRings*18), ry=3+kp*(11+nRings*3.5), a=(1-kp)*(1-kp)*(rp.warm?.48:.34)*fade
+        c.beginPath(); c.ellipse(rp.x, rp.y, rx, ry, 0, 0, T)
+        c.strokeStyle=rp.warm?'rgba(255,224,162,.92)':'rgba(218,234,255,.85)'
+        c.lineWidth=1.35*(1-kp*.5); c.globalAlpha=a; c.stroke()
+      }
+    }
+    for(let i=lakeArcs.length-1;i>=0;i--){
+      const ar=lakeArcs[i]; ar.age+=stepDt
+      const p=ar.age/ar.life
+      if(p>=1){lakeArcs.splice(i,1); continue}
+      const ease=1-pow(1-p,2.2)
+      const cx=mix(ar.x0,ar.x1,ease), cy=mix(ar.y0,ar.y1,ease)-sin(ease*PI)*24
+      const pt=max(0,ease-.22)
+      const tx=mix(ar.x0,ar.x1,pt), ty=mix(ar.y0,ar.y1,pt)-sin(pt*PI)*24
+      const a=sin(p*PI)*fade
+      const g=c.createLinearGradient(cx,cy,tx,ty)
+      g.addColorStop(0,'#fff8e0'); g.addColorStop(.5,'rgba(255,216,148,.65)'); g.addColorStop(1,'rgba(255,216,148,0)')
+      c.beginPath(); c.moveTo(cx,cy); c.lineTo(tx,ty)
+      c.strokeStyle=g; c.lineWidth=2.0; c.lineCap='round'; c.globalAlpha=a; c.stroke()
+      aura(c,cx,cy,14,14,'#ffe4b0',a*.6)
+    }
+    for(let i=meteors.length-1;i>=0;i--){
+      const m=meteors[i]; m.age+=stepDt
+      if(m.age<0)continue
+      const p=m.age/m.life
+      if(p>=1){meteors.splice(i,1); continue}
+      const x=m.x+m.vx*m.age, y=m.y+m.vy*m.age
+      const tx=x-m.vx*.26, ty=y-m.vy*.26
+      const a=sin(p*PI)*fade
+      const g=c.createLinearGradient(x,y,tx,ty)
+      g.addColorStop(0,'#ffffff'); g.addColorStop(.28,m.col); g.addColorStop(.68,m.trail); g.addColorStop(1,'rgba(126,180,255,0)')
+      c.beginPath(); c.moveTo(x,y); c.lineTo(tx,ty)
+      c.strokeStyle=g; c.lineWidth=m.sz; c.lineCap='round'; c.globalAlpha=a*.95; c.stroke()
+      aura(c,x,y,14,14,m.col,a*.55)
+    }
+    c.restore()
+  }
+
+  function reset(){
+    stopRealShow(); introShowDone=false; bgVeil.classList.remove('open'); lakeStarAlpha=0; lakeStarTarget=0
+    shells.length=0; sparks.length=0; smokes.length=0; meteors.length=0; lakeRipples.length=0; lakeArcs.length=0; skyLight.a=0; fx.clearRect(0,0,FW_W,FW_H)
+  }
+  return {playRealShow, playOpeningCue, preloadFwAudio, launchTap, lakeDropSfx, lakeStarStepSfx, meteorChordSfx, paperSfx, spawnLakeArc, spawnLakeRipple, spawnMeteorShower, drawMeteorsAndRipples, drawSnow, drawWaterReflection, stepAndDrawTap, reset, get introDone(){return introShowDone}}
+})()
+
+const blessingHub=(()=>{
+  const cin=$('blessing-cinema'), eggCin=$('egg-cinema'), hint=$('mode-hint')
+  const bottomBar=$('bottom-bar'), slipDock=$('slip-dock')
+  const slipDlg=$('slip-dlg'), slipGrid=$('slip-grid'), slipSub=$('slip-sub')
+  const toggleBtn=$('slip-toggle-btn')
+  let unlocked=new Set(), cursor=0, hideTimer=0, eggTimer=0
+  // viewMode: 'normal' (show unlocked + sealed) | 'all' (all revealed) | 'hidden' (all tucked back to sealed)
+  let viewMode='normal', silentCount=0, seventhFired=false, finaleLockUntil=0
+  // Sequential 3-star lake chase points across the alpine lake (left -> right -> heart!)
+  const LAKE_STARS=[
+    {x:148, y:530, step:0},
+    {x:304, y:568, step:1},
+    {x:226, y:506, step:2},
+  ]
+  let lakeSeqStep=0, lakeSeqAt=0, lakeCooldownUntil=0
+
+  try{
+    const saved=JSON.parse(readStore('blessings_2027')||'[]')
+    if(Array.isArray(saved))saved.forEach(i=>{if(i>=0&&i<BLESSINGS.length)unlocked.add(i)})
+  }catch{}
+
+  function saveUnlocked(){writeStore('blessings_2027', JSON.stringify([...unlocked]))}
+
+  function isAllShown(){return viewMode==='all'||(viewMode==='normal'&&unlocked.size>=BLESSINGS.length)}
+
+  function updateUI(){
+    slipDock.textContent='✦ 祝福'
+    hint.textContent='轻点夜空放烟花，收下四字祝福'
+    toggleBtn.textContent=isAllShown()?'全部收起':'全部翻开'
+    if(slipDlg.open)renderSlipGrid()
+  }
+
+  function clearOverlay(){
+    clearTimeout(hideTimer); clearTimeout(eggTimer)
+    cin.classList.remove('show','out')
+    eggCin.classList.remove('show','out')
+  }
+
+  function showEggLines(l0, l1, l2='', ms=6000){
+    clearOverlay()
+    eggCin.querySelector('.ec-l0').textContent=l0
+    eggCin.querySelector('.ec-l1').textContent=l1
+    eggCin.querySelector('.ec-l2').textContent=l2
+    requestAnimationFrame(()=>eggCin.classList.add('show'))
+    eggTimer=setTimeout(()=>{eggCin.classList.remove('show'); eggCin.classList.add('out')}, ms)
+  }
+
+  function triggerLakeMeteorEgg(rx=238, ry=548){
+    keepBgm(); cinemaStage.meteorChordSfx()
+    cinemaStage.spawnMeteorShower(rx, ry)
+    showEggLines('如果可以的话', '2028 的祝福', '我想亲口说给你听', 6200)
+  }
+
+  function getActiveLakeStar(){
+    if(!cinemaStage.introDone)return null
+    if(silentCount<4&&unlocked.size<4)return null
+    const nowMs=performance.now()
+    if(nowMs<lakeCooldownUntil)return null
+    if(lakeSeqStep>0&&nowMs-lakeSeqAt>12000)lakeSeqStep=0
+    return LAKE_STARS[lakeSeqStep]||null
+  }
+
+  function handleLakeTap(tx, ty){
+    const target=getActiveLakeStar()
+    if(!target){
+      keepBgm(); cinemaStage.lakeDropSfx()
+      cinemaStage.spawnLakeRipple(tx, ty, 1, false)
+      return
+    }
+    // Must tap accurately near the glowing lake starlight point (within 48 world px!)
+    const dist=hypot(tx-target.x, ty-target.y)
+    if(dist>48){
+      keepBgm(); cinemaStage.lakeDropSfx()
+      cinemaStage.spawnLakeRipple(tx, ty, 1, false)
+      return
+    }
+    lakeSeqAt=performance.now()
+    if(lakeSeqStep<LAKE_STARS.length-1){
+      const next=LAKE_STARS[lakeSeqStep+1]
+      keepBgm(); cinemaStage.lakeStarStepSfx(lakeSeqStep)
+      cinemaStage.spawnLakeRipple(target.x, target.y, lakeSeqStep+1, lakeSeqStep>0)
+      cinemaStage.spawnLakeArc(target.x, target.y, next.x, next.y)
+      lakeSeqStep++
+    }else{
+      lakeSeqStep=0
+      lakeCooldownUntil=performance.now()+8500
+      triggerLakeMeteorEgg(target.x, target.y)
+    }
+  }
+
+  function showBlessing(idx, autoHideMs=3800){
+    if(performance.now()<finaleLockUntil)return
+    unlocked.add(idx); saveUnlocked()
+    if(viewMode==='hidden')viewMode='normal'
+    updateUI()
+    clearOverlay()
+    cin.querySelector('.bc-chars').textContent=BLESSINGS[idx]
+    cin.querySelector('.bc-meta').textContent='2027 · NEW YEAR'
+    requestAnimationFrame(()=>cin.classList.add('show'))
+    if(autoHideMs>0)hideTimer=setTimeout(()=>{cin.classList.remove('show'); cin.classList.add('out')}, autoHideMs)
+  }
+
+  function nextIndex(){
+    for(let k=0;k<BLESSINGS.length;k++){
+      const i=(cursor+k)%BLESSINGS.length
+      if(!unlocked.has(i)){cursor=(i+1)%BLESSINGS.length; return i}
+    }
+    const i=cursor%BLESSINGS.length; cursor=(i+1)%BLESSINGS.length; return i
+  }
+
+  function onSkyTap(tx,ty){
+    // Gate ALL tap interactions until the full opening fireworks animation finishes!
+    if(!cinemaStage.introDone)return
+    if(ty>=445&&ty<=665){
+      handleLakeTap(tx, ty)
+      return
+    }
+    silentCount++
+    if(silentCount===7&&!seventhFired){
+      seventhFired=true
+      finaleLockUntil=performance.now()+3600
+      clearOverlay()
+      // Pure wordless grand 3-volley golden & rose firework finale — keeps the spotlight on the 2028 lake egg!
+      cinemaStage.launchTap(135, 225, 0, 1.24)
+      setTimeout(()=>cinemaStage.launchTap(315, 215, 1, 1.22), 260)
+      setTimeout(()=>cinemaStage.launchTap(225, 178, 3, 1.38), 580)
+      setTimeout(()=>cinemaStage.launchTap(168, 250, 2, 1.15), 1020)
+      setTimeout(()=>cinemaStage.launchTap(286, 245, 0, 1.18), 1180)
+      return
+    }
+    const idx=nextIndex()
+    cinemaStage.launchTap(tx, clamp(ty,118,430), undefined, 1.08, ()=>showBlessing(idx, 3800))
+  }
+
+  function renderSlipGrid(){
+    slipSub.textContent=isAllShown()
+      ?'新年祝福 · 点任意一句放烟花'
+      :'新年祝福 · 轻点夜空或星点拆启'
+    slipGrid.innerHTML=BLESSINGS.map((txt,i)=>{
+      const lit=unlocked.has(i)
+      let cls='slip-item sealed', label='·'
+      if(viewMode==='all'){
+        cls=lit?'slip-item lit':'slip-item peek'
+        label=txt
+      }else if(viewMode==='normal'&&lit){
+        cls='slip-item lit'
+        label=txt
+      }
+      return `<button type="button" class="${cls}" data-bi="${i}"><span class="si-txt">${label}</span><span class="si-bar"></span></button>`
+    }).join('')
+  }
+
+  function openSlip(){
+    if(letterDlg.open||slipDlg.open)return
+    keepBgm(); cinemaStage.paperSfx(true)
+    renderSlipGrid(); slipDlg.showModal(); syncBar(false)
+  }
+  function closeSlip(){
+    if(!slipDlg.open)return
+    keepBgm(); cinemaStage.paperSfx(false); slipDlg.close(); syncBar(started&&cinemaStage.introDone&&!letterDlg.open)
+  }
+
+  function syncBar(show){
+    bottomBar.classList.toggle('show', !!show)
+    hint.classList.toggle('show', !!show)
+  }
+
+  updateUI()
+  slipDock.addEventListener('click', openSlip)
+  toggleBtn.addEventListener('click',()=>{
+    keepBgm(); cinemaStage.paperSfx(!isAllShown())
+    viewMode=isAllShown()?'hidden':'all'
+    updateUI()
+  })
+  $('slip-close').addEventListener('click', closeSlip)
+  $('slip-fw-btn').addEventListener('click',()=>{closeSlip(); setTimeout(()=>cinemaStage.playRealShow(false),220)})
+  slipDlg.addEventListener('click',e=>{if(e.target===slipDlg)closeSlip()})
+  slipDlg.oncancel=e=>{e.preventDefault(); closeSlip()}
+  slipGrid.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-bi]')
+    if(!b)return
+    const idx=Number(b.dataset.bi)
+    closeSlip()
+    setTimeout(()=>{
+      const rx=155+Math.random()*140, ry=185+Math.random()*75
+      cinemaStage.launchTap(rx, ry, undefined, 1.12, ()=>showBlessing(idx, 4000))
+    }, 220)
+  })
+
+  function onTick(){
+    // No premature gift during opening fireworks; user initiates blessings freely once opening ends
+  }
+  function reset(){silentCount=0; seventhFired=false; finaleLockUntil=0; lakeSeqStep=0; lakeSeqAt=0; lakeCooldownUntil=0; clearOverlay(); syncBar(false)}
+  return {onSkyTap, triggerLakeMeteorEgg, openSlip, closeSlip, syncBar, onTick, reset, getActiveLakeStar, get isOpen(){return slipDlg.open}}
+})()
+
+function draw(stamp){
+  if(document.hidden)return
+  const dt=last?max(0,(stamp-last)/1000):0
+  last=stamp;now+=dt
+  if(started){
+    elapsed+=dt
+    t=elapsed<OPEN_END*OPEN_SLOW ? elapsed/OPEN_SLOW : elapsed-OPEN_END*(OPEN_SLOW-1)
+    free=t>=goTime
+    if(!deck.open&&!letterDlg.open&&!blessingHub.isOpen&&!pressed&&!reduce){extraTurn+=.235*min(dt,max(0,t-5.88))+spin*(1-exp(-dt*3.1))/3.1;spin*=exp(-dt*3.1)}
+    angle=extraTurn
+  }
+  c.save()
+  c.clearRect(worldL-2,worldT-2,W/S+4,H/S+4)
+  const end=elapsed-finalAt,closing=windowAt(end,0,6.3,.8,1.1)
+  const fade=1-.924*closing
+  const flow=reduce?1.2:now
+  // Shinkai Lakeside WebP + video replaces WebGL atmosphere
+  if(browsing){c.restore();return}
+  if(!started){
+    cinemaStage.drawSnow(dt, 1)
+  }
+  else{
+    const time=t
+    if(reduce){t=8;free=true}
+    scaleP=1.5+.12*smooth(0,.48,t)*(1-smooth(.48,.74,t))-.78*smooth(.48,.96,t)*(1-smooth(2.35,5.88,t))
+    originY=411-360/scaleP
+    cinemaStage.drawWaterReflection(fade*(1-closing), dt, blessingHub.getActiveLakeStar())
+    cinemaStage.drawMeteorsAndRipples(dt, fade*(1-closing))
+    cinemaStage.stepAndDrawTap(dt, fade*(1-closing))
+    cinemaStage.drawSnow(dt, fade*(1-closing))
+    blessingHub.onTick()
+
+    t=time
+    if(closing>.001){
+      c.globalCompositeOperation='source-over'
+      c.globalAlpha=.69*closing;c.fillStyle='#030b19';c.fillRect(worldL,worldT,W/S,H/S)
+      c.globalCompositeOperation='lighter'
+      aura(c,225,416,261,186,'#ed91af',closing*.11)
+      star(225,309,7,closing*.66,0,.12)
+      star(225,473,5,closing*.5,1,0)
+    }
+    lines()
+  }
+  c.restore()
+  syncLetterDock(started&&cinemaStage.introDone&&closing<.04&&!deck.open&&!letterDlg.open&&!blessingHub.isOpen)
+}
+let frameId
+function step(stamp){
+  if(document.hidden)return
+  const rate=reduce?110:12
+  if(!browsing&&(!last||stamp-last>=rate))draw(stamp)
+  frameId=requestAnimationFrame(step)
+}
+document.addEventListener('visibilitychange',()=>{
+  cancelAnimationFrame(frameId)
+  if(document.hidden){
+    wasPlaying=!song.paused;song.pause();hush()
+  }else{
+    if(wasPlaying&&started)play()
+    last=performance.now();frameId=requestAnimationFrame(step)
+  }
+})
+const loadImg=im=>im.decode().catch(()=>new Promise((res,rej)=>{const retry=new Image();retry.onload=()=>{im.src=retry.src;im.decode().then(res,res)};retry.onerror=rej;retry.src=im.src+(im.src.includes('?')?'&':'?')+'t='+Date.now()}));const fontReady=Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,4000))]);Promise.all([...glassArt.map(loadImg),fontReady]).then(initModes).catch(e=>{console.error(e&&e.message||e);$('loading').textContent='网络较慢，请点右上角刷新'})
+})()
+</script>
+<script type="text/plain" id="font-licenses">
+Copyright 2018 The ZhiMangXing Project Authors (https://github.com/googlefonts/zhimangxing)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2010 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2018 The LongCang Project Authors (https://github.com/googlefonts/longcang)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</script>
+</body>
+</html>
