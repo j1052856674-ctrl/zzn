@@ -1877,7 +1877,7 @@ function lines(){
 let audioCtx=null,master=null,lim=null,wasPlaying=false,tapTime=-12,sfxNode=null,sfxGain=null,duckTimer=0
 const sfxUrls=['../christmas/assets/wake.mp3','../christmas/assets/star.mp3','../christmas/assets/mars.mp3'],sfxBuf=[null,null,null],sfxFetch=[null,null,null]
 const starRates=[1,1.06,1.03,1,.97,.95,.93]
-const BGM_BASE=.28,BGM_DUCK=.20
+const BGM_BASE=.48,BGM_DUCK=.48
 let sfxSeq=0,bgmRetries=0,bgmRetryTimer=0
 function ensureAudio(){
   if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)()
@@ -2730,14 +2730,13 @@ const cinemaStage=(()=>{
   const meteors=[], lakeRipples=[], lakeArcs=[]
   let lakeStarPos={x:152, y:526}, lakeStarAlpha=0, lakeStarTarget=0
 
-  // ---- EAR-VERIFIED MIXKIT CINEMA FIREWORK SAMPLE BANK (100% REAL STUDIO, ZERO HUMAN VOICE) ----
+  // ---- EAR-VERIFIED DISTANT-LAKESIDE MOVIE FIREWORK BANK (ZERO LAUNCH SPRAY, ZERO CROWD VOICE) ----
   const fwClips=[
-    'assets/fw-boom.mp3?v=mk1',
-    'assets/fw-burst.mp3?v=mk1',
-    'assets/fw-deep.mp3?v=mk1',
-    'assets/fw-launch.mp3?v=mk1'
+    'assets/fw-boom.mp3?v=lake1',
+    'assets/fw-burst.mp3?v=lake1',
+    'assets/fw-deep.mp3?v=lake1'
   ]
-  const fwBufs=[null,null,null,null], fwLoads=[null,null,null,null]
+  const fwBufs=[null,null,null], fwLoads=[null,null,null]
   function loadFwClip(idx){
     if(fwBufs[idx])return Promise.resolve(fwBufs[idx])
     if(!audioCtx)return Promise.resolve(null)
@@ -2749,7 +2748,7 @@ const cinemaStage=(()=>{
     }
     return fwLoads[idx]
   }
-  function preloadFwAudio(){ensureAudio(); loadFwClip(0); loadFwClip(1); loadFwClip(2); loadFwClip(3)}
+  function preloadFwAudio(){ensureAudio(); loadFwClip(0); loadFwClip(1); loadFwClip(2)}
 
   function finishIntroShow(){
     if(introShowDone)return
@@ -2778,27 +2777,12 @@ const cinemaStage=(()=>{
     }catch{}
   }
 
-  function whooshSfx(delay=0, vol=.34){
-    if(song.muted||document.hidden)return
-    ensureAudio()
-    if(!audioCtx||!master||audioCtx.state!=='running')return
-    const buf=fwBufs[3]
-    if(buf){
-      try{
-        const t0=audioCtx.currentTime+delay
-        const src=audioCtx.createBufferSource(); src.buffer=buf
-        src.playbackRate.value=.94+Math.random()*.14
-        const g=audioCtx.createGain(); g.gain.setValueAtTime(vol, t0)
-        src.connect(g); g.connect(master); src.start(t0)
-      }catch{}
-    }else{
-      loadFwClip(3)
-    }
+  function whooshSfx(){
+    // Silent snowy lakeside ascent — zero close-mic spray/inflating sound!
   }
 
   function playOpeningCue(){
     preloadFwAudio()
-    whooshSfx(0, .38)
   }
 
   function lakeDropSfx(){
@@ -2848,16 +2832,15 @@ const cinemaStage=(()=>{
     if(song.muted||document.hidden)return
     ensureAudio()
     if(!audioCtx||!master||audioCtx.state!=='running')return
-    duckBgmBriefly(deep?1800:1150)
-    const clipIdx=deep?0:(Math.random()<.68?1:2)
+    const clipIdx=deep?0:(Math.random()<.65?1:2)
     const buf=fwBufs[clipIdx]||fwBufs[1]||fwBufs[0]||fwBufs[2]
     if(buf){
       try{
         const nowT=audioCtx.currentTime+delay
         const src=audioCtx.createBufferSource(); src.buffer=buf
-        src.playbackRate.value=(deep?(.94+Math.random()*.10):(.92+Math.random()*.16))
+        src.playbackRate.value=(deep?(.94+Math.random()*.08):(.93+Math.random()*.12))
         const g=audioCtx.createGain()
-        g.gain.setValueAtTime(min(1.0, (deep?.86:.74)*scale), nowT)
+        g.gain.setValueAtTime(min(.58, (deep?.46:.38)*scale), nowT)
         src.connect(g); g.connect(master); src.start(nowT)
         return
       }catch{}
