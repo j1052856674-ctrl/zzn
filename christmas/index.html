@@ -117,6 +117,8 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 .dir-arch-link{display:inline-block;padding:6px 12px;background:none;border:0;cursor:pointer;color:rgba(220,200,162,.78);text-decoration:none;
   font:400 12px/1.4 LtSerif,LtSerifXmas,Georgia,serif;letter-spacing:.22em;padding-left:.22em;transition:color .25s ease}
 .dir-arch-link:hover{color:#fff6e6}
+#enter-veil{position:fixed;inset:0;z-index:9998;background:#040712;opacity:1;pointer-events:none;transition:opacity .78s cubic-bezier(.22,1,.36,1)}
+#enter-veil.gone{opacity:0}
 #chapter-cut{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;
   background:radial-gradient(ellipse 90% 60% at 50% 40%,#101836 0%,#060a18 58%,#040712 100%);
   opacity:0;pointer-events:none;transition:opacity .48s cubic-bezier(.32,0,.22,1)}
@@ -293,6 +295,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 </div>
 <div id="words" role="status" aria-live="polite"></div>
 <div id="bottom-docks"><button type="button" id="letter-dock" aria-label="打开给你的信"><svg viewBox="0 0 24 17" aria-hidden="true"><rect x="1" y="1" width="22" height="15" rx="2" fill="none" stroke="#c4ac80" stroke-width="1.15"/><path d="M1.5 2 12 9.5 22.5 2" fill="none" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path class="env-seal" d="M12 6.5 13 8.8 15.3 9.8 13 10.8 12 13.1 11 10.8 8.7 9.8 11 8.8Z" fill="#efd8ac"/></svg><span class="env-label">给你的信</span></button><button type="button" id="ny-dock" data-fade-go="../2027/" aria-label="前往 2027"><svg viewBox="0 0 24 18" aria-hidden="true"><g class="ny-star"><path d="M12 1.8 13.3 7.6 19.1 9 13.3 10.4 12 16.2 10.7 10.4 4.9 9 10.7 7.6Z" fill="#efd8ac"/><circle cx="12" cy="9" r="6.8" fill="none" stroke="#c4ac80" stroke-width=".7" stroke-dasharray="1.4 3.4" opacity=".55"/></g></svg><span class="env-label">2027</span></button></div>
+<div id="enter-veil" aria-hidden="true"></div>
 <div id="chapter-cut" aria-hidden="true"><canvas id="cut-snow"></canvas><div class="cut-copy"><span class="cut-rule"></span><div class="cut-stage"><span class="cut-y26">2026</span><span class="cut-y27">2027 开始了</span></div><span class="cut-rule"></span></div></div>
 <audio id="song" loop preload="none" playsinline webkit-playsinline src="assets/bgm.mp3"></audio>
 </main>
@@ -1981,7 +1984,13 @@ let armed=false;deck.addEventListener("pointerdown",()=>armed=true,true);deck.ad
 deck.onclick=e=>{if(e.target===deck)foldCard()}
 $('fold').onclick=foldCard
 const letterDock=$('letter-dock'),letterDlg=$('letter-dialog'),letterCard=$('letter-card'),letterStage=$('letter-stage'),sideMark=$('side-mark'),echoMark=$('echo-mark')
-const bottomDocks=$('bottom-docks'),chapterCut=$('chapter-cut'),cutSnow=$('cut-snow')
+const bottomDocks=$('bottom-docks'),enterVeil=$('enter-veil'),chapterCut=$('chapter-cut'),cutSnow=$('cut-snow')
+if(enterVeil){
+  const clearEnter=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>enterVeil.classList.add('gone')))
+  if(document.readyState==='complete')clearEnter()
+  else addEventListener('load', clearEnter, {once:true})
+  setTimeout(()=>enterVeil.classList.add('gone'), 650)
+}
 let navigatingOut=false,cutRaf=0,volRaf=0,savedSongVol=null,cutTimers=[]
 function clearChapterCut(){
   navigatingOut=false
