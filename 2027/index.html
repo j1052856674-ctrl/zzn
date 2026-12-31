@@ -3300,7 +3300,7 @@ const blessingHub=(()=>{
   const toggleBtn=$('slip-toggle-btn')
   let unlocked=new Set(), cursor=0, hideTimer=0, eggTimer=0
   // viewMode: 'normal' (show unlocked + sealed) | 'all' (all revealed) | 'hidden' (all tucked back to sealed)
-  let viewMode='normal', silentCount=0, seventhFired=false, finaleLockUntil=0
+  let viewMode='normal', silentCount=0, salvoRound=0, finaleLockUntil=0
   // Sequential 3-star lake chase points across the alpine lake (left -> right -> heart!)
   const LAKE_STARS=[
     {x:148, y:530, step:0},
@@ -3410,19 +3410,19 @@ const blessingHub=(()=>{
       handleLakeTap(tx, ty)
       return
     }
-    // Guard at sky entry so tapping during the 7th wordless finale never advances cursor or swallows a blessing!
+    // Guard at sky entry so tapping during the multi-firework salvo never advances cursor or swallows a blessing!
     if(performance.now()<finaleLockUntil)return
     silentCount++
-    if(silentCount===7&&!seventhFired){
-      seventhFired=true
+    if(silentCount%6===0){
+      const pOff=(salvoRound++)%4
       finaleLockUntil=performance.now()+3600
       clearOverlay()
-      // Pure wordless grand 3-volley golden & rose firework finale — keeps the spotlight on the 2028 lake egg!
-      cinemaStage.launchTap(135, 225, 0, 1.24)
-      setTimeout(()=>cinemaStage.launchTap(315, 215, 1, 1.22), 260)
-      setTimeout(()=>cinemaStage.launchTap(225, 178, 3, 1.38), 580)
-      setTimeout(()=>cinemaStage.launchTap(168, 250, 2, 1.15), 1020)
-      setTimeout(()=>cinemaStage.launchTap(286, 245, 0, 1.18), 1180)
+      // Repeatable every-6th-tap wordless 5-burst grand multi-firework Easter egg (rotates palettes each round!)
+      cinemaStage.launchTap(135, 225, (0+pOff)%4, 1.24)
+      setTimeout(()=>cinemaStage.launchTap(315, 215, (1+pOff)%4, 1.22), 260)
+      setTimeout(()=>cinemaStage.launchTap(225, 178, (3+pOff)%4, 1.38), 580)
+      setTimeout(()=>cinemaStage.launchTap(168, 250, (2+pOff)%4, 1.15), 1020)
+      setTimeout(()=>cinemaStage.launchTap(286, 245, (0+pOff)%4, 1.18), 1180)
       return
     }
     const idx=nextIndex()
@@ -3487,7 +3487,7 @@ const blessingHub=(()=>{
   function onTick(){
     // No premature gift during opening fireworks; user initiates blessings freely once opening ends
   }
-  function reset(){silentCount=0; seventhFired=false; finaleLockUntil=0; lakeSeqStep=0; lakeSeqAt=0; lakeCooldownUntil=0; clearOverlay(); syncBar(false)}
+  function reset(){silentCount=0; salvoRound=0; finaleLockUntil=0; lakeSeqStep=0; lakeSeqAt=0; lakeCooldownUntil=0; clearOverlay(); syncBar(false)}
   return {onSkyTap, triggerLakeMeteorEgg, openSlip, closeSlip, syncBar, onTick, reset, getActiveLakeStar, get isOpen(){return slipDlg.open}}
 })()
 

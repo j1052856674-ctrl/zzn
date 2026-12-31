@@ -7,7 +7,11 @@
 <meta name="robots" content="noindex,nofollow">
 <title>星河</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd593' d='M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z'/%3E%3C/svg%3E">
+<script src="../shared/content.js?v=2027"></script>
 <style>
+@font-face{font-family:'LtWenKaiXmas';font-weight:400;font-style:normal;font-display:swap;src:url('assets/lt-wenkai.woff2') format('woff2')}
+@font-face{font-family:'LtSerifXmas';font-weight:400;font-style:normal;font-display:swap;src:url('assets/lt-serif4.woff2') format('woff2')}
+@font-face{font-family:'LtCut';font-weight:400;font-style:normal;font-display:swap;src:url('assets/lt-cut.woff2') format('woff2')}
 @font-face{font-family:WinterZH;src:url(assets/zh.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Hand;src:url(assets/hand.woff2) format('woff2');font-display:swap}
 @font-face{font-family:WinterEN;src:url(../fonts/great-vibes.woff2) format('woff2');font-display:swap}
@@ -86,18 +90,55 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 #turn{text-align:center;overflow:visible}#turn:focus:not(:focus-visible){outline:none}
 #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#030c18;color:rgba(246,228,196,.62);font:13px/1.4 WinterZH,system-ui,sans-serif;letter-spacing:.18em;z-index:20}#loading .ld-dot{width:8px;height:8px;border-radius:50%;background:#ffe6b8;box-shadow:0 0 18px 4px rgba(255,222,164,.55);animation:ldp 1.6s ease-in-out infinite}@keyframes ldp{0%,100%{opacity:.32;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
 
-#letter-dock{position:fixed;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));transform:translateX(-50%) translateY(8px);z-index:6;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:104px;min-height:48px;padding:6px 16px;
-  background:none;border:0;color:#d8c49e;
+#bottom-docks{position:fixed;left:50%;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));transform:translateX(-50%) translateY(8px);z-index:6;
+  display:flex;align-items:center;justify-content:center;gap:42px;
   opacity:0;pointer-events:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-#letter-dock.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
-#letter-dock:active{transform:translateX(-50%) scale(.95)}
-#letter-dock svg{width:25px;height:18px;flex:none;overflow:visible;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55));transition:transform .3s ease}
-#letter-dock:hover svg{transform:translateY(-1px)}
-#letter-dock .env-label{font:400 11.5px/1 LtSerif,"Songti SC","STSong",serif;letter-spacing:.24em;padding-left:.24em;color:rgba(243,236,224,.78);
-  text-shadow:0 2px 10px rgba(3,8,20,.88);transition:color .25s ease}
-#letter-dock:hover .env-label{color:#fff6e6}
+#bottom-docks.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#letter-dock,#ny-dock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:84px;min-height:48px;padding:6px 10px;
+  background:none;border:0;color:#d8c49e;text-decoration:none;cursor:pointer;transition:transform .28s ease}
+#letter-dock:active,#ny-dock:active{transform:scale(.94)}
+#letter-dock svg,#ny-dock svg{width:24px;height:18px;flex:none;overflow:visible;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55));transition:transform .32s ease}
+#letter-dock:hover svg,#ny-dock:hover svg{transform:translateY(-1.5px)}
+#letter-dock .env-label{font:400 11.5px/1 LtSerif,LtSerifXmas,"Songti SC","STSong",serif;letter-spacing:.22em;padding-left:.22em;color:rgba(243,236,224,.78);
+  text-shadow:0 2px 10px rgba(3,8,20,.88);white-space:nowrap;transition:color .25s ease}
+#ny-dock .env-label{font:400 12px/1 LtSerif,LtSerifXmas,Georgia,serif;letter-spacing:.28em;padding-left:.28em;color:rgba(243,236,224,.82);
+  text-shadow:0 2px 12px rgba(3,8,20,.90),0 0 12px rgba(239,216,172,.18);white-space:nowrap;transition:color .25s ease}
+#letter-dock:hover .env-label,#ny-dock:hover .env-label{color:#fff6e6}
 #letter-dock.read .env-seal{opacity:.68}
+@keyframes nyGlow{0%,100%{opacity:.74;transform:scale(.96)}50%{opacity:1;transform:scale(1.07)}}
+#ny-dock .ny-star{transform-origin:12px 9px;animation:nyGlow 3.6s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(239,216,172,.45))}
+.lt-fw-row{margin-top:16px;text-align:center}
+.lt-fw-link{display:inline-block;padding:4px 2px 5px;background:none;border:0;cursor:pointer;text-decoration:none;color:rgba(235,216,178,.86);
+  border-bottom:1px solid rgba(196,172,128,.34);
+  font:400 12.5px/1.3 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.18em;padding-left:.18em;
+  transition:color .25s ease,border-color .25s ease}
+.lt-fw-link:hover{color:#fff6e6;border-color:rgba(239,216,172,.68)}
+.dir-archive{margin-top:16px;padding-top:12px;border-top:1px solid rgba(196,172,128,.12);text-align:center}
+.dir-arch-link{display:inline-block;padding:6px 12px;background:none;border:0;cursor:pointer;color:rgba(220,200,162,.78);text-decoration:none;
+  font:400 12px/1.4 LtSerif,LtSerifXmas,Georgia,serif;letter-spacing:.22em;padding-left:.22em;transition:color .25s ease}
+.dir-arch-link:hover{color:#fff6e6}
+#chapter-cut{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse 90% 60% at 50% 40%,#101836 0%,#060a18 58%,#040712 100%);
+  opacity:0;pointer-events:none;transition:opacity .48s cubic-bezier(.32,0,.22,1)}
+#chapter-cut.on{opacity:1;pointer-events:auto}
+#cut-snow{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.cut-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;
+  transition:opacity .42s ease,transform .42s ease}
+#chapter-cut.out .cut-copy{opacity:0;transform:translateY(-4px)}
+.cut-rule{width:0;height:1px;background:linear-gradient(90deg,rgba(239,216,172,0),rgba(239,216,172,.45),rgba(239,216,172,0));
+  transition:width .82s cubic-bezier(.22,1,.36,1)}
+#chapter-cut.s2 .cut-rule{width:136px}
+.cut-stage{position:relative;height:56px;width:280px;margin:14px 0 14px;display:grid;place-items:center}
+.cut-y26{position:absolute;font:400 28px/1 LtCormorant,Georgia,serif;letter-spacing:.34em;padding-left:.34em;
+  color:rgba(214,224,244,.52);opacity:0;transform:translateY(6px);filter:blur(1px);
+  transition:opacity .58s cubic-bezier(.22,1,.36,1),transform .68s cubic-bezier(.22,1,.36,1),filter .58s ease}
+#chapter-cut.s1 .cut-y26{opacity:.78;transform:translateY(0);filter:blur(0)}
+#chapter-cut.s2 .cut-y26{opacity:0;transform:translateY(-14px);filter:blur(4px)}
+.cut-y27{position:absolute;white-space:nowrap;font:400 22px/1.2 LtCut,LtWenKai,LtWenKaiXmas,"Kaiti SC",serif;letter-spacing:.22em;padding-left:.22em;
+  color:#f7e7c4;opacity:0;transform:translateY(14px);filter:blur(3px);
+  text-shadow:0 0 24px rgba(239,216,172,.44),0 2px 14px rgba(4,7,18,.92);
+  transition:opacity .68s cubic-bezier(.22,1,.36,1),transform .72s cubic-bezier(.22,1,.36,1),filter .68s ease}
+#chapter-cut.s2 .cut-y27{opacity:1;transform:translateY(0);filter:blur(0)}
 
 #letter-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;overflow:hidden;
   background:transparent;color:#f3ece0;touch-action:manipulation;isolation:isolate}
@@ -114,7 +155,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 #side-mark{position:absolute;right:-26px;top:66px;width:27px;padding:12px 0;border-radius:0 7px 7px 0;z-index:2;
   background:#19223a;border:1px solid rgba(196,172,128,.44);border-left:0;color:#dfd0b2;
   box-shadow:6px 6px 18px rgba(0,0,0,.44);
-  writing-mode:vertical-rl;text-orientation:upright;font:400 11px/1 LtSerif,"Songti SC",serif;letter-spacing:.24em;
+  writing-mode:vertical-rl;text-orientation:upright;font:400 11px/1 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.24em;
   display:flex;align-items:center;justify-content:center;gap:5px;transition:transform .24s ease,background .24s ease,color .24s ease,border-color .24s ease}
 #side-mark .mark-dot{font-size:9px;color:#f3d59c;text-shadow:0 0 8px rgba(243,213,156,.65);transition:opacity .3s ease}
 #side-mark.all-acc .mark-dot{opacity:.35;text-shadow:none}
@@ -132,12 +173,13 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 #letter-stage.turn-out-r{opacity:0;transform:translateX(10px)}
 
 .lt-en{font:italic 21px/1 LtCormorant,Georgia,serif;color:#d9c6a4;letter-spacing:.03em}
-.lt-date{font:400 12px/1 LtWenKai,LtSerif,serif;letter-spacing:.14em;color:rgba(243,236,224,.5);margin-top:8px}
-.lt-body{margin-top:30px;min-height:186px;font:400 18.5px/1.92 LtWenKai,"Kaiti SC","STKaiti",serif;letter-spacing:.04em;color:#f3ece0}
-.lt-body.long{margin-top:18px;min-height:0;font-size:15.2px;line-height:1.86;letter-spacing:.02em}
+.lt-date{font:400 12px/1 LtWenKai,LtWenKaiXmas,LtSerif,LtSerifXmas,serif;letter-spacing:.14em;color:rgba(243,236,224,.5);margin-top:8px}
+.lt-body{margin-top:30px;min-height:186px;font:400 18.5px/1.92 LtWenKai,LtWenKaiXmas,"Kaiti SC","STKaiti",serif;letter-spacing:.04em;color:#f3ece0}
+.lt-body.long{margin-top:16px;min-height:0;font-size:14.4px;line-height:1.84;letter-spacing:.015em}
+.lt-body.long .lt-confess{margin-top:20px!important;font-size:17px;line-height:1.72;letter-spacing:.03em}
 .lt-body p{margin:0}
 .lt-body p+p{margin-top:14px}
-.lt-confess{margin-top:26px!important;font:400 20px/1.76 LtWenKai,"Kaiti SC","STKaiti",serif;letter-spacing:.06em;color:#faf3e6}
+.lt-confess{margin-top:26px!important;font:400 20px/1.76 LtWenKai,LtWenKaiXmas,"Kaiti SC","STKaiti",serif;letter-spacing:.06em;color:#faf3e6}
 .lt-closing{margin-top:16px!important;color:#faf3e6}
 
 .lt-attach{margin-top:26px;position:relative;display:block;width:100%;text-align:left;padding:18px 18px 16px;border-radius:8px;
@@ -145,21 +187,21 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
   box-shadow:0 10px 24px rgba(0,0,0,.38);overflow:hidden;transition:background .28s ease,border-color .28s ease,transform .2s ease}
 .lt-attach:active{transform:scale(.99)}
 .lt-attach.acc,.lt-attach.done{background:#222c47;border-left-color:#e5cda0}
-.p-kicker{font:400 11px/1 LtSerif,"Songti SC",serif;letter-spacing:.2em;color:rgba(205,180,136,.84)}
-.p-title{margin-top:8px;font:600 21px/1.35 LtSerif,"Songti SC",serif;letter-spacing:.08em;color:#f8f2e6}
-.p-sub{margin-top:7px;font:400 13.8px/1.6 LtWenKai,"Kaiti SC",serif;letter-spacing:.01em;color:rgba(243,236,224,.78)}
-.p-foot{margin-top:12px;display:flex;align-items:center;justify-content:space-between;font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.16em;color:rgba(205,180,136,.85)}
+.p-kicker{font:400 11px/1 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.2em;color:rgba(205,180,136,.84)}
+.p-title{margin-top:8px;font:600 21px/1.35 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.08em;color:#f8f2e6}
+.p-sub{margin-top:7px;font:400 13.8px/1.6 LtWenKai,LtWenKaiXmas,"Kaiti SC",serif;letter-spacing:.01em;color:rgba(243,236,224,.78)}
+.p-foot{margin-top:12px;display:flex;align-items:center;justify-content:space-between;font:400 12px/1.2 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.16em;color:rgba(205,180,136,.85)}
 .corner-star{font-size:13px;opacity:.34;color:#f2d8a8;transition:opacity .3s ease,text-shadow .3s ease}
 .lt-attach.acc .corner-star,.lt-attach.done .corner-star{opacity:1;text-shadow:0 0 10px rgba(242,216,168,.55)}
 
 .vc-postmark{position:absolute;top:12px;right:14px;width:52px;height:52px;border-radius:50%;transform:rotate(13deg);pointer-events:none;
   border:1px solid rgba(229,205,160,.62);color:rgba(245,226,188,.86);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.vc-postmark b{font:400 10px/1 LtSerif,serif;letter-spacing:.1em}
+.vc-postmark b{font:400 10px/1 LtSerif,LtSerifXmas,serif;letter-spacing:.1em}
 .vc-postmark i{font:400 8.5px/1 Georgia,serif;letter-spacing:.05em;opacity:.85}
 
 .book-nav{flex:none;margin-top:18px;padding-top:13px;border-top:1px solid rgba(196,172,128,.16);
-  display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.12em}
+  display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 12px/1.2 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.12em}
 .nav-btn{background:none;color:rgba(243,236,224,.72);padding:4px 2px;font:inherit;letter-spacing:.12em;transition:color .2s}
 .nav-btn:hover{color:#fff}
 .nav-btn.off{visibility:hidden;pointer-events:none}
@@ -167,26 +209,26 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 .nav-date:hover{color:#fff6e6}
 
 .pbook-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px}
-.pbook-title{font:400 13px/1 LtSerif,"Songti SC",serif;letter-spacing:.2em;color:rgba(243,236,224,.68)}
-.pbook-back{background:none;color:rgba(205,180,136,.84);font:400 12px/1 LtSerif,"Songti SC",serif;letter-spacing:.12em;padding:4px 0}
+.pbook-title{font:400 13px/1 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.2em;color:rgba(243,236,224,.68)}
+.pbook-back{background:none;color:rgba(205,180,136,.84);font:400 12px/1 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.12em;padding:4px 0}
 .pbook-back:hover{color:#fff6e6}
 .pbook-stage{min-height:220px;display:flex;flex-direction:column;justify-content:center}
 .pbook-stage .lt-attach{margin-top:0;padding:22px 22px 18px}
 .pbook-stage .p-title{font-size:23px}
-.pbook-note{margin-top:18px;text-align:center;font:400 12px/1.6 LtWenKai,serif;letter-spacing:.12em;color:rgba(243,236,224,.42)}
+.pbook-note{margin-top:18px;text-align:center;font:400 12px/1.6 LtWenKai,LtWenKaiXmas,serif;letter-spacing:.12em;color:rgba(243,236,224,.42)}
 
 .dir-list{display:flex;flex-direction:column;gap:4px;margin-top:6px;min-height:210px}
 .dir-year{font:400 11px/1 Georgia,serif;letter-spacing:.2em;color:rgba(205,180,136,.62);margin:10px 0 4px}
 .dir-item{background:none;text-align:left;color:#f3ece0;padding:10px 0;border-bottom:1px solid rgba(196,172,128,.14);
   display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.dir-item span{font:400 15px/1.4 LtWenKai,serif;letter-spacing:.04em;opacity:.92}
-.dir-item small{font:400 11.5px/1 LtSerif,serif;letter-spacing:.1em;opacity:.54;flex:none}
+.dir-item span{font:400 15px/1.4 LtWenKai,LtWenKaiXmas,serif;letter-spacing:.04em;opacity:.92}
+.dir-item small{font:400 11.5px/1 LtSerif,LtSerifXmas,serif;letter-spacing:.1em;opacity:.54;flex:none}
 .dir-item.cur span{color:#fff4dc}
 
 #echo-mark{position:absolute;right:-26px;top:164px;width:27px;padding:12px 0;border-radius:0 7px 7px 0;z-index:2;
   background:#19223a;border:1px solid rgba(196,172,128,.44);border-left:0;color:#dfd0b2;
   box-shadow:6px 6px 18px rgba(0,0,0,.44);
-  writing-mode:vertical-rl;text-orientation:upright;font:400 11px/1 LtSerif,"Songti SC",serif;letter-spacing:.24em;
+  writing-mode:vertical-rl;text-orientation:upright;font:400 11px/1 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.24em;
   display:flex;align-items:center;justify-content:center;gap:5px;transition:transform .24s ease,background .24s ease,color .24s ease,border-color .24s ease}
 #echo-mark:hover{transform:translateX(2px);color:#fff4dc}
 #echo-mark.active{background:#243050;color:#fff6e6;border-color:rgba(226,200,150,.72)}
@@ -194,7 +236,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 #echo-mark.has-notes .echo-dot{display:block}
 
 .echo-entry-row{flex:none;margin-top:14px;display:flex;justify-content:flex-end}
-.echo-entry-btn{background:none;padding:4px 0;color:rgba(217,198,164,.78);font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.14em;
+.echo-entry-btn{background:none;padding:4px 0;color:rgba(217,198,164,.78);font:400 12px/1.2 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.14em;
   border-bottom:1px solid rgba(196,172,128,.24);transition:color .22s,border-color .22s}
 .echo-entry-btn:hover{color:#fff6e6;border-color:rgba(235,210,164,.62)}
 
@@ -229,7 +271,7 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 .echo-role-opt.active{background:rgba(217,188,136,.2);color:#fff4dc;box-shadow:inset 0 0 0 1px rgba(226,200,150,.36)}
 .echo-role-opt.opt-her.active{background:rgba(162,188,238,.2);color:#eef4ff;box-shadow:inset 0 0 0 1px rgba(186,206,246,.38)}
 .echo-send{padding:6px 16px;border-radius:999px;background:rgba(217,188,136,.16);border:1px solid rgba(226,200,150,.48);color:#fff4dc;
-  font:400 12px/1.2 LtSerif,"Songti SC",serif;letter-spacing:.18em;transition:all .22s}
+  font:400 12px/1.2 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.18em;transition:all .22s}
 .echo-send:hover{background:rgba(217,188,136,.26);border-color:rgba(240,216,170,.76)}
 .echo-send:disabled{opacity:.42;cursor:default}
 .echo-status{font:300 11px/1.3 "PingFang SC","Microsoft YaHei",sans-serif;color:rgba(235,204,160,.72);min-height:14px}
@@ -250,7 +292,8 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 <button id="mute" aria-label="音乐和音效开关" title="音乐和音效开关" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
 </div>
 <div id="words" role="status" aria-live="polite"></div>
-<button type="button" id="letter-dock" aria-label="打开给你的信"><svg viewBox="0 0 24 17" aria-hidden="true"><rect x="1" y="1" width="22" height="15" rx="2" fill="none" stroke="#c4ac80" stroke-width="1.15"/><path d="M1.5 2 12 9.5 22.5 2" fill="none" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path class="env-seal" d="M12 6.5 13 8.8 15.3 9.8 13 10.8 12 13.1 11 10.8 8.7 9.8 11 8.8Z" fill="#efd8ac"/></svg><span class="env-label">给你的信</span></button>
+<div id="bottom-docks"><button type="button" id="letter-dock" aria-label="打开给你的信"><svg viewBox="0 0 24 17" aria-hidden="true"><rect x="1" y="1" width="22" height="15" rx="2" fill="none" stroke="#c4ac80" stroke-width="1.15"/><path d="M1.5 2 12 9.5 22.5 2" fill="none" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path class="env-seal" d="M12 6.5 13 8.8 15.3 9.8 13 10.8 12 13.1 11 10.8 8.7 9.8 11 8.8Z" fill="#efd8ac"/></svg><span class="env-label">给你的信</span></button><button type="button" id="ny-dock" data-fade-go="../2027/" aria-label="前往 2027"><svg viewBox="0 0 24 18" aria-hidden="true"><g class="ny-star"><path d="M12 1.8 13.3 7.6 19.1 9 13.3 10.4 12 16.2 10.7 10.4 4.9 9 10.7 7.6Z" fill="#efd8ac"/><circle cx="12" cy="9" r="6.8" fill="none" stroke="#c4ac80" stroke-width=".7" stroke-dasharray="1.4 3.4" opacity=".55"/></g></svg><span class="env-label">2027</span></button></div>
+<div id="chapter-cut" aria-hidden="true"><canvas id="cut-snow"></canvas><div class="cut-copy"><span class="cut-rule"></span><div class="cut-stage"><span class="cut-y26">2026</span><span class="cut-y27">2027 开始了</span></div><span class="cut-rule"></span></div></div>
 <audio id="song" loop preload="none" playsinline webkit-playsinline src="assets/bgm.mp3"></audio>
 </main>
 <div id="loading" aria-label="载入中"><span class="ld-dot"></span><span>星河载入中…</span></div>
@@ -295,6 +338,7 @@ function meta(){
     else if(q.has('to'))pair=[q.get('to'),q.get('call')||'']
   }catch{}
   ;[name,call]=[0,1].map(i=>[...(pair[i]||'').trim()].slice(0,16).join(''))
+  window.zznRecipientName=name
   title='天天快乐'+(name?'，'+name:'')
 }
 meta();addEventListener('hashchange',meta)
@@ -1937,51 +1981,82 @@ let armed=false;deck.addEventListener("pointerdown",()=>armed=true,true);deck.ad
 deck.onclick=e=>{if(e.target===deck)foldCard()}
 $('fold').onclick=foldCard
 const letterDock=$('letter-dock'),letterDlg=$('letter-dialog'),letterCard=$('letter-card'),letterStage=$('letter-stage'),sideMark=$('side-mark'),echoMark=$('echo-mark')
-const LETTERS=[
-  {
-    id:'2026-12-28',
-    year:'2026',
-    en:'December 28',
-    date:'2026.12.28',
-    shortDate:'12 月 28 日',
-    preview:'今天深圳也有点冷',
-    paragraphs:[
-      ['今天深圳也有点冷，天气说不上好坏。看到消息，总想先确认一下头像是不是粉色背景。消息框打开又关上，抖音的分享按下去又点取消。唯一心照不宣的，好像只剩往歌单里放一些歌——或是歌词，或是歌名，藏着想让对方看到的内容。'],
-      [
-        '能多做点什么吗？好像不能。',
-        '我是很喜欢别人吗？',
-        '好像我也只是很爱我自己。',
-        '所以要逃跑吗？会讨厌 zzn 吗？',
-        '好像会 好像不会。'
-      ]
-    ],
-    closing:'只是今天，我好像不是粉红色的泡泡。'
-  },
-  {
-    id:'2026-xmas',
-    year:'2026',
-    en:'Merry Christmas',
-    date:'2026.12.25',
-    shortDate:'12 月 25 日',
-    preview:'圣诞快乐，安全降落',
-    lines:['圣诞快乐，','安全降落，一切顺利。','下次就靠得再近一点吧。'],
-    confess:()=>'我喜欢'+(name||'你')+'。',
-    promiseIds:['grad-2027']
+const bottomDocks=$('bottom-docks'),chapterCut=$('chapter-cut'),cutSnow=$('cut-snow')
+let navigatingOut=false,cutRaf=0,volRaf=0,savedSongVol=null,cutTimers=[]
+function clearChapterCut(){
+  navigatingOut=false
+  cutTimers.forEach(clearTimeout); cutTimers=[]
+  if(cutRaf){cancelAnimationFrame(cutRaf); cutRaf=0}
+  if(volRaf){cancelAnimationFrame(volRaf); volRaf=0}
+  if(savedSongVol!==null){try{if(!song.muted)song.volume=savedSongVol}catch{}; savedSongVol=null}
+  if(chapterCut)chapterCut.classList.remove('on','s1','s2','out')
+}
+function startCutSnow(){
+  if(!cutSnow||reduce)return
+  const dpr=Math.min(devicePixelRatio||1,2)
+  const w=innerWidth, h=innerHeight
+  cutSnow.width=w*dpr; cutSnow.height=h*dpr
+  const g=cutSnow.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0)
+  const fl=Array.from({length:56},(_,i)=>({
+    x:Math.random()*w, y:Math.random()*h,
+    r:i<14?(3.4+Math.random()*3.2):(1.1+Math.random()*2.1),
+    vy:24+Math.random()*34, vx:(Math.random()-.5)*14, ph:Math.random()*6.28,
+    a:i<14?(.22+Math.random()*.22):(.38+Math.random()*.42)
+  }))
+  let prev=performance.now()
+  const tick=now=>{
+    const dt=Math.min(.05,(now-prev)/1000); prev=now
+    g.clearRect(0,0,w,h)
+    for(const f of fl){
+      f.y+=f.vy*dt; f.x+=(f.vx+Math.sin(now*.0014+f.ph)*12)*dt
+      if(f.y>h+12){f.y=-10; f.x=Math.random()*w}
+      if(f.x<-12)f.x=w+10; if(f.x>w+12)f.x=-10
+      const gr=g.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*2.2)
+      gr.addColorStop(0,`rgba(252,248,240,${f.a})`)
+      gr.addColorStop(.5,`rgba(220,234,255,${f.a*.38})`)
+      gr.addColorStop(1,'rgba(220,234,255,0)')
+      g.fillStyle=gr; g.beginPath(); g.arc(f.x,f.y,f.r*2.2,0,6.283); g.fill()
+    }
+    cutRaf=requestAnimationFrame(tick)
   }
-]
-const PROMISES=[
-  {
-    id:'grad-2027',
-    tag:'小约定',
-    title:'陪你毕业',
-    sub:'错过了一次毕业，这次想亲眼看看',
-    status:'open',
-    doneDate:''
+  cutRaf=requestAnimationFrame(tick)
+}
+function fadeGo(href){
+  if(!href||navigatingOut)return
+  navigatingOut=true
+  if(letterDlg&&letterDlg.open)try{letterDlg.close()}catch{}
+  // Pre-warm target snowy lake image during the 2s interlude so arrival feels instant
+  try{const im=new Image(); im.src='../2027/assets/scene-lakeside.webp'}catch{}
+  if(chapterCut){
+    chapterCut.classList.add('on')
+    startCutSnow()
+    cutTimers.push(setTimeout(()=>chapterCut.classList.add('s1'), 220))
+    cutTimers.push(setTimeout(()=>chapterCut.classList.add('s2'), 760))
+    cutTimers.push(setTimeout(()=>chapterCut.classList.add('out'), 1820))
   }
-]
-// Supabase REST config for lab sandbox (public publishable key protected by RLS)
-const SB_URL='https://dnkaqlcnvtfynnqdcfoa.supabase.co/rest/v1/star_notes'
-const SB_KEY='sb_publishable_ago4IOiSs42wGjQvRpsEoA_0ut-NUdP'
+  try{
+    if(!song.paused&&!song.muted){
+      if(volRaf){cancelAnimationFrame(volRaf); volRaf=0}
+      const startVol=song.volume||.6, t0=performance.now()
+      savedSongVol=startVol
+      const stepVol=()=>{if(!navigatingOut){volRaf=0; return}; const p=Math.min(1,(performance.now()-t0)/1650); try{song.volume=startVol*(1-p)}catch{}; if(p<1)volRaf=requestAnimationFrame(stepVol); else volRaf=0}
+      volRaf=requestAnimationFrame(stepVol)
+    }
+  }catch{}
+  const dest=href+(href.includes('?')?'&':'?')+'from=xmas'
+  cutTimers.push(setTimeout(()=>{location.href=dest}, 2180))
+}
+addEventListener('pageshow', clearChapterCut)
+document.addEventListener('click',e=>{
+  const btn=e.target&&e.target.closest&&e.target.closest('[data-fade-go]')
+  if(!btn)return
+  e.preventDefault(); fadeGo(btn.getAttribute('data-fade-go'))
+})
+const S_DATA=window.ZZN_SHARED||{}
+const LETTERS=S_DATA.LETTERS||[]
+const PROMISES=S_DATA.PROMISES||[]
+const SB_URL=S_DATA.SB_URL||'https://dnkaqlcnvtfynnqdcfoa.supabase.co/rest/v1/star_notes'
+const SB_KEY=S_DATA.SB_KEY||'sb_publishable_ago4IOiSs42wGjQvRpsEoA_0ut-NUdP'
 const URL_PARAMS=new URLSearchParams(location.search)
 const IS_ADMIN=URL_PARAMS.get('me')==='1'
 const STORE_PREFIX='zzn_star_v2_'
@@ -1993,11 +2068,12 @@ const pad2=n=>String(n).padStart(2,'0')
 let letterShown=false,letterArmed=false,bookView='letter',activeLetterIdx=0,activePromiseIdx=0,swipeX=null
 let echoScope='board',postAs=readStore('role')||(IS_ADMIN?'me':'her')
 let allNotes=[],notesLoaded=false,notesLoading=false,notesError='',notesSending=false,notesSeq=0,clearDraftOnce=false
+const echoDrafts={}
 
 function syncLetterDock(show){
   if(show===letterShown)return
   letterShown=show
-  letterDock.classList.toggle('show',show)
+  bottomDocks.classList.toggle('show',show)
 }
 function updateDockLabel(){
   const lbl=letterDock.querySelector('.env-label')
@@ -2036,7 +2112,8 @@ async function fetchNotes(silent){
     if(letterDlg.open&&mySeq===notesSeq)renderLetterCard()
   }
 }
-async function submitNote(text){
+async function submitNote(text,targetScope){
+  const sc=targetScope||echoScope
   const body=(text||'').trim()
   if(!body||notesSending)return
   ++notesSeq
@@ -2047,12 +2124,12 @@ async function submitNote(text){
     const r=await fetch(SB_URL,{
       method:'POST',
       headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=representation'},
-      body:JSON.stringify({scope:echoScope,author:postAs,body:body.slice(0,500)})
+      body:JSON.stringify({scope:sc,author:postAs,body:body.slice(0,500)})
     })
     if(!r.ok)throw new Error('HTTP '+r.status)
     const rows=await r.json()
     if(Array.isArray(rows)&&rows[0]){allNotes.push(rows[0]);addMyNoteId(rows[0].id)}
-    notesLoaded=true;clearDraftOnce=true
+    notesLoaded=true;clearDraftOnce=true;delete echoDrafts[sc]
     playSfx(1,.42,1.08,800)
   }catch(e){
     notesError='寄出失败，请检查网络后重试'
@@ -2132,8 +2209,8 @@ function renderEchoHtml(){
     `<div class="echo-head-actions"><button type="button" class="echo-refresh${notesLoading?' spin':''}" data-act="refresh-notes" aria-label="刷新回音">↻</button>`+
     `<button type="button" class="pbook-back" data-act="to-letter">${backLabel}</button></div></div>`+
     `<div class="echo-list">${itemsHtml}</div>`+
-    `<form class="echo-form" id="echo-form">`+
-      `<textarea class="echo-input" id="echo-input" maxlength="500" placeholder="写一句想说的话…"></textarea>`+
+    `<form class="echo-form" id="echo-form" data-scope="${escHtml(echoScope)}">`+
+      `<textarea class="echo-input" id="echo-input" data-scope="${escHtml(echoScope)}" maxlength="500" placeholder="写一句想说的话…"></textarea>`+
       `<div class="echo-bar"><div class="echo-who">${roleCtrl}</div><button type="submit" class="echo-send"${notesSending?' disabled':''}>寄出</button></div>`+
       `<div class="echo-status">${escHtml(notesError)}</div>`+
     `</form>`
@@ -2142,11 +2219,12 @@ function renderLetterCard(dirAnim){
   const paint=()=>{
     syncSideMark()
     if(bookView==='echo'){
-      const prevInp=$('echo-input'),savedDraft=(!clearDraftOnce&&prevInp)?prevInp.value:'',wasFocused=prevInp&&document.activeElement===prevInp
+      const prevInp=$('echo-input'),prevSc=prevInp&&prevInp.dataset.scope,wasFocused=prevInp&&document.activeElement===prevInp&&prevSc===echoScope
+      if(prevInp&&prevSc&&!clearDraftOnce)echoDrafts[prevSc]=prevInp.value
       clearDraftOnce=false
       letterStage.innerHTML=renderEchoHtml()
       const nextInp=$('echo-input')
-      if(nextInp&&savedDraft)nextInp.value=savedDraft
+      if(nextInp&&echoDrafts[echoScope])nextInp.value=echoDrafts[echoScope]
       if(nextInp&&wasFocused)nextInp.focus()
       const list=letterCard.querySelector('.echo-list')
       if(list)list.scrollTop=list.scrollHeight
@@ -2178,22 +2256,24 @@ function renderLetterCard(dirAnim){
       letterStage.innerHTML=
         `<div class="pbook-head"><span class="pbook-title">来信目录</span>`+
         `<button type="button" class="pbook-back" data-act="to-letter">‹ 返回</button></div>`+
-        `<div class="dir-list">${rows}</div>`
+        `<div class="dir-list">${rows}<div class="dir-archive"><button type="button" data-fade-go="../2027/" class="dir-arch-link">✦ 2027</button></div></div>`
       return
     }
     const cur=LETTERS[activeLetterIdx]||LETTERS[0]
-    const confessText=typeof cur.confess==='function'?cur.confess():(cur.confess||'')
+    const confessText=typeof cur.confess==='function'?cur.confess(name):(cur.confess||'')
     const headHtml=`<div class="lt-en">${escHtml(cur.en)}</div>`
     let bodyInner=''
-    const isLong=!!cur.paragraphs
-    if(cur.paragraphs){
-      bodyInner=cur.paragraphs.map(par=>`<p>${par.map(escHtml).join('<br>')}</p>`).join('')
+    const pars=typeof cur.paragraphs==='function'?cur.paragraphs(name):cur.paragraphs
+    const isLong=!!pars
+    if(pars){
+      bodyInner=pars.map(par=>`<p>${par.map(escHtml).join('<br>')}</p>`).join('')
       if(cur.closing)bodyInner+=`<p class="lt-closing">${escHtml(cur.closing)}</p>`
     }else{
       bodyInner=`<p>${cur.lines.map(escHtml).join('<br>')}</p>`
     }
     if(confessText)bodyInner+=`<p class="lt-confess" id="letter-confess">${escHtml(confessText)}</p>`
-    const bodyHtml=`<div class="lt-body${isLong?' long':''}">${bodyInner}</div>`
+    const fwPortal=cur.hasFireworkBtn?`<div class="lt-fw-row"><button type="button" class="lt-fw-link" data-fade-go="../2027/">✦ 去 2027 看烟花</button></div>`:''
+    const bodyHtml=`<div class="lt-body${isLong?' long':''}">${bodyInner}</div>${fwPortal}`
     const cnt=scopeNotes(cur.id).length
     const echoBtnTxt=cnt>0?`${cnt} 条回音 · 写一句 ›`:'写句回音 ›'
     const echoRow=`<div class="echo-entry-row"><button type="button" class="echo-entry-btn" data-act="letter-echo">${echoBtnTxt}</button></div>`
@@ -2222,11 +2302,14 @@ echoMark.addEventListener('click',()=>{
   renderLetterCard(1)
   fetchNotes(true)
 })
+letterCard.addEventListener('input',e=>{
+  if(e.target&&e.target.id==='echo-input')echoDrafts[e.target.dataset.scope||echoScope]=e.target.value
+})
 letterCard.addEventListener('submit',e=>{
   if(e.target&&e.target.id==='echo-form'){
     e.preventDefault();keepBgm()
-    const inp=$('echo-input')
-    if(inp&&inp.value.trim())submitNote(inp.value)
+    const inp=$('echo-input'),sc=e.target.dataset.scope||echoScope
+    if(inp&&inp.value.trim())submitNote(inp.value,sc)
   }
 })
 letterCard.addEventListener('click',e=>{
