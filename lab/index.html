@@ -11,6 +11,7 @@
 <style>
 @font-face{font-family:'LtWenKaiXmas';font-weight:400;font-style:normal;font-display:swap;src:url('../christmas/assets/lt-wenkai.woff2') format('woff2')}
 @font-face{font-family:'LtSerifXmas';font-weight:400;font-style:normal;font-display:swap;src:url('../christmas/assets/lt-serif4.woff2') format('woff2')}
+@font-face{font-family:'LtCut';font-weight:400;font-style:normal;font-display:swap;src:url('assets/lt-cut.woff2') format('woff2')}
 @font-face{font-family:WinterZH;src:url(../christmas/assets/zh.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Hand;src:url(../christmas/assets/hand.woff2) format('woff2');font-display:swap}
 @font-face{font-family:WinterEN;src:url(../fonts/great-vibes.woff2) format('woff2');font-display:swap}
@@ -107,39 +108,37 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 @keyframes nyGlow{0%,100%{opacity:.74;transform:scale(.96)}50%{opacity:1;transform:scale(1.07)}}
 #ny-dock .ny-star{transform-origin:12px 9px;animation:nyGlow 3.6s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(239,216,172,.45))}
 .lt-fw-row{margin-top:16px;text-align:center}
-.lt-fw-link{display:inline-block;padding:4px 2px 5px;text-decoration:none;color:rgba(235,216,178,.86);
+.lt-fw-link{display:inline-block;padding:4px 2px 5px;background:none;border:0;cursor:pointer;text-decoration:none;color:rgba(235,216,178,.86);
   border-bottom:1px solid rgba(196,172,128,.34);
   font:400 12.5px/1.3 LtSerif,LtSerifXmas,"Songti SC",serif;letter-spacing:.18em;padding-left:.18em;
   transition:color .25s ease,border-color .25s ease}
 .lt-fw-link:hover{color:#fff6e6;border-color:rgba(239,216,172,.68)}
 .dir-archive{margin-top:16px;padding-top:12px;border-top:1px solid rgba(196,172,128,.12);text-align:center}
-.dir-arch-link{display:inline-block;padding:6px 12px;color:rgba(220,200,162,.78);text-decoration:none;
+.dir-arch-link{display:inline-block;padding:6px 12px;background:none;border:0;cursor:pointer;color:rgba(220,200,162,.78);text-decoration:none;
   font:400 12px/1.4 LtSerif,LtSerifXmas,Georgia,serif;letter-spacing:.22em;padding-left:.22em;transition:color .25s ease}
 .dir-arch-link:hover{color:#fff6e6}
 #chapter-cut{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;
   background:radial-gradient(ellipse 90% 60% at 50% 40%,#101836 0%,#060a18 58%,#040712 100%);
-  opacity:0;pointer-events:none;transition:opacity .52s cubic-bezier(.32,0,.22,1)}
+  opacity:0;pointer-events:none;transition:opacity .48s cubic-bezier(.32,0,.22,1)}
 #chapter-cut.on{opacity:1;pointer-events:auto}
 #cut-snow{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .cut-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;
   transition:opacity .42s ease,transform .42s ease}
 #chapter-cut.out .cut-copy{opacity:0;transform:translateY(-4px)}
 .cut-rule{width:0;height:1px;background:linear-gradient(90deg,rgba(239,216,172,0),rgba(239,216,172,.45),rgba(239,216,172,0));
-  transition:width .85s cubic-bezier(.22,1,.36,1)}
-#chapter-cut.s2 .cut-rule{width:112px}
-.cut-years{position:relative;height:52px;width:220px;margin:14px 0 8px;display:grid;place-items:center}
-.cut-y{position:absolute;font:400 34px/1 LtCormorant,Georgia,serif;letter-spacing:.34em;padding-left:.34em;
-  transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1),filter .65s ease}
-.cut-y26{color:rgba(214,224,244,.52);opacity:0;transform:translateY(6px);filter:blur(1px)}
+  transition:width .82s cubic-bezier(.22,1,.36,1)}
+#chapter-cut.s2 .cut-rule{width:136px}
+.cut-stage{position:relative;height:56px;width:280px;margin:14px 0 14px;display:grid;place-items:center}
+.cut-y26{position:absolute;font:400 28px/1 LtCormorant,Georgia,serif;letter-spacing:.34em;padding-left:.34em;
+  color:rgba(214,224,244,.52);opacity:0;transform:translateY(6px);filter:blur(1px);
+  transition:opacity .58s cubic-bezier(.22,1,.36,1),transform .68s cubic-bezier(.22,1,.36,1),filter .58s ease}
 #chapter-cut.s1 .cut-y26{opacity:.78;transform:translateY(0);filter:blur(0)}
 #chapter-cut.s2 .cut-y26{opacity:0;transform:translateY(-14px);filter:blur(4px)}
-.cut-y27{color:#f7e7c4;opacity:0;transform:translateY(14px);filter:blur(3px);
-  text-shadow:0 0 26px rgba(239,216,172,.46),0 2px 14px rgba(4,7,18,.9)}
+.cut-y27{position:absolute;white-space:nowrap;font:400 22px/1.2 LtCut,LtWenKai,LtWenKaiXmas,"Kaiti SC",serif;letter-spacing:.22em;padding-left:.22em;
+  color:#f7e7c4;opacity:0;transform:translateY(14px);filter:blur(3px);
+  text-shadow:0 0 24px rgba(239,216,172,.44),0 2px 14px rgba(4,7,18,.92);
+  transition:opacity .68s cubic-bezier(.22,1,.36,1),transform .72s cubic-bezier(.22,1,.36,1),filter .68s ease}
 #chapter-cut.s2 .cut-y27{opacity:1;transform:translateY(0);filter:blur(0)}
-.cut-sub{font:400 14px/1.5 LtWenKai,LtWenKaiXmas,"Kaiti SC",serif;letter-spacing:.26em;padding-left:.26em;
-  color:rgba(243,236,224,.82);text-shadow:0 2px 12px rgba(4,7,18,.9);
-  margin:4px 0 16px;opacity:0;transform:translateY(8px);transition:opacity .7s ease .14s,transform .7s cubic-bezier(.22,1,.36,1) .14s}
-#chapter-cut.s2 .cut-sub{opacity:1;transform:translateY(0)}
 
 #letter-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;overflow:hidden;
   background:transparent;color:#f3ece0;touch-action:manipulation;isolation:isolate}
@@ -293,8 +292,8 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 <button id="mute" aria-label="音乐和音效开关" title="音乐和音效开关" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4Z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
 </div>
 <div id="words" role="status" aria-live="polite"></div>
-<div id="bottom-docks"><button type="button" id="letter-dock" aria-label="打开给你的信"><svg viewBox="0 0 24 17" aria-hidden="true"><rect x="1" y="1" width="22" height="15" rx="2" fill="none" stroke="#c4ac80" stroke-width="1.15"/><path d="M1.5 2 12 9.5 22.5 2" fill="none" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path class="env-seal" d="M12 6.5 13 8.8 15.3 9.8 13 10.8 12 13.1 11 10.8 8.7 9.8 11 8.8Z" fill="#efd8ac"/></svg><span class="env-label">给你的信</span></button><a id="ny-dock" href="../2027/" data-fade-go="../2027/" aria-label="前往 2027"><svg viewBox="0 0 24 18" aria-hidden="true"><g class="ny-star"><path d="M12 1.8 13.3 7.6 19.1 9 13.3 10.4 12 16.2 10.7 10.4 4.9 9 10.7 7.6Z" fill="#efd8ac"/><circle cx="12" cy="9" r="6.8" fill="none" stroke="#c4ac80" stroke-width=".7" stroke-dasharray="1.4 3.4" opacity=".55"/></g></svg><span class="env-label">2027</span></a></div>
-<div id="chapter-cut" aria-hidden="true"><canvas id="cut-snow"></canvas><div class="cut-copy"><span class="cut-rule"></span><div class="cut-years"><span class="cut-y cut-y26">2026</span><span class="cut-y cut-y27">2027</span></div><div class="cut-sub">雪落下来了</div><span class="cut-rule"></span></div></div>
+<div id="bottom-docks"><button type="button" id="letter-dock" aria-label="打开给你的信"><svg viewBox="0 0 24 17" aria-hidden="true"><rect x="1" y="1" width="22" height="15" rx="2" fill="none" stroke="#c4ac80" stroke-width="1.15"/><path d="M1.5 2 12 9.5 22.5 2" fill="none" stroke="#c4ac80" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path class="env-seal" d="M12 6.5 13 8.8 15.3 9.8 13 10.8 12 13.1 11 10.8 8.7 9.8 11 8.8Z" fill="#efd8ac"/></svg><span class="env-label">给你的信</span></button><button type="button" id="ny-dock" data-fade-go="../2027/" aria-label="前往 2027"><svg viewBox="0 0 24 18" aria-hidden="true"><g class="ny-star"><path d="M12 1.8 13.3 7.6 19.1 9 13.3 10.4 12 16.2 10.7 10.4 4.9 9 10.7 7.6Z" fill="#efd8ac"/><circle cx="12" cy="9" r="6.8" fill="none" stroke="#c4ac80" stroke-width=".7" stroke-dasharray="1.4 3.4" opacity=".55"/></g></svg><span class="env-label">2027</span></button></div>
+<div id="chapter-cut" aria-hidden="true"><canvas id="cut-snow"></canvas><div class="cut-copy"><span class="cut-rule"></span><div class="cut-stage"><span class="cut-y26">2026</span><span class="cut-y27">2027 开始了</span></div><span class="cut-rule"></span></div></div>
 <audio id="song" loop preload="none" playsinline webkit-playsinline src="../christmas/assets/bgm.mp3"></audio>
 </main>
 <div id="loading" aria-label="载入中"><span class="ld-dot"></span><span>星河载入中…</span></div>
@@ -2041,13 +2040,13 @@ function fadeGo(href){
     }
   }catch{}
   const dest=href+(href.includes('?')?'&':'?')+'from=xmas'
-  cutTimers.push(setTimeout(()=>{location.href=dest}, reduce?120:2180))
+  cutTimers.push(setTimeout(()=>{location.href=dest}, 2180))
 }
 addEventListener('pageshow', clearChapterCut)
 document.addEventListener('click',e=>{
-  const a=e.target&&e.target.closest&&e.target.closest('a[data-fade-go]')
-  if(!a)return
-  e.preventDefault(); fadeGo(a.getAttribute('data-fade-go'))
+  const btn=e.target&&e.target.closest&&e.target.closest('[data-fade-go]')
+  if(!btn)return
+  e.preventDefault(); fadeGo(btn.getAttribute('data-fade-go'))
 })
 const S_DATA=window.ZZN_SHARED||{}
 const LETTERS=S_DATA.LETTERS||[]
@@ -2250,7 +2249,7 @@ function renderLetterCard(dirAnim){
       letterStage.innerHTML=
         `<div class="pbook-head"><span class="pbook-title">来信目录</span>`+
         `<button type="button" class="pbook-back" data-act="to-letter">‹ 返回</button></div>`+
-        `<div class="dir-list">${rows}<div class="dir-archive"><a href="../2027/" data-fade-go="../2027/" class="dir-arch-link">✦ 2027</a></div></div>`
+        `<div class="dir-list">${rows}<div class="dir-archive"><button type="button" data-fade-go="../2027/" class="dir-arch-link">✦ 2027</button></div></div>`
       return
     }
     const cur=LETTERS[activeLetterIdx]||LETTERS[0]
@@ -2265,7 +2264,7 @@ function renderLetterCard(dirAnim){
       bodyInner=`<p>${cur.lines.map(escHtml).join('<br>')}</p>`
     }
     if(confessText)bodyInner+=`<p class="lt-confess" id="letter-confess">${escHtml(confessText)}</p>`
-    const fwPortal=cur.hasFireworkBtn?`<div class="lt-fw-row"><a class="lt-fw-link" href="../2027/" data-fade-go="../2027/">✦ 去 2027 看烟花</a></div>`:''
+    const fwPortal=cur.hasFireworkBtn?`<div class="lt-fw-row"><button type="button" class="lt-fw-link" data-fade-go="../2027/">✦ 去 2027 看烟花</button></div>`:''
     const bodyHtml=`<div class="lt-body${isLong?' long':''}">${bodyInner}</div>${fwPortal}`
     const cnt=scopeNotes(cur.id).length
     const echoBtnTxt=cnt>0?`${cnt} 条回音 · 写一句 ›`:'写句回音 ›'
