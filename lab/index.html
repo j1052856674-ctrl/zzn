@@ -25,17 +25,11 @@ main{position:fixed;inset:0;isolation:isolate}
 }
 .bg-photo{
   position:absolute;inset:-2%;width:104%;height:104%;
-  background-size:cover;background-position:center 50%;background-repeat:no-repeat;
-  opacity:0;transform:scale(1.01);
-  transition:opacity .9s cubic-bezier(.22,1,.36,1);
-  will-change:opacity,transform;
-}
-.bg-photo.active{
-  opacity:1;
+  background:url(assets/scene-lakeside.webp) center 50%/cover no-repeat;
+  opacity:1;transform:scale(1.01);
   animation:bgBreathe 32s ease-in-out infinite alternate;
+  will-change:transform;
 }
-#bg-lakeside{background-image:url(assets/scene-lakeside.webp);background-position:center 50%}
-#bg-rail{background-image:url(assets/scene-night-rail.webp);background-position:center 52%}
 @keyframes bgBreathe{
   0%{transform:scale(1.005) translate3d(0,0,0)}
   100%{transform:scale(1.04) translate3d(0,-.45%,0)}
@@ -95,19 +89,6 @@ canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-acti
 @keyframes opFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes opBreath{0%{opacity:.84;text-shadow:0 0 20px rgba(255,222,166,.46),0 2px 18px rgba(6,10,30,.90)}100%{opacity:1;text-shadow:0 0 34px rgba(255,228,176,.82),0 0 52px rgba(170,196,255,.32),0 2px 18px rgba(6,10,30,.90)}}
 #actions{z-index:7}
-#scene-sw{
-  position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));
-  z-index:7;display:flex;gap:2px;padding:3px;border-radius:999px;
-  background:rgba(8,13,32,.64);border:1px solid rgba(255,246,232,.20);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-}
-#scene-sw button{
-  border:0;background:transparent;color:rgba(242,238,232,.74);
-  font-family:'LtWenKai',-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
-  font-size:11.5px;letter-spacing:.03em;padding:4px 10px;border-radius:999px;cursor:pointer;
-  transition:background .22s ease,color .22s ease;white-space:nowrap;
-}
-#scene-sw button.on{background:rgba(246,226,192,.24);color:#fff8ec}
 /* Shinkai Cinema Vertical 4-Char Blessing Overlay (Mode A+C) */
 #blessing-cinema{
   position:fixed;z-index:3;pointer-events:none;
@@ -486,17 +467,12 @@ button:focus-visible,canvas:focus-visible{outline:1px solid #ffeaca;outline-offs
 <body>
 <main>
 <div id="bg-stage" aria-hidden="true">
-  <div id="bg-lakeside" class="bg-photo active"></div>
-  <div id="bg-rail" class="bg-photo"></div>
+  <div id="bg-lakeside" class="bg-photo"></div>
 </div>
 <div id="bg-veil" aria-hidden="true"></div>
 <div id="bg-vignette" aria-hidden="true"></div>
 <div id="fw-video-wrap" aria-hidden="true">
   <video id="fw-vid" src="assets/fw-open.mp4" muted playsinline webkit-playsinline x5-playsinline="true" x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto"></video>
-</div>
-<div id="scene-sw" aria-label="对比两版星夜底图">
-  <button type="button" data-sc="lakeside" class="on">雪岸湖畔</button>
-  <button type="button" data-sc="rail">护栏星湖</button>
 </div>
 <div id="blessing-cinema" aria-live="polite">
   <span class="bc-rule"></span>
@@ -2724,25 +2700,9 @@ const BLESSINGS=(window.ZZN_SHARED&&window.ZZN_SHARED.BLESSINGS)||[
 
 const cinemaStage=(()=>{
   const fwWrap=$('fw-video-wrap'), fwVid=$('fw-vid'), bgVeil=$('bg-veil')
-  const swBox=$('scene-sw'), bgMap={lakeside:$('bg-lakeside'), rail:$('bg-rail')}
-  let activeScene='lakeside'
-  let videoPlaying=false, videoPlayStart=0, videoBooms=[]
+  let videoPlaying=false, videoPlayStart=0, videoBooms=[], lakeStarAlpha=0
   let skyLight={a:0, col:'#ffd488', x:225, y:235}
   const meteors=[], lakeRipples=[]
-
-  function setScene(sc){
-    activeScene=bgMap[sc]?sc:'lakeside'
-    Object.keys(bgMap).forEach(k=>bgMap[k].classList.toggle('active', k===activeScene))
-    swBox.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.sc===activeScene))
-    try{writeStore('bg_cmp', activeScene)}catch{}
-  }
-  const qSc=URL_PARAMS.get('bg')||URL_PARAMS.get('scene')
-  setScene(qSc||readStore('bg_cmp')||'lakeside')
-  swBox.addEventListener('click',e=>{
-    const b=e.target.closest('button[data-sc]')
-    if(!b)return
-    e.stopPropagation(); setScene(b.dataset.sc)
-  })
 
   function boomSfx(scale=1, crackle=true, delay=0){
     if(song.muted||document.hidden||!audioCtx||!master||audioCtx.state!=='running')return
@@ -2862,22 +2822,27 @@ const cinemaStage=(()=>{
     c.restore()
   }
 
-  // ---- ALPINE LAKE MIRROR REFLECTION + SUBTLE AMBIENT STAR-RIPPLE CLUE (calibrated to GPT lakeside) ----
-  function drawWaterReflection(fade){
+  // ---- ALPINE LAKE MIRROR REFLECTION + PLAN A FALLEN REFLECTION-STAR CLUE ----
+  function drawWaterReflection(fade, dt=.016, showLakeStar=false){
     if(reduce||!started||fade<=.01)return
-    const isLake=activeScene==='lakeside'
-    const waterTop=isLake?448:482, waterH=isLake?152:98
+    const waterTop=448, waterH=152
+    const targetA=showLakeStar?1:0
+    lakeStarAlpha+=(targetA-lakeStarAlpha)*min(1, dt*2.2)
     c.save(); c.globalCompositeOperation='lighter'
-    // Subtle wordless poetic clue: a delicate periodic moonlit ripple + star-glint on the calm alpine lake
-    if(t>=4.2){
-      const cyc=(now*.28)%1
-      const clueA=sin(cyc*PI)*sin(cyc*PI)*.28*fade
-      const rx0=isLake?238:222, ry0=isLake?548:534
-      if(clueA>.008){
-        c.beginPath(); c.ellipse(rx0, ry0, 8+cyc*38, 2.2+cyc*8.5, 0, 0, T)
-        c.strokeStyle='rgba(232,240,255,.80)'; c.lineWidth=1.05; c.globalAlpha=clueA; c.stroke()
-        aura(c, rx0, ry0, 13, 4.5, '#fff2d2', clueA*.85)
+    // After 4 fireworks, a serene fallen star + gentle breathing ripple appears on the lake surface
+    if(lakeStarAlpha>.015){
+      const rx0=238, ry0=548
+      const pulse=.55+.45*sin(now*2.1)
+      const cyc=(now*.30)%1
+      const ringA=sin(cyc*PI)*sin(cyc*PI)*.36*lakeStarAlpha*fade
+      if(ringA>.006){
+        c.beginPath(); c.ellipse(rx0, ry0, 9+cyc*42, 2.5+cyc*9.5, 0, 0, T)
+        c.strokeStyle='rgba(255,232,188,.86)'; c.lineWidth=1.1; c.globalAlpha=ringA; c.stroke()
       }
+      // Delicate 4-point reflected star shimmer floating right on the calm water
+      const sa=(.42+.36*pulse)*lakeStarAlpha*fade
+      aura(c, rx0, ry0, 22+5*pulse, 9+2*pulse, '#ffe4b4', sa*.38)
+      star(rx0, ry0, 6.4+1.4*pulse, sa, 1)
     }
     let glowA=skyLight.a, glowCol=skyLight.col, glowX=skyLight.x
     if(videoPlaying){
@@ -3061,7 +3026,7 @@ const cinemaStage=(()=>{
   }
 
   function reset(){
-    stopRealShow(); bgVeil.classList.remove('open')
+    stopRealShow(); bgVeil.classList.remove('open'); lakeStarAlpha=0
     shells.length=0; sparks.length=0; smokes.length=0; meteors.length=0; lakeRipples.length=0; skyLight.a=0; fx.clearRect(0,0,FW_W,FW_H)
   }
   return {playRealShow, launchTap, spawnLakeRipple, spawnMeteorShower, drawMeteorsAndRipples, drawSnow, drawWaterReflection, stepAndDrawTap, reset}
@@ -3113,15 +3078,20 @@ const blessingHub=(()=>{
     showEggLines('如果可以的话', '2028 的祝福', '我想亲口说给你听', 6200)
   }
 
+  function isLakeClueReady(){return silentCount>=4||unlocked.size>=4}
+
   function handleLakeTap(tx, ty){
+    // Before 4 fireworks, lake stays serene (1 quiet silver ripple only — zero accidental triggers!)
+    if(!isLakeClueReady()){
+      keepBgm(); playSfx(1,.16,0.88,620)
+      cinemaStage.spawnLakeRipple(tx, ty, 1, false)
+      return
+    }
     const nowMs=performance.now()
-    if(nowMs-lakeLastTapAt>4200)lakeTapStreak=0
+    if(nowMs-lakeLastTapAt>4600)lakeTapStreak=0
     lakeLastTapAt=nowMs
     lakeTapStreak++
     if(lakeTapStreak===1){
-      keepBgm(); playSfx(1,.20,0.92,680)
-      cinemaStage.spawnLakeRipple(tx, ty, 1, false)
-    }else if(lakeTapStreak===2){
       keepBgm(); playSfx(1,.28,1.02,800)
       cinemaStage.spawnLakeRipple(tx, ty, 2, true)
     }else{
@@ -3239,7 +3209,7 @@ const blessingHub=(()=>{
     }
   }
   function reset(){introGifted=false; silentCount=0; seventhFired=false; lakeTapStreak=0; lakeLastTapAt=0; clearOverlay(); syncBar(false)}
-  return {onSkyTap, triggerLakeMeteorEgg, openSlip, closeSlip, syncBar, onTick, reset, get isOpen(){return slipDlg.open}}
+  return {onSkyTap, triggerLakeMeteorEgg, openSlip, closeSlip, syncBar, onTick, reset, isLakeClueReady, get isOpen(){return slipDlg.open}}
 })()
 
 function draw(stamp){
@@ -3268,7 +3238,7 @@ function draw(stamp){
     if(reduce){t=8;free=true}
     scaleP=1.5+.12*smooth(0,.48,t)*(1-smooth(.48,.74,t))-.78*smooth(.48,.96,t)*(1-smooth(2.35,5.88,t))
     originY=411-360/scaleP
-    cinemaStage.drawWaterReflection(fade*(1-closing))
+    cinemaStage.drawWaterReflection(fade*(1-closing), dt, blessingHub.isLakeClueReady())
     cinemaStage.drawMeteorsAndRipples(dt, fade*(1-closing))
     cinemaStage.stepAndDrawTap(dt, fade*(1-closing))
     cinemaStage.drawSnow(dt, fade*(1-closing))
